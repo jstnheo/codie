@@ -2,6 +2,11 @@
 
 Short notes on choices we've made, newest first.
 
+## 2026-12-15: Harder coloring pictures, plain numbers
+- **25-30 shapes per picture**, still at most 5 colors. Justin found 15-21 a little too easy. All seven pictures were redrawn to 25-26 shapes, and new pictures should aim for 25-30.
+- **Numbers sit on a plain white dot**, without the colored ring around them. Justin found the rings distracting. The dot is a little smaller (radius 13), which also leaves room for smaller shapes. Every shape is still big enough for a fingertip.
+- **Outlines stay the same thickness on shrunk or flipped shapes** (`vector-effect: non-scaling-stroke`), so a picture can reuse a shape at a smaller size, like the butterfly's inner wings.
+
 ## 2026-12-15: Dolphin picture, and pictures drawn from templates
 - **Printable templates are inspiration, not artwork we copy.** The app is public, and free printables are usually for personal use only. So when Justin shares one, we draw our own version of the idea as simple shapes.
 - **A little challenging:** Justin found 10 regions too easy. Every picture now has about 15-21 regions and at most 5 colors (the first six were redrawn to match), with every region still big enough for a fingertip and its number circle. The number circles got a bit smaller (radius 16 instead of 19) to make room for the detail.
