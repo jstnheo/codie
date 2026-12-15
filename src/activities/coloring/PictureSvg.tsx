@@ -56,7 +56,7 @@ export function PictureSvg({ picture: p, mode, filled, wiggle, hideLabels, onTap
                     key={wiggle?.index === i ? `w${wiggle.key}` : 'still'}
                     className={`lab ${hideLabels || filled?.has(i) ? 'gone' : ''} ${wiggle?.index === i ? 'wig' : ''}`}
                   >
-                    <circle r="19" fill="#fff" stroke={p.colors[it.n - 1]} strokeWidth="5" />
+                    <circle r="16" fill="#fff" stroke={p.colors[it.n - 1]} strokeWidth="4.5" />
                     <text textAnchor="middle" dominantBaseline="central" y="1">{it.n}</text>
                   </g>
                 </g>
