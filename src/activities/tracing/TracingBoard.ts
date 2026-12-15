@@ -35,6 +35,8 @@ export class TracingBoard {
   private T = { s: 1, ox: 0, oy: 0 };
   private ro: ResizeObserver;
   color = '#ff4d8d';
+  /** When true the board ignores touches (used for the waiting slots in 3-in-a-row). */
+  locked = false;
 
   constructor(
     private paper: HTMLElement,
@@ -259,6 +261,7 @@ export class TracingBoard {
 
   private down = (e: PointerEvent) => {
     e.preventDefault();
+    if (this.locked) return;
     if (e.pointerType === 'pen') this.penAt = Date.now();
     else if (e.pointerType === 'touch' && Date.now() - this.penAt < PALM_MS) return; // palm resting while using the Pencil
     if (this.active !== null) return;

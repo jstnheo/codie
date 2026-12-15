@@ -35,3 +35,6 @@ export const LETTER_SETS = {
   name: ['C', 'O', 'D', 'I', 'E'],
 };
 export type LetterSet = keyof typeof LETTER_SETS;
+
+/** In 3-in-a-row mode, how many times she traces the picked letter, left to right. */
+export const ROW_LENGTH = 3;

@@ -12,3 +12,25 @@
 .strip span { width: 64px; height: 64px; border-radius: 50%; background: rgba(255, 255, 255, 0.55); display: grid; place-items: center; font: 700 36px/1 var(--font); transition: 0.2s; }
 .strip span.cur { background: #fff; transform: scale(1.15); box-shadow: 0 0 0 4px var(--ink); }
 .strip span.ok { background: var(--green); color: #fff; }
+
+/* 3-in-a-row: a grown-up picks a letter, then she traces it in each slot from left to right. */
+.picker {
+  flex: 1; height: 100%; background: #fff; border-radius: 36px; box-shadow: 0 10px 0 rgba(43, 35, 80, 0.15);
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 14px; padding: 22px; align-content: center; overflow: auto;
+}
+.picker button {
+  height: 88px; border-radius: 24px; background: #fff5cc; font: 700 52px/1 var(--font);
+  box-shadow: 0 5px 0 rgba(43, 35, 80, 0.15); transition: transform 0.1s;
+}
+.picker button:active { transform: translateY(4px) scale(0.96); }
+.row-slots { flex: 1; height: 100%; display: flex; gap: 14px; }
+.row-slots .paper { height: auto; transition: opacity 0.25s, box-shadow 0.25s; }
+.row-slots .paper.wait { opacity: 0.45; }
+.row-slots .paper.now { box-shadow: 0 0 0 6px var(--green), 0 10px 0 rgba(43, 35, 80, 0.15); }
+@media (orientation: portrait) {
+  /* Tall narrow screens: the three slots fill the width and the arrows sit underneath. */
+  .row-stage { display: grid; min-height: 0; align-items: stretch; grid-template-columns: auto 1fr auto; grid-template-rows: 1fr auto; }
+  .row-stage > .row-slots { grid-row: 1; grid-column: 1 / -1; height: auto; }
+  .row-stage > .round { grid-row: 2; }
+  .row-stage > .round:last-child { grid-column: 3; }
+}
