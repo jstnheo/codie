@@ -8,7 +8,7 @@ const RAINBOW = ['#ff4d4d', '#ff9a2e', '#ffd23f', '#46c96b', '#4fb3ff', '#9b6bff
 /** Tuning. Make these more forgiving if tracing feels too hard. */
 const ROAD = 26; // width of the pale "road" she traces along, in letter units
 const TOL = 14; // how close a touch must be to count, in letter units
-const NEED = 0.85; // share of a stroke that must be covered
+const NEED = 0.9; // share of a stroke that must be covered (the end must be reached too)
 const PALM_MS = 3000; // ignore finger touches this long after the Pencil was used
 
 type Pt = { x: number; y: number; w: number };
@@ -232,7 +232,8 @@ export class TracingBoard {
         }
         if (q.hit) h++;
       }
-      if (h / s.pts.length >= NEED) {
+      // Count it only once most of the road is covered and she has reached the end.
+      if (h / s.pts.length >= NEED && s.pts[s.pts.length - 1].hit) {
         s.done = true;
         changed = true;
       }
