@@ -7,6 +7,13 @@ Short notes on choices we've made, newest first.
 - **No back and next arrows** in this mode, since there's only one word. The whole width goes to the five letters, and Start over begins the word again.
 - **Less white space around each letter** (`margin` on the board, set with `tight` on `TraceSlot`), so the letters stay big in portrait: about 137 x 192 px on an 11-inch iPad, 201 x 282 px in landscape.
 
+## 2026-12-15: Memory card game
+- **Three levels: 8, 16 and 24 cards.** The level buttons are little 2x2, 3x3 and 4x4 grids, so Codie can tell them apart without reading. The last level she picked is remembered.
+- **Twelve original animals:** Kitty and Owl (the corner friends), plus a turtle, tiger cub, puppy, bunny, piggy, duck, frog, elephant, lion and panda. Each game picks the animals it needs at random. No show characters or look-alikes: the tiger cub wears no clothes and the puppy is brown and cream.
+- **No penalty for a wrong pair.** The two cards stay up for a moment, a soft boop plays, and they turn back over. A matching pair pops and clears away, leaving an empty space so the other cards don't move.
+- **The voice says each animal's name** when a card flips, which helps her remember where things are.
+- **Cards size themselves** to be as big as the screen allows: 24 cards are 6 across in landscape and 4 across in portrait. The cards leave Kitty and Owl's corner free.
+
 ## 2026-12-15: Smoother on the iPad
 Justin noticed hang-ups and freezing. These are the lasting choices from the clean-up:
 - **The picture gallery scrolls with a finger.** The page-wide rule that stops the iPad from scrolling and zooming was also stopping the gallery, so the last row of pictures couldn't be reached. Any list marked `data-scroll` is now allowed to scroll; everything else stays still.

@@ -61,17 +61,20 @@ svg { display: block; }
 .sound-toggle svg { width: 32px; height: 32px; }
 .tiles { flex: 1; display: flex; gap: 5vmin; align-items: center; justify-content: center; padding: 3vmin; position: relative; z-index: 1; }
 .tile {
-  width: min(40vw, 50vh); aspect-ratio: 1; border-radius: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2%;
+  width: min(28vw, 46vh); aspect-ratio: 1; border-radius: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2%;
   box-shadow: 0 12px 0 rgba(43, 35, 80, 0.2); transition: transform 0.1s;
 }
 .tile svg { width: 72%; height: 72%; }
 .tile b { font: 700 clamp(32px, 6vmin, 56px)/1 var(--font); letter-spacing: 0.08em; }
 .tile-tracing { background: var(--sun); }
 .tile-coloring { background: var(--pink); }
+.tile-memory { background: #6cc79a; }
+.tile-memory svg { width: 82%; height: 82%; }
 .cloud { position: absolute; fill: #fff; opacity: 0.9; pointer-events: none; }
 @media (orientation: portrait) {
-  .tiles { flex-direction: column; }
-  .tile { width: min(62vw, 36vh); }
+  /* Three tiles: two side by side, the third centered underneath. */
+  .tiles { flex-wrap: wrap; align-content: center; }
+  .tile { width: min(42vw, 30vh); }
 }
 
 /* Celebration */
