@@ -2,6 +2,16 @@
 
 Short notes on choices we've made, newest first.
 
+## 2026-12-15: Smoother on the iPad
+Justin noticed hang-ups and freezing. These are the lasting choices from the clean-up:
+- **The picture gallery scrolls with a finger.** The page-wide rule that stops the iPad from scrolling and zooming was also stopping the gallery, so the last row of pictures couldn't be reached. Any list marked `data-scroll` is now allowed to scroll; everything else stays still.
+- **The sound engine starts up just after the app opens**, not on Codie's first tap. Starting it takes a moment, and that moment used to land on her first tap.
+- **Confetti is drawn at normal (not retina) sharpness and its canvas is hidden when nothing is falling.** It covers the whole screen, so this is a quarter of the drawing work, and nothing sits on top of the app the rest of the time. It also falls at the same speed on 60Hz and 120Hz iPads now.
+- **Animations move and fade things; they don't resize or repaint them.** The pulsing "next" ring, and Kitty and Owl shrinking into the corner, now use `transform` and `opacity`, which the iPad can animate without redrawing. Prefer those two for any new animation.
+- **Number labels in coloring are a separate drawing on top of the picture**, so a wiggling or fading label doesn't make the iPad redraw every shape.
+- **Tracing measures things once.** Each letter stroke's guide points are worked out once and remembered, and the paper's position is measured when a line starts instead of on every Pencil point (up to 240 a second).
+- **How we checked:** by driving the built app in desktop Chrome with a slowed-down processor. That isn't the same as an iPad, so if a freeze is still there, note what she was doing when it happened.
+
 ## 2026-12-15: Christmas pictures, and skipping show characters
 - **Three Christmas pictures** (tree, stockings, presents), drawn as our own shapes from the ideas in Justin's printables, at 26-27 shapes and 5 colors each.
 - **Templates that show a TV or brand character are skipped** (for example a Bluey page and a Hello Kitty page), the same rule as for the guide characters.

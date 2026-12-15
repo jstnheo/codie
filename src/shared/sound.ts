@@ -9,8 +9,25 @@ function audio(): AudioContext | null {
     const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (Ctor) ctx = new Ctor();
   }
-  if (ctx?.state === 'suspended') void ctx.resume();
+  // iPad starts audio paused, and pauses it again ("interrupted") when the app goes to the background.
+  if (ctx && ctx.state !== 'running' && ctx.state !== 'closed') void ctx.resume().catch(() => {});
   return ctx;
+}
+
+/**
+ * Build the audio engine shortly after the app opens, while nothing is happening. Building it
+ * takes a moment, and doing it on Codie's first tap made that tap feel stuck.
+ * Returns a function that cancels the warm-up.
+ */
+function warmUp(): () => void {
+  const t = window.setTimeout(() => {
+    try {
+      audio();
+    } catch {
+      /* the first tap will try again */
+    }
+  }, 300);
+  return () => clearTimeout(t);
 }
 
 function tone(freq: number, start: number, dur: number, type: OscillatorType, vol: number) {
@@ -34,6 +51,7 @@ function tone(freq: number, start: number, dur: number, type: OscillatorType, vo
 export const Sound = {
   /** iPad only allows audio after a touch, so call this on the first tap. */
   unlock: audio,
+  warmUp,
   get on() {
     return enabled;
   },

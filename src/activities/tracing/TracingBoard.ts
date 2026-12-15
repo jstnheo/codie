@@ -32,6 +32,35 @@ type Stroke = {
 };
 type Ink = { color: string; pts: Pt[] };
 
+// Working out the guide points for a letter's stroke means measuring an SVG path, which is
+// slow-ish. The answer never changes, so each stroke is measured once and remembered. This
+// matters most in 3-in-a-row, where three boards load the same letter at the same moment.
+const sampled = new Map<string, GuidePt[]>();
+let probe: SVGSVGElement | null = null;
+
+function guidePoints(d: string): GuidePt[] {
+  let pts = sampled.get(d);
+  if (pts) return pts;
+  if (!probe) {
+    probe = document.createElementNS(SVGNS, 'svg');
+    probe.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+    document.body.appendChild(probe);
+  }
+  const p = document.createElementNS(SVGNS, 'path');
+  p.setAttribute('d', d);
+  probe.appendChild(p);
+  const L = p.getTotalLength();
+  const n = Math.max(2, Math.ceil(L / 3));
+  pts = [];
+  for (let i = 0; i <= n; i++) {
+    const q = p.getPointAtLength((L * i) / n);
+    pts.push({ x: q.x, y: q.y });
+  }
+  p.remove();
+  sampled.set(d, pts);
+  return pts;
+}
+
 export type BoardEvents = {
   onStrokeDone: () => void;
   onLetterDone: () => void;
@@ -40,7 +69,6 @@ export type BoardEvents = {
 export class TracingBoard {
   private g: CanvasRenderingContext2D;
   private k: CanvasRenderingContext2D;
-  private probe: SVGSVGElement;
   private strokes: Stroke[] = [];
   private ink: Ink[] = [];
   private cur: Ink | null = null;
@@ -49,6 +77,8 @@ export class TracingBoard {
   private penAt = 0;
   private dpr = 1;
   private T = { s: 1, ox: 0, oy: 0 };
+  /** Where the paper sits on screen, measured when a line starts (not on every point). */
+  private box = { left: 0, top: 0 };
   private ro: ResizeObserver;
   color = '#ff4d8d';
   /** When true the board ignores touches (used for the waiting slots in 3-in-a-row). */
@@ -62,9 +92,6 @@ export class TracingBoard {
   ) {
     this.g = guide.getContext('2d')!;
     this.k = inkCanvas.getContext('2d')!;
-    this.probe = document.createElementNS(SVGNS, 'svg');
-    this.probe.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
-    document.body.appendChild(this.probe);
 
     inkCanvas.addEventListener('pointerdown', this.down);
     inkCanvas.addEventListener('pointermove', this.move);
@@ -80,7 +107,6 @@ export class TracingBoard {
     this.inkCanvas.removeEventListener('pointermove', this.move);
     this.inkCanvas.removeEventListener('pointerup', this.up);
     this.inkCanvas.removeEventListener('pointercancel', this.up);
-    this.probe.remove();
   }
 
   /** Show a new letter, given as its list of stroke paths. */
@@ -95,18 +121,8 @@ export class TracingBoard {
   }
 
   private sample(d: string): Stroke {
-    const p = document.createElementNS(SVGNS, 'path');
-    p.setAttribute('d', d);
-    this.probe.appendChild(p);
-    const L = p.getTotalLength();
-    const n = Math.max(2, Math.ceil(L / 3));
-    const pts: GuidePt[] = [];
-    for (let i = 0; i <= n; i++) {
-      const q = p.getPointAtLength((L * i) / n);
-      pts.push({ x: q.x, y: q.y });
-    }
-    p.remove();
-    return { path: new Path2D(d), pts, done: false, fwd: -1, bwd: n + 1, fwdBy: null, bwdBy: null };
+    const pts = guidePoints(d);
+    return { path: new Path2D(d), pts, done: false, fwd: -1, bwd: pts.length, fwdBy: null, bwdBy: null };
   }
 
   private xf(ctx: CanvasRenderingContext2D) {
@@ -123,9 +139,13 @@ export class TracingBoard {
     const r = this.paper.getBoundingClientRect();
     if (!r.width) return;
     this.dpr = Math.min(devicePixelRatio || 1, 2);
+    const w = Math.round(r.width * this.dpr);
+    const h = Math.round(r.height * this.dpr);
     for (const c of [this.guide, this.inkCanvas]) {
-      c.width = Math.round(r.width * this.dpr);
-      c.height = Math.round(r.height * this.dpr);
+      // Setting a canvas size wipes it and makes the iPad set aside new memory, even when
+      // the size is the same. Only do it when the paper really changed size.
+      if (c.width !== w) c.width = w;
+      if (c.height !== h) c.height = h;
     }
     const m = 18;
     const s = Math.min(r.width / (100 + 2 * m), r.height / (140 + 2 * m));
@@ -228,10 +248,9 @@ export class TracingBoard {
   }
 
   private toLetter(e: PointerEvent): Pt {
-    const r = this.inkCanvas.getBoundingClientRect();
     // Apple Pencil gets a line that thickens with pressure. Fingers get a steady line.
     const w = e.pointerType === 'pen' ? 6 + 6 * (e.pressure || 0.5) : 9;
-    return { x: (e.clientX - r.left - this.T.ox) / this.T.s, y: (e.clientY - r.top - this.T.oy) / this.T.s, w };
+    return { x: (e.clientX - this.box.left - this.T.ox) / this.T.s, y: (e.clientY - this.box.top - this.T.oy) / this.T.s, w };
   }
 
   // A stroke counts only when her finger has followed it, without jumping, nearly to the end.
@@ -331,6 +350,10 @@ export class TracingBoard {
     } catch {
       /* ignore */
     }
+    // The Pencil reports up to 240 points a second. Measure the paper once per line here,
+    // so each of those points is just arithmetic.
+    const r = this.inkCanvas.getBoundingClientRect();
+    this.box = { left: r.left, top: r.top };
     this.cur = { color: this.color, pts: [] };
     this.ink.push(this.cur);
     this.xf(this.k);

@@ -34,13 +34,22 @@ export function App() {
 /** Stop the iPad from scrolling, zooming, or opening long-press menus while Codie plays. */
 function keepPageStill() {
   const stop = (e: Event) => e.preventDefault();
+  // A one-finger drag inside a list marked data-scroll (the picture gallery) is allowed to scroll it.
+  const stopMove = (e: TouchEvent) => {
+    const inList = e.target instanceof Element && e.target.closest('[data-scroll]');
+    if (!inList || e.touches.length > 1) e.preventDefault();
+  };
   const unlock = () => Sound.unlock();
   const opts = { passive: false } as const;
-  const events = ['touchmove', 'gesturestart', 'gesturechange', 'gestureend', 'dblclick', 'contextmenu'];
+  const events = ['gesturestart', 'gesturechange', 'gestureend', 'dblclick', 'contextmenu'];
   events.forEach((t) => document.addEventListener(t, stop, opts));
+  document.addEventListener('touchmove', stopMove, opts);
   document.addEventListener('pointerdown', unlock, { capture: true });
+  const cancelWarmUp = Sound.warmUp();
   return () => {
     events.forEach((t) => document.removeEventListener(t, stop));
+    document.removeEventListener('touchmove', stopMove);
     document.removeEventListener('pointerdown', unlock, { capture: true });
+    cancelWarmUp();
   };
 }

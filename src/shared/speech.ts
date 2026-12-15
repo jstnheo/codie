@@ -4,7 +4,9 @@ import { Sound } from './sound';
 export function say(text: string): void {
   try {
     if (!Sound.on || !window.speechSynthesis) return;
-    speechSynthesis.cancel();
+    // Only interrupt when something is actually being said. Cancelling a quiet voice does
+    // nothing useful, and on iPad it can delay or swallow the words that follow.
+    if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.rate = 0.85;
     u.pitch = 1.25;
@@ -16,7 +18,8 @@ export function say(text: string): void {
 
 export function hush(): void {
   try {
-    window.speechSynthesis?.cancel();
+    const synth = window.speechSynthesis;
+    if (synth && (synth.speaking || synth.pending)) synth.cancel();
   } catch {
     /* ignore */
   }
