@@ -40,6 +40,9 @@ export function Home({ onOpen }: { onOpen: (s: Screen) => void }) {
           <ColoringTileArt />
           <b>123</b>
         </button>
+        <button className="tile tile-memory" aria-label="Memory cards" onClick={() => open('memory')}>
+          <MemoryTileArt />
+        </button>
       </div>
     </section>
   );
@@ -69,6 +72,19 @@ const ColoringTileArt = () => (
     <g fontFamily="Fredoka,sans-serif" fontWeight="700" fontSize="26" fill="#2b2350" textAnchor="middle">
       <text x="74" y="124">1</text>
       <text x="58" y="80">1</text>
+    </g>
+  </svg>
+);
+
+const MemoryTileArt = () => (
+  <svg viewBox="0 0 200 200">
+    <g transform="rotate(-10 70 100)">
+      <rect x="22" y="42" width="96" height="120" rx="20" fill="#7b5cff" stroke="#fff" strokeWidth="7" />
+      <path d="M70 76l8 18l19 2l-14 13l4 19l-17-10l-17 10l4-19l-14-13l19-2z" fill="#ffd23f" stroke="#fff" strokeWidth="3" strokeLinejoin="round" />
+    </g>
+    <g transform="rotate(9 132 104)">
+      <rect x="84" y="46" width="96" height="120" rx="20" fill="#fff" stroke="#2b2350" strokeWidth="4" />
+      <path d="M132 136c-26-16-34-30-28-42c5-10 20-11 28 1c8-12 23-11 28-1c6 12-2 26-28 42z" fill="#ff4d8d" stroke="#2b2350" strokeWidth="4" strokeLinejoin="round" />
     </g>
   </svg>
 );
