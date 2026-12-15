@@ -2,6 +2,11 @@
 
 Short notes on choices we've made, newest first.
 
+## 2026-12-15: 3-in-a-row letter practice
+- **A third mode in ABC.** A grown-up picks a letter from a grid, then Codie traces it three times, left to right. Only the green-ringed slot takes touches; the next one lights up when she finishes, and the voice counts "one, two, three".
+- **Each paper is its own `TraceSlot`**, so the single-letter modes and 3-in-a-row share the same tracing code. The count lives in `ROW_LENGTH` in `letters.ts` if we ever want 2 or 4.
+- In portrait the three slots fill the width and the arrows move underneath, so the letters stay big.
+
 ## 2026-12-15: Starting stack and workflow
 - **Web app first, native iPad later.** React + TypeScript with Vite, installable as a PWA. Capacitor will wrap the same code into an App Store app later, so nothing gets rewritten.
 - **Drawing uses canvas and Pointer Events**, which handle finger and Apple Pencil (with pressure) the same way.
