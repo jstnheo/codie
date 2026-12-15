@@ -4,7 +4,7 @@ Short notes on choices we've made, newest first.
 
 ## 2026-12-15: Dolphin picture, and pictures drawn from templates
 - **Printable templates are inspiration, not artwork we copy.** The app is public, and free printables are usually for personal use only. So when Justin shares one, we draw our own version of the idea as simple shapes.
-- **A little challenging:** Justin found 10 regions too easy. Pictures aim for about 20-25 regions and at most 5 colors, with every region still big enough for a fingertip and its number circle. The number circles got a bit smaller (radius 16 instead of 19) to make room for the detail.
+- **A little challenging:** Justin found 10 regions too easy. Every picture now has about 15-21 regions and at most 5 colors (the first six were redrawn to match), with every region still big enough for a fingertip and its number circle. The number circles got a bit smaller (radius 16 instead of 19) to make room for the detail.
 - **The picture gallery scrolls** once there are more than fit on screen.
 - **Thumbnails fade the whole finished picture** with a white veil, instead of fading each shape, so shapes tucked behind others don't show through.
 
