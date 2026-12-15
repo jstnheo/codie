@@ -1,7 +1,9 @@
 // Color-by-number pictures. Each uses a 400 x 400 box and is drawn in order.
 // A region with `n` is tappable: n is its palette number and `l` is where its number label sits.
 // A `deco` item is a fixed decoration (eyes, clouds) in the given color.
-// To add a picture, copy one below and change the shapes and colors.
+// Later items cover earlier ones, so a shape can tuck under another (fin under body, seaweed under sand).
+// To add a picture, copy one below and change the shapes and colors. Keep it to ~10-15 big regions and
+// 3-5 colors, and give every label room for its circle. Pictures must be our own drawings, not traced.
 
 export type Region = { n: number; d: string; l: [number, number]; t?: string };
 export type Deco = { deco: string; d: string; t?: string };
@@ -99,6 +101,28 @@ export const PICTURES: Picture[] = [
       { deco: '#5b3b8c', d: E(200, 212, 12, 70) },
       { deco: 'none', d: 'M196 146Q185 105 165 95' },
       { deco: 'none', d: 'M204 146Q215 105 235 95' },
+    ],
+  },
+  {
+    // A dolphin leaping over the waves. An original drawing for this app.
+    id: 'dolphin',
+    colors: ['#9fdcff', '#2f7fd6', '#8e9fb5', '#ffd23f', '#46c96b'],
+    items: [
+      { n: 1, d: R(0, 0, 400, 400), l: [50, 150] },
+      { n: 4, d: C(62, 62, 34), l: [62, 62] },
+      { deco: '#fff', d: CLOUD(330, 70) },
+      { n: 2, d: 'M0 240Q25 224 50 240T100 240T150 240T200 240T250 240T300 240T350 240T400 240V400H0Z', l: [200, 300] },
+      { n: 5, d: 'M24 400C0 360 56 340 30 296C16 270 44 262 40 250C88 272 80 300 92 324C108 356 74 372 90 400Z', l: [56, 318] },
+      { n: 5, d: 'M310 400C286 364 340 344 318 304C306 280 332 270 330 258C376 282 364 306 376 330C390 360 356 376 372 400Z', l: [344, 320] },
+      { n: 4, d: 'M0 342Q100 318 200 342T400 338V400H0Z', l: [150, 372] },
+      { deco: '#ff9cc8', d: 'M246 388Q272 340 298 388Q272 398 246 388Z' },
+      { deco: 'none', d: 'M272 360V390M260 368L266 390M284 368L278 390' },
+      { n: 3, d: 'M150 112Q160 30 236 16Q204 54 214 98Z', l: [196, 66] },
+      { n: 3, d: 'M128 206C84 184 34 196 14 240C56 252 96 246 116 232C108 260 96 282 88 306C134 286 154 252 150 214Z', l: [70, 228] },
+      { n: 3, d: 'M222 140Q222 210 180 236Q270 232 290 140Z', l: [246, 196] },
+      { n: 3, d: 'M112 222C112 136 180 80 252 80C306 80 340 104 354 126C366 128 380 132 382 142C374 152 358 154 342 152C314 158 300 150 272 152C216 156 184 180 152 228Z', l: [236, 116] },
+      { deco: INK, d: C(320, 118, 8) },
+      { deco: 'none', d: 'M344 150Q358 156 370 148' },
     ],
   },
 ];

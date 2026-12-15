@@ -2,6 +2,12 @@
 
 Short notes on choices we've made, newest first.
 
+## 2026-12-15: Dolphin picture, and pictures drawn from templates
+- **Printable templates are inspiration, not artwork we copy.** The app is public, and free printables are usually for personal use only. So when Justin shares one, we draw our own version of the idea as simple shapes.
+- **Kid-sized pictures:** about 10-15 big regions and 3-5 colors, each region big enough for its number circle.
+- **The picture gallery scrolls** once there are more than fit on screen.
+- **Thumbnails fade the whole finished picture** with a white veil, instead of fading each shape, so shapes tucked behind others don't show through.
+
 ## 2026-12-15: Kitty and Owl, two quiet friends
 - **A white kitty in a pink dress and a fluffy blue owl sit in the bottom-left corner of every screen.** They blink every few seconds, wave when Codie comes to the home screen, and smile and hop whenever an activity celebrates. Justin asked for them to stay very subtle. Their names are placeholders until Codie picks real ones.
 - **Both are original drawings** made for this app in `src/shared/friends/friends.svg`, not copied from any show. (We tried a rig called Emma first; Justin preferred these two.)
