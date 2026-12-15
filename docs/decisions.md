@@ -2,6 +2,11 @@
 
 Short notes on choices we've made, newest first.
 
+## 2026-12-15: When a traced stroke counts as done
+- **She has to follow each stroke from one end to (nearly) the other.** The board tracks where along the stroke her finger is, and the stroke finishes at 93% of the way, which is what felt right on C. Before, any touch counted for the road up to 14 units ahead, so short strokes, O, P, D and others finished with pieces missing.
+- **Either direction counts**, and she can lift her finger and carry on, as long as she starts again close to where she stopped. Rounding off a sharp corner (like the points of a W) is fine.
+- The knobs are at the top of `TracingBoard.ts` (`NEED`, `TOL`, `RESUME`, `CORNER`) if it ever feels too hard.
+
 ## 2026-12-15: Kitty and Owl, two quiet friends
 - **A white kitty in a pink dress and a fluffy blue owl sit in the bottom-left corner of every screen.** They blink every few seconds, wave when Codie comes to the home screen, and smile and hop whenever an activity celebrates. Justin asked for them to stay very subtle. Their names are placeholders until Codie picks real ones.
 - **Both are original drawings** made for this app in `src/shared/friends/friends.svg`, not copied from any show. (We tried a rig called Emma first; Justin preferred these two.)
