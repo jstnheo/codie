@@ -1,0 +1,292 @@
+// The drawing surface for letter tracing. It draws the guide letter, records Codie's
+// strokes from finger or Apple Pencil, and works out when each stroke is traced.
+// It is plain TypeScript (no React) because it updates on every pointer move.
+
+const SVGNS = 'http://www.w3.org/2000/svg';
+const RAINBOW = ['#ff4d4d', '#ff9a2e', '#ffd23f', '#46c96b', '#4fb3ff', '#9b6bff'];
+
+/** Tuning. Make these more forgiving if tracing feels too hard. */
+const ROAD = 26; // width of the pale "road" she traces along, in letter units
+const TOL = 14; // how close a touch must be to count, in letter units
+const NEED = 0.85; // share of a stroke that must be covered
+const PALM_MS = 3000; // ignore finger touches this long after the Pencil was used
+
+type Pt = { x: number; y: number; w: number };
+type GuidePt = { x: number; y: number; hit: boolean };
+type Stroke = { path: Path2D; pts: GuidePt[]; done: boolean };
+type Ink = { color: string; pts: Pt[] };
+
+export type BoardEvents = {
+  onStrokeDone: () => void;
+  onLetterDone: () => void;
+};
+
+export class TracingBoard {
+  private g: CanvasRenderingContext2D;
+  private k: CanvasRenderingContext2D;
+  private probe: SVGSVGElement;
+  private strokes: Stroke[] = [];
+  private ink: Ink[] = [];
+  private cur: Ink | null = null;
+  private active: number | null = null;
+  private won = false;
+  private penAt = 0;
+  private dpr = 1;
+  private T = { s: 1, ox: 0, oy: 0 };
+  private ro: ResizeObserver;
+  color = '#ff4d8d';
+
+  constructor(
+    private paper: HTMLElement,
+    private guide: HTMLCanvasElement,
+    private inkCanvas: HTMLCanvasElement,
+    private events: BoardEvents,
+  ) {
+    this.g = guide.getContext('2d')!;
+    this.k = inkCanvas.getContext('2d')!;
+    this.probe = document.createElementNS(SVGNS, 'svg');
+    this.probe.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+    document.body.appendChild(this.probe);
+
+    inkCanvas.addEventListener('pointerdown', this.down);
+    inkCanvas.addEventListener('pointermove', this.move);
+    inkCanvas.addEventListener('pointerup', this.up);
+    inkCanvas.addEventListener('pointercancel', this.up);
+    this.ro = new ResizeObserver(() => this.resize());
+    this.ro.observe(paper);
+  }
+
+  destroy() {
+    this.ro.disconnect();
+    this.inkCanvas.removeEventListener('pointerdown', this.down);
+    this.inkCanvas.removeEventListener('pointermove', this.move);
+    this.inkCanvas.removeEventListener('pointerup', this.up);
+    this.inkCanvas.removeEventListener('pointercancel', this.up);
+    this.probe.remove();
+  }
+
+  /** Show a new letter, given as its list of stroke paths. */
+  setLetter(paths: string[]) {
+    this.strokes = paths.map((d) => this.sample(d));
+    this.ink = [];
+    this.won = false;
+    this.active = null;
+    this.cur = null;
+    this.drawGuide();
+    this.drawInk();
+  }
+
+  private sample(d: string): Stroke {
+    const p = document.createElementNS(SVGNS, 'path');
+    p.setAttribute('d', d);
+    this.probe.appendChild(p);
+    const L = p.getTotalLength();
+    const n = Math.max(2, Math.ceil(L / 3));
+    const pts: GuidePt[] = [];
+    for (let i = 0; i <= n; i++) {
+      const q = p.getPointAtLength((L * i) / n);
+      pts.push({ x: q.x, y: q.y, hit: false });
+    }
+    p.remove();
+    return { path: new Path2D(d), pts, done: false };
+  }
+
+  private xf(ctx: CanvasRenderingContext2D) {
+    const { dpr, T } = this;
+    ctx.setTransform(dpr * T.s, 0, 0, dpr * T.s, dpr * T.ox, dpr * T.oy);
+  }
+
+  private clear(ctx: CanvasRenderingContext2D) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+  }
+
+  private resize() {
+    const r = this.paper.getBoundingClientRect();
+    if (!r.width) return;
+    this.dpr = Math.min(devicePixelRatio || 1, 2);
+    for (const c of [this.guide, this.inkCanvas]) {
+      c.width = Math.round(r.width * this.dpr);
+      c.height = Math.round(r.height * this.dpr);
+    }
+    const m = 18;
+    const s = Math.min(r.width / (100 + 2 * m), r.height / (140 + 2 * m));
+    this.T = { s, ox: (r.width - 100 * s) / 2, oy: (r.height - 140 * s) / 2 };
+    this.drawGuide();
+    this.drawInk();
+  }
+
+  private arrow(s: Stroke) {
+    const g = this.g;
+    const n = s.pts.length;
+    const a = s.pts[Math.min(7, n - 2)];
+    const b = s.pts[Math.min(9, n - 1)];
+    g.save();
+    g.translate(b.x, b.y);
+    g.rotate(Math.atan2(b.y - a.y, b.x - a.x));
+    g.beginPath();
+    g.moveTo(6, 0);
+    g.lineTo(-4, -6);
+    g.lineTo(-4, 6);
+    g.closePath();
+    g.fillStyle = '#22c55e';
+    g.fill();
+    g.restore();
+  }
+
+  private drawGuide() {
+    const g = this.g;
+    this.clear(g);
+    this.xf(g);
+    g.lineCap = g.lineJoin = 'round';
+    let grad: CanvasGradient | null = null;
+    if (this.won) {
+      grad = g.createLinearGradient(0, 10, 0, 130);
+      RAINBOW.forEach((c, i) => grad!.addColorStop(i / (RAINBOW.length - 1), c));
+    }
+    for (const s of this.strokes) {
+      g.lineWidth = ROAD;
+      g.strokeStyle = grad ?? (s.done ? '#ffe58a' : '#ece6ff');
+      g.stroke(s.path);
+    }
+    if (this.won) return;
+    g.setLineDash([5, 7]);
+    g.lineWidth = 2.5;
+    g.strokeStyle = '#a899e8';
+    for (const s of this.strokes) if (!s.done) g.stroke(s.path);
+    g.setLineDash([]);
+    const next = this.strokes.findIndex((s) => !s.done);
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    this.strokes.forEach((s, i) => {
+      if (s.done) return;
+      const p = s.pts[0];
+      const isNext = i === next;
+      if (isNext) this.arrow(s);
+      g.beginPath();
+      g.arc(p.x, p.y, isNext ? 9 : 7, 0, 7);
+      g.fillStyle = isNext ? '#22c55e' : '#c9bff5';
+      g.fill();
+      g.fillStyle = '#fff';
+      g.font = `700 ${isNext ? 11 : 9}px Fredoka, sans-serif`;
+      g.fillText(String(i + 1), p.x, p.y + 0.5);
+    });
+  }
+
+  private seg(a: Pt, b: Pt, col: string) {
+    const k = this.k;
+    k.strokeStyle = col;
+    k.lineWidth = (a.w + b.w) / 2;
+    k.beginPath();
+    k.moveTo(a.x, a.y);
+    k.lineTo(b.x, b.y);
+    k.stroke();
+  }
+
+  private dot(p: Pt, col: string) {
+    const k = this.k;
+    k.fillStyle = col;
+    k.beginPath();
+    k.arc(p.x, p.y, p.w / 2, 0, 7);
+    k.fill();
+  }
+
+  private drawInk() {
+    const k = this.k;
+    this.clear(k);
+    this.xf(k);
+    k.lineCap = k.lineJoin = 'round';
+    for (const st of this.ink) {
+      this.dot(st.pts[0], st.color);
+      for (let i = 1; i < st.pts.length; i++) this.seg(st.pts[i - 1], st.pts[i], st.color);
+    }
+  }
+
+  private toLetter(e: PointerEvent): Pt {
+    const r = this.inkCanvas.getBoundingClientRect();
+    // Apple Pencil gets a line that thickens with pressure. Fingers get a steady line.
+    const w = e.pointerType === 'pen' ? 6 + 6 * (e.pressure || 0.5) : 9;
+    return { x: (e.clientX - r.left - this.T.ox) / this.T.s, y: (e.clientY - r.top - this.T.oy) / this.T.s, w };
+  }
+
+  private hit(p: { x: number; y: number }) {
+    if (this.won) return;
+    let changed = false;
+    for (const s of this.strokes) {
+      if (s.done) continue;
+      let h = 0;
+      for (const q of s.pts) {
+        if (!q.hit) {
+          const dx = q.x - p.x;
+          const dy = q.y - p.y;
+          if (dx * dx + dy * dy < TOL * TOL) q.hit = true;
+        }
+        if (q.hit) h++;
+      }
+      if (h / s.pts.length >= NEED) {
+        s.done = true;
+        changed = true;
+      }
+    }
+    if (!changed) return;
+    if (this.strokes.every((s) => s.done)) {
+      this.won = true;
+      this.drawGuide();
+      this.events.onLetterDone();
+    } else {
+      this.drawGuide();
+      this.events.onStrokeDone();
+    }
+  }
+
+  private addPt(e: PointerEvent) {
+    const cur = this.cur!;
+    const p = this.toLetter(e);
+    const last = cur.pts[cur.pts.length - 1];
+    if (last) {
+      const d = Math.hypot(p.x - last.x, p.y - last.y);
+      if (d < 0.6) return;
+      // Fill in fast strokes so quick swipes still count.
+      for (let t = 4; t < d; t += 4) this.hit({ x: last.x + ((p.x - last.x) * t) / d, y: last.y + ((p.y - last.y) * t) / d });
+      cur.pts.push(p);
+      this.seg(last, p, cur.color);
+    } else {
+      cur.pts.push(p);
+      this.dot(p, cur.color);
+    }
+    this.hit(p);
+  }
+
+  private down = (e: PointerEvent) => {
+    e.preventDefault();
+    if (e.pointerType === 'pen') this.penAt = Date.now();
+    else if (e.pointerType === 'touch' && Date.now() - this.penAt < PALM_MS) return; // palm resting while using the Pencil
+    if (this.active !== null) return;
+    this.active = e.pointerId;
+    try {
+      this.inkCanvas.setPointerCapture(e.pointerId);
+    } catch {
+      /* ignore */
+    }
+    this.cur = { color: this.color, pts: [] };
+    this.ink.push(this.cur);
+    this.xf(this.k);
+    this.k.lineCap = this.k.lineJoin = 'round';
+    this.addPt(e);
+  };
+
+  private move = (e: PointerEvent) => {
+    if (e.pointerId !== this.active) return;
+    e.preventDefault();
+    if (e.pointerType === 'pen') this.penAt = Date.now();
+    const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+    (evs.length ? evs : [e]).forEach((ev) => this.addPt(ev));
+  };
+
+  private up = (e: PointerEvent) => {
+    if (e.pointerId === this.active) {
+      this.active = null;
+      this.cur = null;
+    }
+  };
+}
