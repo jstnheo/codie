@@ -10,12 +10,14 @@ type Props = {
   attempt: number;
   /** A locked slot ignores touches (it's waiting its turn). */
   locked?: boolean;
+  /** Less white space around the letter, for narrow papers. */
+  tight?: boolean;
   className?: string;
   onDone: () => void;
 };
 
 /** One sheet of paper with a letter to trace. The ABC screen shows one; 3-in-a-row shows three. */
-export function TraceSlot({ letter, color, attempt, locked = false, className = '', onDone }: Props) {
+export function TraceSlot({ letter, color, attempt, locked = false, tight = false, className = '', onDone }: Props) {
   const paperRef = useRef<HTMLDivElement>(null);
   const guideRef = useRef<HTMLCanvasElement>(null);
   const inkRef = useRef<HTMLCanvasElement>(null);
@@ -30,6 +32,7 @@ export function TraceSlot({ letter, color, attempt, locked = false, className = 
       onStrokeDone: () => Sound.pop(),
       onLetterDone: () => doneRef.current(),
     });
+    board.margin = tight ? 6 : 18;
     boardRef.current = board;
     return () => board.destroy();
   }, []);

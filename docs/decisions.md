@@ -2,6 +2,11 @@
 
 Short notes on choices we've made, newest first.
 
+## 2026-12-15: Codie's name as one word
+- **The Codie mode shows C-O-D-I-E in one row** instead of one letter at a time, so she sees that a word is written left to right. It works like 3-in-a-row: only the green-ringed letter takes touches, the next one lights up when she finishes, and the voice names each letter as it comes up.
+- **No back and next arrows** in this mode, since there's only one word. The whole width goes to the five letters, and Start over begins the word again.
+- **Less white space around each letter** (`margin` on the board, set with `tight` on `TraceSlot`), so the letters stay big in portrait: about 137 x 192 px on an 11-inch iPad, 201 x 282 px in landscape.
+
 ## 2026-12-15: Memory card game
 - **Three levels: 8, 16 and 24 cards.** The level buttons are little 2x2, 3x3 and 4x4 grids, so Codie can tell them apart without reading. The last level she picked is remembered.
 - **Twelve original animals:** Kitty and Owl (the corner friends), plus a turtle, tiger cub, puppy, bunny, piggy, duck, frog, elephant, lion and panda. Each game picks the animals it needs at random. No show characters or look-alikes: the tiger cub wears no clothes and the puppy is brown and cream.

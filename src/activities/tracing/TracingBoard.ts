@@ -83,6 +83,8 @@ export class TracingBoard {
   color = '#ff4d8d';
   /** When true the board ignores touches (used for the waiting slots in 3-in-a-row). */
   locked = false;
+  /** Space around the letter, in letter units. Narrow papers (Codie's name) use less, so the letter is bigger. */
+  margin = 18;
 
   constructor(
     private paper: HTMLElement,
@@ -147,7 +149,7 @@ export class TracingBoard {
       if (c.width !== w) c.width = w;
       if (c.height !== h) c.height = h;
     }
-    const m = 18;
+    const m = this.margin;
     const s = Math.min(r.width / (100 + 2 * m), r.height / (140 + 2 * m));
     this.T = { s, ox: (r.width - 100 * s) / 2, oy: (r.height - 140 * s) / 2 };
     this.drawGuide();
