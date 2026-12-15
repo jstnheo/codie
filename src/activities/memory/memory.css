@@ -4,8 +4,9 @@
 .table { flex: 1; min-height: 0; display: grid; place-items: center; padding: 4px 20px 20px; }
 .cards { display: grid; }
 /* Keep the cards out of Kitty and Owl's corner, so they never hide a card:
-   on the left in landscape (where there's spare width), at the bottom in portrait. */
-@media (orientation: landscape) { .table { padding-left: calc(15vmin + env(safe-area-inset-left)); } }
+   on the left in landscape (where there's spare width), at the bottom in portrait.
+   The same space on the right keeps the block of cards centered on the screen. */
+@media (orientation: landscape) { .table { padding-left: calc(15vmin + env(safe-area-inset-left)); padding-right: calc(15vmin + env(safe-area-inset-right)); } }
 @media (orientation: portrait) { .table { padding-bottom: calc(13vmin + env(safe-area-inset-bottom)); } }
 
 .mcard { width: var(--card); height: var(--card); perspective: 900px; touch-action: none; transition: opacity 0.35s, transform 0.35s; }
