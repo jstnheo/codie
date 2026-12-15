@@ -2,12 +2,13 @@ import { useEffect, useState } from 'react';
 import { Home } from './Home';
 import { TracingActivity } from '../activities/tracing/TracingActivity';
 import { ColoringActivity } from '../activities/coloring/ColoringActivity';
+import { MemoryActivity } from '../activities/memory/MemoryActivity';
 import { Celebration } from '../shared/Celebration';
 import { Friends } from '../shared/friends/Friends';
 import { Sound } from '../shared/sound';
 import { hush } from '../shared/speech';
 
-export type Screen = 'home' | 'tracing' | 'coloring';
+export type Screen = 'home' | 'tracing' | 'coloring' | 'memory';
 
 export function App() {
   const [screen, setScreen] = useState<Screen>('home');
@@ -25,6 +26,7 @@ export function App() {
       {screen === 'home' && <Home onOpen={go} />}
       {screen === 'tracing' && <TracingActivity onHome={goHome} />}
       {screen === 'coloring' && <ColoringActivity onHome={goHome} />}
+      {screen === 'memory' && <MemoryActivity onHome={goHome} />}
       <Friends place={screen === 'home' ? 'home' : 'corner'} />
       <Celebration />
     </>

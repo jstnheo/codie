@@ -1,0 +1,31 @@
+.memory-screen { background: #6cc79a; }
+.memory-screen .seg button { padding: 0 18px; display: grid; place-items: center; }
+/* The table fills the screen under the bar. The cards' size comes from MemoryActivity. */
+.table { flex: 1; min-height: 0; display: grid; place-items: center; padding: 4px 20px 20px; }
+.cards { display: grid; }
+/* Keep the cards out of Kitty and Owl's corner, so they never hide a card:
+   on the left in landscape (where there's spare width), at the bottom in portrait. */
+@media (orientation: landscape) { .table { padding-left: calc(15vmin + env(safe-area-inset-left)); } }
+@media (orientation: portrait) { .table { padding-bottom: calc(13vmin + env(safe-area-inset-bottom)); } }
+
+.mcard { width: var(--card); height: var(--card); perspective: 900px; touch-action: none; transition: opacity 0.35s, transform 0.35s; }
+.mflip {
+  position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d;
+  transition: transform 0.4s ease; border-radius: 22%;
+}
+.mcard.up .mflip { transform: rotateY(180deg); }
+.mback, .mface {
+  position: absolute; inset: 0; border-radius: 18%; overflow: hidden; -webkit-backface-visibility: hidden; backface-visibility: hidden;
+  box-shadow: 0 6px 0 rgba(43, 35, 80, 0.2);
+}
+.mback { background: #7b5cff; border: 5px solid #fff; }
+.mback svg { width: 100%; height: 100%; }
+.mface { transform: rotateY(180deg); border: 5px solid #fff; display: grid; place-items: center; }
+.mface svg { width: 88%; height: 88%; }
+.mcard:active:not(.up) .mflip { transform: scale(0.95); }
+/* A matched pair shrinks and fades away, and its space stays empty so the other cards don't move. */
+.mcard.gone { opacity: 0; transform: scale(0.6); pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mflip, .mcard { transition-duration: 0.01s; }
+}
