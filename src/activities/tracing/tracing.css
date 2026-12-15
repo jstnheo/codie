@@ -34,3 +34,7 @@
   .row-stage > .round { grid-row: 2; }
   .row-stage > .round:last-child { grid-column: 3; }
 }
+@media (orientation: portrait) {
+  /* In 3-in-a-row the back arrow sits in the bottom-left corner, so the friends step to its right. */
+  body:has(.row-stage) .fr { left: calc(108px + env(safe-area-inset-left)); }
+}
