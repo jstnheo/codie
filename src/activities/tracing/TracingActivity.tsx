@@ -109,10 +109,10 @@ export function TracingActivity({ onHome }: { onHome: () => void }) {
         <RoundButton label="Home" onPress={onHome}><HomeIcon /></RoundButton>
         <div className="seg">
           <button className={mode === 'abc' ? 'on' : ''} onClick={() => switchMode('abc')}>ABC</button>
-          <button className={mode === 'name' ? 'on' : ''} onClick={() => switchMode('name')}>Codie</button>
           <button className={mode === 'row' ? 'on' : ''} aria-label="Three in a row" onClick={() => switchMode('row')}>
             {(rowLetter ?? 'A').repeat(ROW_LENGTH)}
           </button>
+          <button className={mode === 'name' ? 'on' : ''} onClick={() => switchMode('name')}>Codie</button>
         </div>
         <div className="grow" />
         <div className="crayons">
