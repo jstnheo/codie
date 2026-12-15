@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import './tracing.css';
-import { LETTER_SETS, ROW_LENGTH } from './letters';
+import { LETTER_SETS, ROW_LENGTH, WORDS } from './letters';
 import { TraceSlot } from './TraceSlot';
 import { RoundButton } from '../../shared/RoundButton';
 import { GridIcon, HomeIcon, NextIcon, PrevIcon, RestartIcon } from '../../shared/icons';
@@ -11,11 +11,9 @@ import { celebrate } from '../../shared/Celebration';
 const CRAYONS = ['#ff4d8d', '#7b5cff', '#1fb6ff', '#22c55e', '#ff8a00'];
 const ABC = LETTER_SETS.abc;
 
-const NAME = LETTER_SETS.name;
-
 /**
  * abc steps through the alphabet one letter at a time.
- * row: pick a letter, trace it three times. name: trace C-O-D-I-E in one row, left to right.
+ * row: pick a letter, trace it three times. name: trace a word (CODIE, MOM, DAD, SUNNY) in one row, left to right.
  * row and name both lay their letters out side by side and unlock them one at a time.
  */
 type Mode = 'abc' | 'name' | 'row';
@@ -32,6 +30,9 @@ export function TracingActivity({ onHome }: { onHome: () => void }) {
   const [filled, setFilled] = useState(0);
 
   const letter = ABC[idx];
+  // Word mode: which word, from WORDS.
+  const [wordIdx, setWordIdx] = useState(0);
+  const word = WORDS[wordIdx];
 
   // Say each new letter in ABC mode.
   useEffect(() => {
@@ -40,10 +41,10 @@ export function TracingActivity({ onHome }: { onHome: () => void }) {
     say(letter);
   }, [mode, letter, attempt]);
 
-  // Codie's name: say what we're writing and the first letter.
+  // Word mode: say the word we're writing and its first letter.
   useEffect(() => {
-    if (mode === 'name') say(`Let's write Codie! ${NAME[0]}.`);
-  }, [mode, attempt]);
+    if (mode === 'name') say(`Let's write ${word.say}! ${word.letters[0]}.`);
+  }, [mode, word, attempt]);
 
   const restart = () => {
     setAttempt((a) => a + 1);
@@ -71,6 +72,13 @@ export function TracingActivity({ onHome }: { onHome: () => void }) {
     setFilled(0);
     setAttempt((a) => a + 1);
     say(`${L}! Let's write it three times.`);
+  };
+
+  const stepWord = (by: number) => {
+    Sound.tap();
+    setWordIdx((i) => (i + by + WORDS.length) % WORDS.length);
+    setFilled(0);
+    setAttempt((a) => a + 1);
   };
 
   const stepRowLetter = (by: number) => {
@@ -102,19 +110,19 @@ export function TracingActivity({ onHome }: { onHome: () => void }) {
   const onNameSlotDone = () => {
     const n = filled + 1;
     setFilled(n);
-    if (n < NAME.length) {
+    if (n < word.letters.length) {
       // The next letter lights up, and the voice names it.
       Sound.pop();
-      say(NAME[n]);
+      say(word.letters[n]);
       return;
     }
     Sound.yay();
     celebrate(160);
-    say(`${NAME.join(', ')}. You wrote Codie!`);
+    say(`${word.letters.join(', ')}. You wrote ${word.say}!`);
   };
 
   const picking = mode === 'row' && rowLetter === null;
-  const rowLetters = mode === 'name' ? NAME : mode === 'row' && rowLetter ? Array<string>(ROW_LENGTH).fill(rowLetter) : null;
+  const rowLetters = mode === 'name' ? word.letters : mode === 'row' && rowLetter ? Array<string>(ROW_LENGTH).fill(rowLetter) : null;
 
   // The letters side by side; only the green-ringed one takes touches.
   const slots = rowLetters && (
@@ -192,8 +200,14 @@ export function TracingActivity({ onHome }: { onHome: () => void }) {
         </div>
       )}
 
-      {/* One word, so no arrows: the whole width goes to the five letters. */}
-      {mode === 'name' && <div className="stage word-stage">{slots}</div>}
+      {/* Word mode: the arrows step through the words, and Next pulses once the word is done. */}
+      {mode === 'name' && (
+        <div className="stage row-stage word-stage">
+          <RoundButton label="Back" big onPress={() => stepWord(-1)}><PrevIcon /></RoundButton>
+          {slots}
+          <RoundButton label="Next" big pulse={filled === word.letters.length} onPress={() => stepWord(1)}><NextIcon /></RoundButton>
+        </div>
+      )}
     </section>
   );
 }
