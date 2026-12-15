@@ -2,6 +2,10 @@
 
 Short notes on choices we've made, newest first.
 
+## 2026-12-15: Christmas pictures, and skipping show characters
+- **Three Christmas pictures** (tree, stockings, presents), drawn as our own shapes from the ideas in Justin's printables, at 26-27 shapes and 5 colors each.
+- **Templates that show a TV or brand character are skipped** (for example a Bluey page and a Hello Kitty page), the same rule as for the guide characters.
+
 ## 2026-12-15: Harder coloring pictures, plain numbers
 - **25-30 shapes per picture**, still at most 5 colors. Justin found 15-21 a little too easy. All seven pictures were redrawn to 25-26 shapes, and new pictures should aim for 25-30.
 - **Numbers sit on a plain white dot**, without the colored ring around them. Justin found the rings distracting. The dot is a little smaller (radius 13), which also leaves room for smaller shapes. Every shape is still big enough for a fingertip.
