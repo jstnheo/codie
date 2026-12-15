@@ -1,0 +1,46 @@
+/* Kitty and Owl sit in the bottom-left corner, above the screen but below the celebration.
+   pointer-events: none means every tap and pencil stroke goes straight through them. */
+.fr {
+  position: fixed; z-index: 5; pointer-events: none; overflow: visible; aspect-ratio: 300 / 262;
+  left: calc(6px + env(safe-area-inset-left)); bottom: calc(6px + env(safe-area-inset-bottom));
+  transition: width 0.4s ease;
+}
+.fr-home { width: 22vmin; }
+.fr-corner { width: 14vmin; }
+
+/* Faces: calm (open eyes, small smile) is the default. */
+.fr .fr-happy, .fr .fr-big-mouth { display: none; }
+.fr[data-mood='wave'] .fr-calm-mouth, .fr[data-mood='happy'] .fr-calm-mouth { display: none; }
+.fr[data-mood='wave'] .fr-big-mouth, .fr[data-mood='happy'] .fr-big-mouth { display: inline; }
+.fr[data-mood='happy'] .fr-open { display: none; }
+.fr[data-mood='happy'] .fr-happy { display: inline; }
+
+/* Blink: squash the open eyes shut for a moment. Owl blinks a beat after Kitty. */
+.fr .fr-kitty-eyes { transform-origin: 110px 95px; transition: transform 0.07s; }
+.fr .fr-owl-eyes { transform-origin: 235px 172px; transition: transform 0.07s 0.12s; }
+.fr[data-blink] .fr-open { transform: scaleY(0.1); }
+
+/* Wave: Kitty lifts her arm and Owl flaps a wing. */
+.fr .fr-kitty-arm { transform-origin: 134px 162px; }
+.fr .fr-owl-wing { transform-origin: 272px 180px; }
+.fr[data-mood='wave'] .fr-kitty-arm { animation: fr-wave 2.2s ease-in-out; }
+.fr[data-mood='wave'] .fr-owl-wing { animation: fr-flap 0.55s ease-in-out 4; }
+@keyframes fr-wave {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-110deg); }
+  35% { transform: rotate(-90deg); }
+  50% { transform: rotate(-115deg); }
+  65% { transform: rotate(-90deg); }
+  80% { transform: rotate(-110deg); }
+}
+@keyframes fr-flap { 50% { transform: rotate(-35deg); } }
+
+/* Happy: two small hops, Owl just behind Kitty. */
+.fr .fr-kitty, .fr .fr-owl { transform-box: view-box; }
+.fr[data-mood='happy'] .fr-kitty { animation: fr-hop 0.45s ease-out 2; }
+.fr[data-mood='happy'] .fr-owl { animation: fr-hop 0.45s ease-out 0.15s 2; }
+@keyframes fr-hop { 40% { transform: translateY(-14px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fr, .fr * { animation: none !important; transition: none !important; }
+}

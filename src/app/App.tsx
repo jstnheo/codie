@@ -3,7 +3,7 @@ import { Home } from './Home';
 import { TracingActivity } from '../activities/tracing/TracingActivity';
 import { ColoringActivity } from '../activities/coloring/ColoringActivity';
 import { Celebration } from '../shared/Celebration';
-import { Emma } from '../shared/emma/Emma';
+import { Friends } from '../shared/friends/Friends';
 import { Sound } from '../shared/sound';
 import { hush } from '../shared/speech';
 
@@ -25,7 +25,7 @@ export function App() {
       {screen === 'home' && <Home onOpen={go} />}
       {screen === 'tracing' && <TracingActivity onHome={goHome} />}
       {screen === 'coloring' && <ColoringActivity onHome={goHome} />}
-      <Emma place={screen === 'home' ? 'home' : 'corner'} />
+      <Friends place={screen === 'home' ? 'home' : 'corner'} />
       <Celebration />
     </>
   );

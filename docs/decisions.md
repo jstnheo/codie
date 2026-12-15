@@ -2,11 +2,11 @@
 
 Short notes on choices we've made, newest first.
 
-## 2026-12-15: Emma, a quiet guide
-- **Emma is a small friend in the bottom-left corner of every screen.** She blinks every few seconds, waves when Codie comes to the home screen, and smiles big with a little hop whenever an activity celebrates. Justin asked for her to stay very subtle.
-- **She never takes touches** (`pointer-events: none`), so taps and pencil strokes go straight through her. She's bigger on the home screen and smaller in activities.
-- **Built from Justin's "Emma Rig" parts sheet** (kept in `docs/art/emma-rig.svg`). The assembled pose is `src/shared/emma/emma.svg`; CSS switches the eyes, mouth and arm.
-- **Activities don't need to know about her.** She listens for `celebrate()` through `onCelebrate()`. When a layout puts a button in her corner, that activity's CSS can nudge her (3-in-a-row in portrait does this).
+## 2026-12-15: Kitty and Owl, two quiet friends
+- **A white kitty in a pink dress and a fluffy blue owl sit in the bottom-left corner of every screen.** They blink every few seconds, wave when Codie comes to the home screen, and smile and hop whenever an activity celebrates. Justin asked for them to stay very subtle. Their names are placeholders until Codie picks real ones.
+- **Both are original drawings** made for this app in `src/shared/friends/friends.svg`, not copied from any show. (We tried a rig called Emma first; Justin preferred these two.)
+- **They never take touches** (`pointer-events: none`), so taps and pencil strokes go straight through. They're bigger on the home screen and smaller in activities.
+- **Activities don't need to know about them.** They listen for `celebrate()` through `onCelebrate()`. When a layout puts a button in their corner, that activity's CSS can nudge them (3-in-a-row in portrait does this).
 
 ## 2026-12-15: 3-in-a-row letter practice
 - **A third mode in ABC.** A grown-up picks a letter from a grid, then Codie traces it three times, left to right. Only the green-ringed slot takes touches; the next one lights up when she finishes, and the voice counts "one, two, three".

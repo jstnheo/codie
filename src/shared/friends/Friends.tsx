@@ -1,19 +1,20 @@
 import { useEffect, useState } from 'react';
-import art from './emma.svg?raw';
+import art from './friends.svg?raw';
 import { onCelebrate } from '../Celebration';
-import './emma.css';
+import './friends.css';
 
-// Emma is a small, quiet friend in the corner. She blinks now and then, waves when Codie
-// comes to the home screen, and smiles big whenever celebrate() runs. She never takes touches.
+// Kitty and Owl are two small, quiet friends in the corner (names to be picked by Codie).
+// They blink now and then, wave when Codie comes to the home screen, and cheer whenever
+// celebrate() runs. They never take touches.
 const inner = art.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
 
 type Mood = 'calm' | 'wave' | 'happy';
 
-export function Emma({ place }: { place: 'home' | 'corner' }) {
+export function Friends({ place }: { place: 'home' | 'corner' }) {
   const [mood, setMood] = useState<Mood>('calm');
   const [blink, setBlink] = useState(false);
 
-  // Blink every few seconds, at a slightly different pace each time so it feels alive.
+  // Blink every few seconds, at a slightly different pace each time so they feel alive.
   useEffect(() => {
     let t = 0;
     const next = () => {
@@ -22,7 +23,7 @@ export function Emma({ place }: { place: 'home' | 'corner' }) {
         t = window.setTimeout(() => {
           setBlink(false);
           next();
-        }, 150);
+        }, 160);
       }, 2500 + Math.random() * 4000);
     };
     next();
@@ -55,10 +56,10 @@ export function Emma({ place }: { place: 'home' | 'corner' }) {
 
   return (
     <svg
-      className={`emma emma-${place}`}
+      className={`fr fr-${place}`}
       data-mood={mood}
       data-blink={blink || undefined}
-      viewBox="15 40 475 610"
+      viewBox="0 0 300 262"
       aria-hidden="true"
       dangerouslySetInnerHTML={{ __html: inner }}
     />
