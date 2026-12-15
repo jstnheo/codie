@@ -11,11 +11,18 @@
 
 /* 3-in-a-row: a grown-up picks a letter, then she traces it in each slot from left to right. */
 .picker {
+  /* 26 letters in a centered block, 7 to a row (7, 7, 7, 5), with the short last row centered.
+     --k is one key's size: as big as fits, never under a fingertip (72px). */
+  --k: clamp(72px, min((100vw - 160px) / 8, (100vh - 220px) / 4.8), 120px);
   flex: 1; height: 100%; background: #fff; border-radius: 36px; box-shadow: 0 10px 0 rgba(43, 35, 80, 0.15);
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 14px; padding: 22px; align-content: center; overflow: auto;
+  display: flex; align-items: center; justify-content: center; padding: 22px; overflow: auto;
+}
+.picker-keys {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--k) * 0.16);
+  max-width: calc(var(--k) * 7 + var(--k) * 0.16 * 6); margin: auto;
 }
 .picker button {
-  height: 88px; border-radius: 24px; background: #fff5cc; font: 700 52px/1 var(--font);
+  width: var(--k); height: var(--k); border-radius: 24px; background: #fff5cc; font: 700 calc(var(--k) * 0.58)/1 var(--font);
   box-shadow: 0 5px 0 rgba(43, 35, 80, 0.15); transition: transform 0.1s;
 }
 .picker button:active { transform: translateY(4px) scale(0.96); }

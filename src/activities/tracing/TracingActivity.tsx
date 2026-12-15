@@ -185,9 +185,11 @@ export function TracingActivity({ onHome }: { onHome: () => void }) {
       {picking && (
         <div className="stage">
           <div className="picker">
-            {ABC.map((L) => (
-              <button key={L} aria-label={`Letter ${L}`} onClick={() => pickRowLetter(L)}>{L}</button>
-            ))}
+            <div className="picker-keys">
+              {ABC.map((L) => (
+                <button key={L} aria-label={`Letter ${L}`} onClick={() => pickRowLetter(L)}>{L}</button>
+              ))}
+            </div>
           </div>
         </div>
       )}

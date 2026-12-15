@@ -144,9 +144,13 @@ export function MemoryActivity({ onHome }: { onHome: () => void }) {
   );
 }
 
+/** The biggest a card gets, so a few cards on a huge screen still look like cards. */
+const MAX_CARD = 240;
+
 /**
- * Pick the number of columns that makes the cards as big as possible on this screen,
- * so 24 cards are 6 across in landscape and 4 across in portrait.
+ * Lay the cards out as a squarish block: 8 cards are 4x2, 16 are 4x4, 24 are 6x4
+ * (4x6 in portrait). Long strips like 8x3 are never used, even when they would
+ * make the cards a little bigger. Among the squarish shapes, pick the biggest cards.
  */
 function useTableLayout(ref: React.RefObject<HTMLDivElement | null>, count: number): CSSProperties {
   const [box, setBox] = useState({ w: 0, h: 0 });
@@ -167,13 +171,15 @@ function useTableLayout(ref: React.RefObject<HTMLDivElement | null>, count: numb
   }, [ref]);
 
   const gap = Math.max(10, Math.min(box.w, box.h) * 0.018);
-  let best = { cols: count, size: 0 };
+  let best = { cols: count, size: -1 };
   for (let cols = 2; cols <= count; cols++) {
     if (count % cols) continue;
     const rows = count / cols;
-    const size = Math.min((box.w - gap * (cols - 1)) / cols, (box.h - gap * (rows - 1)) / rows);
+    if (cols > rows * 2 || rows > cols * 2) continue;
+    const size = Math.min(MAX_CARD, (box.w - gap * (cols - 1)) / cols, (box.h - gap * (rows - 1)) / rows);
     if (size > best.size) best = { cols, size };
   }
+  best.size = Math.max(0, best.size);
   return {
     gridTemplateColumns: `repeat(${best.cols}, ${Math.floor(best.size)}px)`,
     gap,

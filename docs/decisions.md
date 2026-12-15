@@ -68,3 +68,4 @@ Justin noticed hang-ups and freezing. These are the lasting choices from the cle
 - **No backend.** Progress lives in the iPad's local storage.
 - **Work happens in the cloud**, through pull requests that Justin reviews and merges. Local development can come later.
 - The first version was ported from a single-file prototype that Justin tried and liked.
+- **Grids stay squarish and centered** (2026-12-15). Long rows looked awkward on a wide screen. Memory cards use only grids where neither side is more than twice the other (8 = 4x2, 16 = 4x4, 24 = 6x4 or 4x6), centered, at most 240px a card. The AAA letter picker is a centered block of 7 per row (7, 7, 7, 5).
