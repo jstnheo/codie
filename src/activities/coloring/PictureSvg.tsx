@@ -28,7 +28,6 @@ export function PictureSvg({ picture: p, mode, filled, wiggle, hideLabels, onTap
               d={it.d}
               transform={it.t}
               fill={fill}
-              fillOpacity={mode === 'thumb' && region ? 0.3 : undefined}
               stroke={INK}
               strokeWidth={4}
               strokeLinejoin="round"
@@ -46,6 +45,8 @@ export function PictureSvg({ picture: p, mode, filled, wiggle, hideLabels, onTap
             />
           );
         })}
+        {/* Thumbnails fade the whole finished picture at once, so shapes tucked behind others stay hidden. */}
+        {mode === 'thumb' && <rect width="400" height="400" fill="#fff" opacity="0.6" />}
         {mode === 'play' && (
           <g style={{ pointerEvents: 'none' }}>
             {p.items.map((it, i) =>
@@ -55,7 +56,7 @@ export function PictureSvg({ picture: p, mode, filled, wiggle, hideLabels, onTap
                     key={wiggle?.index === i ? `w${wiggle.key}` : 'still'}
                     className={`lab ${hideLabels || filled?.has(i) ? 'gone' : ''} ${wiggle?.index === i ? 'wig' : ''}`}
                   >
-                    <circle r="19" fill="#fff" stroke={p.colors[it.n - 1]} strokeWidth="5" />
+                    <circle r="16" fill="#fff" stroke={p.colors[it.n - 1]} strokeWidth="4.5" />
                     <text textAnchor="middle" dominantBaseline="central" y="1">{it.n}</text>
                   </g>
                 </g>

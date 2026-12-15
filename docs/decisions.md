@@ -2,6 +2,12 @@
 
 Short notes on choices we've made, newest first.
 
+## 2026-12-15: Dolphin picture, and pictures drawn from templates
+- **Printable templates are inspiration, not artwork we copy.** The app is public, and free printables are usually for personal use only. So when Justin shares one, we draw our own version of the idea as simple shapes.
+- **A little challenging:** Justin found 10 regions too easy. Every picture now has about 15-21 regions and at most 5 colors (the first six were redrawn to match), with every region still big enough for a fingertip and its number circle. The number circles got a bit smaller (radius 16 instead of 19) to make room for the detail.
+- **The picture gallery scrolls** once there are more than fit on screen.
+- **Thumbnails fade the whole finished picture** with a white veil, instead of fading each shape, so shapes tucked behind others don't show through.
+
 ## 2026-12-15: When a traced stroke counts as done
 - **She has to follow each stroke from one end to (nearly) the other.** The board tracks where along the stroke her finger is, and the stroke finishes at 93% of the way, which is what felt right on C. Before, any touch counted for the road up to 14 units ahead, so short strokes, O, P, D and others finished with pieces missing.
 - **Either direction counts**, and she can lift her finger and carry on, as long as she starts again close to where she stopped. Rounding off a sharp corner (like the points of a W) is fine.
