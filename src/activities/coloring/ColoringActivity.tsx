@@ -28,7 +28,7 @@ export function ColoringActivity({ onHome }: { onHome: () => void }) {
       <div className="bar">
         <RoundButton label="Home" onPress={onHome}><HomeIcon /></RoundButton>
       </div>
-      <div className="grid">
+      <div className="grid" data-scroll>
         {PICTURES.map((p) => {
           const done = finished.includes(p.id);
           return (

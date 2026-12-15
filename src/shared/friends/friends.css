@@ -3,10 +3,11 @@
 .fr {
   position: fixed; z-index: 5; pointer-events: none; overflow: visible; aspect-ratio: 300 / 262;
   left: calc(6px + env(safe-area-inset-left)); bottom: calc(6px + env(safe-area-inset-bottom));
-  transition: width 0.4s ease;
+  /* They shrink into the corner with a transform. Animating their width made the iPad lay out
+     and redraw the whole drawing on every frame, right as a new screen was opening. */
+  width: 22vmin; transform-origin: 0 100%; transition: transform 0.4s ease;
 }
-.fr-home { width: 22vmin; }
-.fr-corner { width: 14vmin; }
+.fr-corner { transform: scale(0.636); } /* 14vmin, as before */
 
 /* Faces: calm (open eyes, small smile) is the default. */
 .fr .fr-happy, .fr .fr-big-mouth { display: none; }

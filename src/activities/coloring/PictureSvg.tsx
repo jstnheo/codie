@@ -13,7 +13,7 @@ type Props = {
 
 export function PictureSvg({ picture: p, mode, filled, wiggle, hideLabels, onTapRegion }: Props) {
   const clipId = `clip-${p.id}-${mode}`;
-  return (
+  const shapes = (
     <svg viewBox="0 0 400 400">
       <defs>
         <clipPath id={clipId}><rect width="400" height="400" rx="34" /></clipPath>
@@ -48,25 +48,32 @@ export function PictureSvg({ picture: p, mode, filled, wiggle, hideLabels, onTap
         })}
         {/* Thumbnails fade the whole finished picture at once, so shapes tucked behind others stay hidden. */}
         {mode === 'thumb' && <rect width="400" height="400" fill="#fff" opacity="0.6" />}
-        {mode === 'play' && (
-          <g style={{ pointerEvents: 'none' }}>
-            {p.items.map((it, i) =>
-              isRegion(it) ? (
-                <g key={i} transform={`translate(${it.l[0]} ${it.l[1]})`}>
-                  <g
-                    key={wiggle?.index === i ? `w${wiggle.key}` : 'still'}
-                    className={`lab ${hideLabels || filled?.has(i) ? 'gone' : ''} ${wiggle?.index === i ? 'wig' : ''}`}
-                  >
-                    <circle r="13" fill="#fff" />
-                    <text textAnchor="middle" dominantBaseline="central" y="1">{it.n}</text>
-                  </g>
-                </g>
-              ) : null,
-            )}
-          </g>
-        )}
       </g>
       <rect x="2" y="2" width="396" height="396" rx="33" fill="none" stroke={INK} strokeWidth="4" />
     </svg>
+  );
+  if (mode !== 'play') return shapes;
+
+  // The number labels sit in their own drawing on top of the picture. When a label wiggles or
+  // fades, the iPad only has to redraw the small labels, not every shape underneath them.
+  return (
+    <>
+      {shapes}
+      <svg viewBox="0 0 400 400" aria-hidden="true" style={{ pointerEvents: 'none' }}>
+        {p.items.map((it, i) =>
+          isRegion(it) ? (
+            <g key={i} transform={`translate(${it.l[0]} ${it.l[1]})`}>
+              <g
+                key={wiggle?.index === i ? `w${wiggle.key}` : 'still'}
+                className={`lab ${hideLabels || filled?.has(i) ? 'gone' : ''} ${wiggle?.index === i ? 'wig' : ''}`}
+              >
+                <circle r="13" fill="#fff" />
+                <text textAnchor="middle" dominantBaseline="central" y="1">{it.n}</text>
+              </g>
+            </g>
+          ) : null,
+        )}
+      </svg>
+    </>
   );
 }
