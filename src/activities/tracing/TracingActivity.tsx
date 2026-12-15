@@ -11,7 +11,13 @@ import { celebrate } from '../../shared/Celebration';
 const CRAYONS = ['#ff4d8d', '#7b5cff', '#1fb6ff', '#22c55e', '#ff8a00'];
 const ABC = LETTER_SETS.abc;
 
-/** abc and name step through a list one letter at a time. row: pick a letter, trace it three times. */
+const NAME = LETTER_SETS.name;
+
+/**
+ * abc steps through the alphabet one letter at a time.
+ * row: pick a letter, trace it three times. name: trace C-O-D-I-E in one row, left to right.
+ * row and name both lay their letters out side by side and unlock them one at a time.
+ */
 type Mode = 'abc' | 'name' | 'row';
 
 export function TracingActivity({ onHome }: { onHome: () => void }) {
@@ -20,20 +26,24 @@ export function TracingActivity({ onHome }: { onHome: () => void }) {
   const [attempt, setAttempt] = useState(0); // bumps on "start over" to reload the same letter
   const [color, setColor] = useState(CRAYONS[0]);
   const [won, setWon] = useState(false);
-  const [nameDone, setNameDone] = useState<Set<number>>(new Set());
-  // 3-in-a-row: the letter a grown-up picked (null shows the picker) and how many slots are traced.
+  // 3-in-a-row: the letter a grown-up picked (null shows the picker).
   const [rowLetter, setRowLetter] = useState<string | null>(null);
+  // In the row modes, how many slots are traced so far.
   const [filled, setFilled] = useState(0);
 
-  const list = mode === 'name' ? LETTER_SETS.name : ABC;
-  const letter = list[idx];
+  const letter = ABC[idx];
 
-  // Say each new letter in the one-at-a-time modes.
+  // Say each new letter in ABC mode.
   useEffect(() => {
-    if (mode === 'row') return;
+    if (mode !== 'abc') return;
     setWon(false);
     say(letter);
   }, [mode, letter, attempt]);
+
+  // Codie's name: say what we're writing and the first letter.
+  useEffect(() => {
+    if (mode === 'name') say(`Let's write Codie! ${NAME[0]}.`);
+  }, [mode, attempt]);
 
   const restart = () => {
     setAttempt((a) => a + 1);
@@ -42,16 +52,13 @@ export function TracingActivity({ onHome }: { onHome: () => void }) {
   };
 
   const go = (i: number) => {
-    const n = (i + list.length) % list.length;
-    if (mode === 'name' && n === 0 && nameDone.size === list.length) setNameDone(new Set());
-    setIdx(n);
+    setIdx((i + ABC.length) % ABC.length);
     setAttempt((a) => a + 1);
   };
 
   const switchMode = (m: Mode) => {
     Sound.tap();
     setMode(m);
-    setNameDone(new Set());
     setIdx(0);
     setRowLetter(null);
     setFilled(0);
@@ -74,15 +81,6 @@ export function TracingActivity({ onHome }: { onHome: () => void }) {
   const onSingleDone = () => {
     setWon(true);
     Sound.yay();
-    if (mode === 'name') {
-      const next = new Set(nameDone).add(idx);
-      setNameDone(next);
-      if (next.size === LETTER_SETS.name.length) {
-        celebrate(160);
-        say('You wrote Codie!');
-        return;
-      }
-    }
     celebrate();
     say(`${letter}! Great job!`);
   };
@@ -101,7 +99,40 @@ export function TracingActivity({ onHome }: { onHome: () => void }) {
     say(`${NUMBER_WORDS[n - 1]}! You wrote ${rowLetter} ${ROW_LENGTH} times!`);
   };
 
+  const onNameSlotDone = () => {
+    const n = filled + 1;
+    setFilled(n);
+    if (n < NAME.length) {
+      // The next letter lights up, and the voice names it.
+      Sound.pop();
+      say(NAME[n]);
+      return;
+    }
+    Sound.yay();
+    celebrate(160);
+    say(`${NAME.join(', ')}. You wrote Codie!`);
+  };
+
   const picking = mode === 'row' && rowLetter === null;
+  const rowLetters = mode === 'name' ? NAME : mode === 'row' && rowLetter ? Array<string>(ROW_LENGTH).fill(rowLetter) : null;
+
+  // The letters side by side; only the green-ringed one takes touches.
+  const slots = rowLetters && (
+    <div className="row-slots">
+      {rowLetters.map((L, i) => (
+        <TraceSlot
+          key={i}
+          letter={L}
+          color={color}
+          attempt={attempt}
+          locked={i !== filled}
+          tight={mode === 'name'}
+          className={i < filled ? 'done' : i === filled ? 'now' : 'wait'}
+          onDone={mode === 'name' ? onNameSlotDone : onRowSlotDone}
+        />
+      ))}
+    </div>
+  );
 
   return (
     <section className="screen tracing-screen">
@@ -135,7 +166,7 @@ export function TracingActivity({ onHome }: { onHome: () => void }) {
         {!picking && <RoundButton label="Start over" onPress={restart}><RestartIcon /></RoundButton>}
       </div>
 
-      {mode !== 'row' && (
+      {mode === 'abc' && (
         <div className="stage">
           <RoundButton label="Back" big onPress={() => go(idx - 1)}><PrevIcon /></RoundButton>
           <TraceSlot letter={letter} color={color} attempt={attempt} onDone={onSingleDone} />
@@ -156,30 +187,13 @@ export function TracingActivity({ onHome }: { onHome: () => void }) {
       {mode === 'row' && rowLetter && (
         <div className="stage row-stage">
           <RoundButton label="Back" big onPress={() => stepRowLetter(-1)}><PrevIcon /></RoundButton>
-          <div className="row-slots">
-            {Array.from({ length: ROW_LENGTH }, (_, i) => (
-              <TraceSlot
-                key={i}
-                letter={rowLetter}
-                color={color}
-                attempt={attempt}
-                locked={i !== filled}
-                className={i < filled ? 'done' : i === filled ? 'now' : 'wait'}
-                onDone={onRowSlotDone}
-              />
-            ))}
-          </div>
+          {slots}
           <RoundButton label="Next" big pulse={filled === ROW_LENGTH} onPress={() => stepRowLetter(1)}><NextIcon /></RoundButton>
         </div>
       )}
 
-      {mode === 'name' && (
-        <div className="strip">
-          {list.map((L, i) => (
-            <span key={i} className={`${i === idx ? 'cur' : ''} ${nameDone.has(i) ? 'ok' : ''}`}>{L}</span>
-          ))}
-        </div>
-      )}
+      {/* One word, so no arrows: the whole width goes to the five letters. */}
+      {mode === 'name' && <div className="stage word-stage">{slots}</div>}
     </section>
   );
 }

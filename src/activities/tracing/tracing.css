@@ -8,10 +8,6 @@
 .stage { flex: 1; display: flex; align-items: center; gap: 16px; padding: 0 16px 16px; }
 .paper { flex: 1; height: 100%; position: relative; background: #fff; border-radius: 36px; box-shadow: 0 10px 0 rgba(43, 35, 80, 0.15); touch-action: none; overflow: hidden; }
 .paper canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
-.strip { display: flex; justify-content: center; gap: 12px; padding: 0 0 18px; }
-.strip span { width: 64px; height: 64px; border-radius: 50%; background: rgba(255, 255, 255, 0.55); display: grid; place-items: center; font: 700 36px/1 var(--font); transition: 0.2s; }
-.strip span.cur { background: #fff; transform: scale(1.15); box-shadow: 0 0 0 4px var(--ink); }
-.strip span.ok { background: var(--green); color: #fff; }
 
 /* 3-in-a-row: a grown-up picks a letter, then she traces it in each slot from left to right. */
 .picker {
@@ -38,3 +34,9 @@
   /* In 3-in-a-row the back arrow sits in the bottom-left corner, so the friends step to its right. */
   body:has(.row-stage) .fr { left: calc(108px + env(safe-area-inset-left)); }
 }
+
+/* Codie's name: five papers in one row, traced left to right like reading. Tighter gaps than
+   3-in-a-row, so each letter stays big enough for a fingertip in portrait. */
+.word-stage { padding: 0 10px 14px; }
+.word-stage .row-slots { gap: 8px; }
+.word-stage .paper { border-radius: 24px; }

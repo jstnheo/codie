@@ -2,6 +2,11 @@
 
 Short notes on choices we've made, newest first.
 
+## 2026-12-15: Codie's name as one word
+- **The Codie mode shows C-O-D-I-E in one row** instead of one letter at a time, so she sees that a word is written left to right. It works like 3-in-a-row: only the green-ringed letter takes touches, the next one lights up when she finishes, and the voice names each letter as it comes up.
+- **No back and next arrows** in this mode, since there's only one word. The whole width goes to the five letters, and Start over begins the word again.
+- **Less white space around each letter** (`margin` on the board, set with `tight` on `TraceSlot`), so the letters stay big in portrait: about 137 x 192 px on an 11-inch iPad, 201 x 282 px in landscape.
+
 ## 2026-12-15: Smoother on the iPad
 Justin noticed hang-ups and freezing. These are the lasting choices from the clean-up:
 - **The picture gallery scrolls with a finger.** The page-wide rule that stops the iPad from scrolling and zooming was also stopping the gallery, so the last row of pictures couldn't be reached. Any list marked `data-scroll` is now allowed to scroll; everything else stays still.
