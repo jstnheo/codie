@@ -2,6 +2,11 @@
 
 Short notes on choices we've made, newest first.
 
+## 2026-12-15: More words: Mom, Dad and Sunny
+- **Word mode has four words: CODIE, MOM, DAD and SUNNY.** They live in `WORDS` in `letters.ts`, each with how the voice says it, so adding a word is one line. The mode's button still says Codie, since her name comes first.
+- **The big back and next arrows are back** to step between words, the same way ABC steps between letters, because she can't pick a word by reading it. The voice says the new word right away, and Next pulses once she finishes.
+- Short words get wider papers, so MOM and DAD letters come out bigger than CODIE's.
+
 ## 2026-12-15: Codie's name as one word
 - **The Codie mode shows C-O-D-I-E in one row** instead of one letter at a time, so she sees that a word is written left to right. It works like 3-in-a-row: only the green-ringed letter takes touches, the next one lights up when she finishes, and the voice names each letter as it comes up.
 - **No back and next arrows** in this mode, since there's only one word. The whole width goes to the five letters, and Start over begins the word again.
