@@ -8,12 +8,28 @@ const RAINBOW = ['#ff4d4d', '#ff9a2e', '#ffd23f', '#46c96b', '#4fb3ff', '#9b6bff
 /** Tuning. Make these more forgiving if tracing feels too hard. */
 const ROAD = 26; // width of the pale "road" she traces along, in letter units
 const TOL = 14; // how close a touch must be to count, in letter units
-const NEED = 0.9; // share of a stroke that must be covered (the end must be reached too)
+const SKIP = 4; // how far ahead (in guide points, 3 units apart) one touch can move her along
+const CORNER = 8; // how many guide points she may skip when she rounds off a sharp corner
+const RESUME = 10; // after lifting her finger, how close to where she stopped she must start again
+const NEED = 0.93; // how far along a stroke she must get. 0.93 is what felt right on C
 const PALM_MS = 3000; // ignore finger touches this long after the Pencil was used
 
 type Pt = { x: number; y: number; w: number };
-type GuidePt = { x: number; y: number; hit: boolean };
-type Stroke = { path: Path2D; pts: GuidePt[]; done: boolean };
+type GuidePt = { x: number; y: number };
+/**
+ * fwd: how far she has followed the stroke from its start, without gaps.
+ * bwd: the same, following it backwards from its end (so tracing either way counts).
+ * fwdBy, bwdBy: the line of ink that last moved each one along.
+ */
+type Stroke = {
+  path: Path2D;
+  pts: GuidePt[];
+  done: boolean;
+  fwd: number;
+  bwd: number;
+  fwdBy: Ink | null;
+  bwdBy: Ink | null;
+};
 type Ink = { color: string; pts: Pt[] };
 
 export type BoardEvents = {
@@ -87,10 +103,10 @@ export class TracingBoard {
     const pts: GuidePt[] = [];
     for (let i = 0; i <= n; i++) {
       const q = p.getPointAtLength((L * i) / n);
-      pts.push({ x: q.x, y: q.y, hit: false });
+      pts.push({ x: q.x, y: q.y });
     }
     p.remove();
-    return { path: new Path2D(d), pts, done: false };
+    return { path: new Path2D(d), pts, done: false, fwd: -1, bwd: n + 1, fwdBy: null, bwdBy: null };
   }
 
   private xf(ctx: CanvasRenderingContext2D) {
@@ -218,22 +234,58 @@ export class TracingBoard {
     return { x: (e.clientX - r.left - this.T.ox) / this.T.s, y: (e.clientY - r.top - this.T.oy) / this.T.s, w };
   }
 
+  // A stroke counts only when her finger has followed it, without jumping, nearly to the end.
+  // We track where along the stroke her finger is, not how much of the road it has brushed:
+  // before, a touch counted for the road up to 14 units ahead, so short strokes finished
+  // early, and a P or O could finish with a piece missing.
   private hit(p: { x: number; y: number }) {
     if (this.won) return;
+    const d2 = (q: GuidePt) => (q.x - p.x) ** 2 + (q.y - p.y) ** 2;
+    /**
+     * Where along the stroke she is now, given she had got to point i (-1 or past the end:
+     * not started). step 1 follows the stroke forwards, -1 backwards. sameLine is true while
+     * the finger hasn't lifted since she last moved along this stroke.
+     */
+    const follow = (pts: GuidePt[], i: number, step: 1 | -1, sameLine: boolean) => {
+      const inside = (j: number) => j >= 0 && j < pts.length;
+      if (!inside(i)) {
+        // Not started: she has to begin at this end.
+        i = step === 1 ? 0 : pts.length - 1;
+        if (d2(pts[i]) >= TOL * TOL) return step === 1 ? -1 : pts.length;
+      } else if (!sameLine) {
+        // A new line must start close to where she stopped. This stops another stroke that
+        // starts at the same corner (like the bottom bar of an E) from finishing this one.
+        if (d2(pts[i]) >= RESUME * RESUME) return i;
+      } else if (d2(pts[i]) >= TOL * TOL) {
+        // Rounding off a sharp corner (like the points of a W) can leave the tip behind.
+        let best = -1;
+        for (let j = i + step; inside(j) && Math.abs(j - i) <= CORNER; j += step) {
+          if (d2(pts[j]) < TOL * TOL && (best < 0 || d2(pts[j]) < d2(pts[best]))) best = j;
+        }
+        if (best < 0) return i;
+        i = best;
+      }
+      // Slide along to the point of the stroke nearest her finger.
+      for (;;) {
+        let best = i;
+        for (let j = i + step; inside(j) && Math.abs(j - i) <= SKIP; j += step) {
+          if (d2(pts[j]) < d2(pts[best])) best = j;
+        }
+        if (best === i) return i;
+        i = best;
+      }
+    };
     let changed = false;
     for (const s of this.strokes) {
       if (s.done) continue;
-      let h = 0;
-      for (const q of s.pts) {
-        if (!q.hit) {
-          const dx = q.x - p.x;
-          const dy = q.y - p.y;
-          if (dx * dx + dy * dy < TOL * TOL) q.hit = true;
-        }
-        if (q.hit) h++;
-      }
-      // Count it only once most of the road is covered and she has reached the end.
-      if (h / s.pts.length >= NEED && s.pts[s.pts.length - 1].hit) {
+      const last = s.pts.length - 1;
+      const fwd = follow(s.pts, s.fwd, 1, s.fwdBy === this.cur);
+      const bwd = follow(s.pts, s.bwd, -1, s.bwdBy === this.cur);
+      if (fwd !== s.fwd) s.fwdBy = this.cur;
+      if (bwd !== s.bwd) s.bwdBy = this.cur;
+      s.fwd = fwd;
+      s.bwd = bwd;
+      if (fwd >= NEED * last || last - bwd >= NEED * last) {
         s.done = true;
         changed = true;
       }
