@@ -160,8 +160,11 @@ export class TracingBoard {
     const next = this.strokes.findIndex((s) => !s.done);
     g.textAlign = 'center';
     g.textBaseline = 'middle';
-    this.strokes.forEach((s, i) => {
-      if (s.done) return;
+    // Start dots can sit on the same spot (A, B, D, E, F share a corner). Draw the later
+    // strokes first and the next stroke's dot last, so the number on top is always the
+    // one Codie should start with.
+    const badge = (i: number) => {
+      const s = this.strokes[i];
       const p = s.pts[0];
       const isNext = i === next;
       if (isNext) this.arrow(s);
@@ -172,7 +175,11 @@ export class TracingBoard {
       g.fillStyle = '#fff';
       g.font = `700 ${isNext ? 11 : 9}px Fredoka, sans-serif`;
       g.fillText(String(i + 1), p.x, p.y + 0.5);
-    });
+    };
+    for (let i = this.strokes.length - 1; i >= 0; i--) {
+      if (i !== next && !this.strokes[i].done) badge(i);
+    }
+    if (next >= 0) badge(next);
   }
 
   private seg(a: Pt, b: Pt, col: string) {
