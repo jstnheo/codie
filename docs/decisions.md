@@ -64,5 +64,4 @@ Justin noticed hang-ups and freezing. These are the lasting choices from the cle
 - **Work happens in the cloud**, through pull requests that Justin reviews and merges. Local development can come later.
 - The first version was ported from a single-file prototype that Justin tried and liked.
 
-## 2026-12-15: Grids stay squarish and centered
-Justin found long rows (8 memory cards across, 18 letters across) awkward on a wide screen. Memory cards only use grids where neither side is more than twice the other (8 = 4x2, 16 = 4x4, 24 = 6x4 or 4x6) and are centered, at most 240px each. The AAA letter picker is a centered block of 7 per row (7, 7, 7, 5).
+- **Grids stay squarish and centered** (2026-12-15). Long rows looked awkward on a wide screen. Memory cards use only grids where neither side is more than twice the other (8 = 4x2, 16 = 4x4, 24 = 6x4 or 4x6), centered, at most 240px a card. The AAA letter picker is a centered block of 7 per row (7, 7, 7, 5).
