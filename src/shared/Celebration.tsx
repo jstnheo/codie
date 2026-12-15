@@ -7,6 +7,12 @@ export function celebrate(pieces = 90): void {
   window.dispatchEvent(new CustomEvent(EVENT, { detail: pieces }));
 }
 
+/** Run fn whenever something celebrates. Returns a function that stops listening. */
+export function onCelebrate(fn: () => void): () => void {
+  window.addEventListener(EVENT, fn);
+  return () => window.removeEventListener(EVENT, fn);
+}
+
 const COLORS = ['#ff4d8d', '#ffd23f', '#22c55e', '#1fb6ff', '#7b5cff', '#ff8a00'];
 
 type Piece = { x: number; y: number; vx: number; vy: number; s: number; c: string; r: number; vr: number; t: number };
