@@ -2,6 +2,12 @@
 
 Short notes on choices we've made, newest first.
 
+## 2026-12-18: A star at the end of each stroke, and a fingertip's grace
+- **A stroke finishes once she is within about a fingertip of its end** (18 letter units), instead of at 93% of the way. On long strokes like the legs of A, 7% was only a few millimeters, so she kept lifting off just short and getting stuck. Short strokes still need at least 80% traced, so they can't be skipped with a dab.
+- **A small gold star marks where the next stroke ends**, so she can see where to stop. Loops like O, which end where they start, don't get one.
+- **If she lifts off partway along a stroke**, the voice says "Keep going, all the way to the star!" once for that stroke. It's never a buzzer, and she can carry on from where she stopped.
+- The knobs are `END`, `SHORT` and `NUDGE` at the top of `TracingBoard.ts`.
+
 ## 2026-12-15: More words: Mom, Dad and Sunny
 - **Word mode has four words: CODIE, MOM, DAD and SUNNY.** They live in `WORDS` in `letters.ts`, each with how the voice says it, so adding a word is one line. The mode's button still says Codie, since her name comes first.
 - **The big back and next arrows are back** to step between words, the same way ABC steps between letters, because she can't pick a word by reading it. The voice says the new word right away, and Next pulses once she finishes.
@@ -47,7 +53,7 @@ Justin noticed hang-ups and freezing. These are the lasting choices from the cle
 ## 2026-12-15: When a traced stroke counts as done
 - **She has to follow each stroke from one end to (nearly) the other.** The board tracks where along the stroke her finger is, and the stroke finishes at 93% of the way, which is what felt right on C. Before, any touch counted for the road up to 14 units ahead, so short strokes, O, P, D and others finished with pieces missing.
 - **Either direction counts**, and she can lift her finger and carry on, as long as she starts again close to where she stopped. Rounding off a sharp corner (like the points of a W) is fine.
-- The knobs are at the top of `TracingBoard.ts` (`NEED`, `TOL`, `RESUME`, `CORNER`) if it ever feels too hard.
+- The knobs are at the top of `TracingBoard.ts` (`TOL`, `RESUME`, `CORNER`, and since 2026-12-18 `END` and `SHORT`) if it ever feels too hard.
 
 ## 2026-12-15: Kitty and Owl, two quiet friends
 - **A white kitty in a pink dress and a fluffy blue owl sit in the bottom-left corner of every screen.** They blink every few seconds, wave when Codie comes to the home screen, and smile and hop whenever an activity celebrates. Justin asked for them to stay very subtle. Their names are placeholders until Codie picks real ones.

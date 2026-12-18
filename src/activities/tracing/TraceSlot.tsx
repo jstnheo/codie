@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { LETTERS } from './letters';
 import { TracingBoard } from './TracingBoard';
 import { Sound } from '../../shared/sound';
+import { say } from '../../shared/speech';
 
 type Props = {
   letter: string;
@@ -31,6 +32,7 @@ export function TraceSlot({ letter, color, attempt, locked = false, tight = fals
     const board = new TracingBoard(paperRef.current!, guideRef.current!, inkRef.current!, {
       onStrokeDone: () => Sound.pop(),
       onLetterDone: () => doneRef.current(),
+      onNudge: () => say('Keep going, all the way to the star!'),
     });
     board.margin = tight ? 6 : 18;
     boardRef.current = board;
