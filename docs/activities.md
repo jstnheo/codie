@@ -6,7 +6,7 @@
 
 - **Memory cards.** Flip two cards to find a matching pair of animals. Easy, medium and hard have 8, 16 and 24 cards.
 - **Road trip map.** A treasure map of a real drive (Oceanside to Walnut Creek, with a sleep-over hotel on the way). She puts her finger on the car and follows the dotted road; the part she has driven fills in orange. Next to it, an "I spy" list of pictures (a cow, the moon, a big truck...) to tap when she spots them out of the window. Progress is saved, so it keeps up with the trip across days. Items are in `src/activities/roadtrip/spy.tsx`, the route in `TripMap.tsx`.
-- **Shopping list.** A shelf of foods (egg, jam, milk, cake, meat, fish, corn, pear, apple, bread, pizza, onion, cheese, grape, donut, lemon). She taps one, or drags it onto the list, then spells it: the slots show faint letters and she taps the matching letter tiles in order. Spelled words land on a paper list that's saved. Foods and words are in `src/activities/shopping/foods.tsx`.
+- **Shopping list.** A shelf of foods (egg, jam, milk, cake, meat, fish, corn, pear, apple, bread, pizza, onion, cheese, grape, donut, lemon). She taps one, or drags it onto the list, then spells it: the slots show faint letters and she taps the matching letter tiles in order. Spelled words land on a paper list that's saved. To cross one off, she taps its checkbox and writes the word on tracing papers. Foods and words are in `src/activities/shopping/foods.tsx`.
 
 ## Ideas
 - Letter sounds ("A says ah") and a picture for each letter (A for apple).

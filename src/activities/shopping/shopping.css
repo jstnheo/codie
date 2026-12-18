@@ -58,10 +58,32 @@
 .shop-list.over { outline: 6px dashed var(--green); outline-offset: -8px; }
 .shop-list .basket { width: min(60%, 150px); margin: 20px auto; opacity: 0.35; display: block; }
 .shop-row { display: flex; align-items: center; gap: 10px; height: 60px; }
-.shop-row svg { width: 48px; height: 48px; flex: none; }
+/* The checkbox on the left. Tapping it starts crossing the food off (she has to write the word). */
+.shop-row .box {
+  flex: none; width: 44px; height: 44px; border-radius: 12px; border: 4px solid var(--ink); background: #fff;
+  display: grid; place-items: center; position: relative; transition: border-color 0.2s, background 0.2s;
+}
+/* The touch area is bigger than the box looks. */
+.shop-row .box::before { content: ''; position: absolute; inset: -10px; }
+.shop-row .box svg { width: 36px; height: 36px; }
+.shop-row.pending .box { border-color: var(--green); background: #f0fff4; animation: box-pulse 1s ease-in-out infinite; }
+@keyframes box-pulse { 50% { transform: scale(1.12); } }
+.shop-name { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.shop-name svg { width: 48px; height: 48px; flex: none; }
 .shop-row b { font: 700 26px/1 var(--font); letter-spacing: 0.06em; }
+.shop-row.gone .shop-name { opacity: 0.4; text-decoration: line-through; text-decoration-thickness: 4px; text-decoration-color: var(--green); }
 .shop-row.new { animation: drop 0.5s ease; }
 @keyframes drop { 0% { transform: translateY(-30px) scale(1.3); opacity: 0; } 60% { transform: translateY(4px) scale(1); opacity: 1; } }
+
+/* Crossing off: the word on tracing papers, like ABC's word mode. The shelf steps aside so the papers are big. */
+.shop-board.tracing { padding: 14px; gap: 10px; }
+.shop-board .small { width: 80px; height: 80px; flex: none; }
+.shop-board .small svg { width: 100%; height: 100%; }
+.spell-row { display: flex; gap: 8px; width: 100%; flex: 1; min-height: 0; }
+.spell-row .paper { height: auto; border-radius: 20px; box-shadow: 0 0 0 4px #ece6ff; transition: opacity 0.25s, box-shadow 0.25s; }
+.spell-row .paper.wait { opacity: 0.45; }
+.spell-row .paper.now { box-shadow: 0 0 0 6px var(--green); }
+.shop-stage.removing .shelf { display: none; }
 
 @media (orientation: portrait) {
   /* Tall screens: shelf as a row across the top, board in the middle, list underneath. */
@@ -69,6 +91,7 @@
   .shelf { width: 100%; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 96px; overflow-x: auto; overflow-y: hidden; padding: 4px; touch-action: pan-x; }
   .shop-board { flex: 1; min-height: 0; }
   .shop-board .big { width: 24vmin; height: 24vmin; }
+  .shop-stage.removing .shelf { display: grid; }
   .shop-list { width: 100%; height: 30vh; padding-bottom: 20px; padding-left: calc(20px + 14vmin); }
   .shop-list h2 { margin-left: calc(-20px - 14vmin); padding-left: calc(20px + 14vmin); }
 }
