@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Sound } from './sound';
+import { tap } from './tap';
 
 type Props = {
   label: string;
@@ -16,10 +17,10 @@ export function RoundButton({ label, onPress, big, pulse, className = '', childr
     <button
       className={`round ${big ? 'big' : ''} ${pulse ? 'pulse' : ''} ${className}`}
       aria-label={label}
-      onClick={() => {
+      {...tap(() => {
         Sound.tap();
         onPress();
-      }}
+      })}
     >
       {children}
     </button>

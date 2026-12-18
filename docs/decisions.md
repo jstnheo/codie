@@ -2,6 +2,11 @@
 
 Short notes on choices we've made, newest first.
 
+## 2026-12-18: Buttons answer the Pencil as well as a finger
+- **Every button uses `tap()` from `src/shared/tap.ts` instead of `onClick`.** Safari only turns a tap into a click when it's short and almost perfectly still, and it's much stricter with the Pencil than with a finger. So some Pencil taps on buttons did nothing. Now a tap counts whenever the press lifts within 30px of where it started, however long it took.
+- Dragging to scroll the picture gallery still scrolls and doesn't pick a picture.
+- Keyboard and VoiceOver presses still work.
+
 ## 2026-12-18: A star at the end of each stroke, and a fingertip's grace
 - **A stroke finishes once she is within about a fingertip of its end** (18 letter units), instead of at 93% of the way. On long strokes like the legs of A, 7% was only a few millimeters, so she kept lifting off just short and getting stuck. Short strokes still need at least 80% traced, so they can't be skipped with a dab.
 - **A small gold star marks where the next stroke ends**, so she can see where to stop. Loops like O, which end where they start, don't get one.

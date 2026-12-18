@@ -8,6 +8,7 @@ import { Sound } from '../../shared/sound';
 import { NUMBER_WORDS, say } from '../../shared/speech';
 import { celebrate } from '../../shared/Celebration';
 import { load, save } from '../../shared/storage';
+import { tap } from '../../shared/tap';
 
 export function ColoringActivity({ onHome }: { onHome: () => void }) {
   const [picture, setPicture] = useState<Picture | null>(null);
@@ -36,10 +37,10 @@ export function ColoringActivity({ onHome }: { onHome: () => void }) {
               key={p.id}
               className="thumb"
               aria-label={`Picture ${p.id}`}
-              onClick={() => {
+              {...tap(() => {
                 Sound.tap();
                 setPicture(p);
-              }}
+              })}
             >
               <PictureSvg picture={p} mode={done ? 'done' : 'thumb'} />
               {done && <span className="badge"><StarIcon /></span>}
@@ -111,12 +112,12 @@ function ColoringPage({ picture: p, onHome, onGallery, onFinish }: PageProps) {
                 className={`blob ${sel === n ? 'sel' : ''} ${colorDone(n, filled) ? 'done' : ''} ${hint?.n === n ? 'hint' : ''}`}
                 style={{ '--c': c } as CSSProperties}
                 aria-label={`Color ${n}`}
-                onClick={() => {
+                {...tap(() => {
                   if (won) return;
                   setSel(n);
                   Sound.tap();
                   say(NUMBER_WORDS[i]);
-                }}
+                })}
               >
                 <span>{n}</span>
               </button>

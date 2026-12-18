@@ -7,6 +7,7 @@ import { GridIcon, HomeIcon, NextIcon, PrevIcon, RestartIcon } from '../../share
 import { Sound } from '../../shared/sound';
 import { NUMBER_WORDS, say } from '../../shared/speech';
 import { celebrate } from '../../shared/Celebration';
+import { tap } from '../../shared/tap';
 
 const CRAYONS = ['#ff4d8d', '#7b5cff', '#1fb6ff', '#22c55e', '#ff8a00'];
 const ABC = LETTER_SETS.abc;
@@ -147,11 +148,11 @@ export function TracingActivity({ onHome }: { onHome: () => void }) {
       <div className="bar">
         <RoundButton label="Home" onPress={onHome}><HomeIcon /></RoundButton>
         <div className="seg">
-          <button className={mode === 'abc' ? 'on' : ''} onClick={() => switchMode('abc')}>ABC</button>
-          <button className={mode === 'row' ? 'on' : ''} aria-label="Three in a row" onClick={() => switchMode('row')}>
+          <button className={mode === 'abc' ? 'on' : ''} {...tap(() => switchMode('abc'))}>ABC</button>
+          <button className={mode === 'row' ? 'on' : ''} aria-label="Three in a row" {...tap(() => switchMode('row'))}>
             {(rowLetter ?? 'A').repeat(ROW_LENGTH)}
           </button>
-          <button className={mode === 'name' ? 'on' : ''} onClick={() => switchMode('name')}>Codie</button>
+          <button className={mode === 'name' ? 'on' : ''} {...tap(() => switchMode('name'))}>Codie</button>
         </div>
         <div className="grow" />
         <div className="crayons">
@@ -161,10 +162,10 @@ export function TracingActivity({ onHome }: { onHome: () => void }) {
               className={`crayon ${c === color ? 'on' : ''}`}
               style={{ '--c': c } as CSSProperties}
               aria-label="Crayon"
-              onClick={() => {
+              {...tap(() => {
                 Sound.tap();
                 setColor(c);
-              }}
+              })}
             />
           ))}
         </div>
@@ -187,7 +188,7 @@ export function TracingActivity({ onHome }: { onHome: () => void }) {
           <div className="picker">
             <div className="picker-keys">
               {ABC.map((L) => (
-                <button key={L} aria-label={`Letter ${L}`} onClick={() => pickRowLetter(L)}>{L}</button>
+                <button key={L} aria-label={`Letter ${L}`} {...tap(() => pickRowLetter(L))}>{L}</button>
               ))}
             </div>
           </div>
