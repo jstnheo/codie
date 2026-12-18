@@ -33,8 +33,12 @@ export function SettingsButton({ onOpen }: { onOpen: () => void }) {
     }
     window.clearTimeout(timer.current);
     setHolding(true);
+    const button = e.currentTarget;
     timer.current = window.setTimeout(() => {
       setHolding(false);
+      // The long press leaves the gear focused, and the browser then draws its white focus
+      // ring around it. Nobody is using a keyboard here, so let go of the focus.
+      button.blur();
       Sound.tap();
       onOpen();
     }, HOLD_MS);

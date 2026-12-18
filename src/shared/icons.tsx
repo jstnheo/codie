@@ -46,10 +46,10 @@ export const StarIcon = () => (
 export const GearIcon = () => (
   <svg viewBox="0 0 48 48">
     <path
-      d="M21 5h6l1 5a15 15 0 0 1 4 2l5-2l3 5l-4 3a15 15 0 0 1 0 5l4 3l-3 5l-5-2a15 15 0 0 1-4 2l-1 5h-6l-1-5a15 15 0 0 1-4-2l-5 2l-3-5l4-3a15 15 0 0 1 0-5l-4-3l3-5l5 2a15 15 0 0 1 4-2z"
-      fill="#9aa3b5" stroke={INK} strokeWidth="3.5" strokeLinejoin="round"
+      d="M19.3 10.3L20.1 3.9L27.9 3.9L28.7 10.3L30.4 11.0L35.5 7.0L41.0 12.5L37.0 17.6L37.7 19.3L44.1 20.1L44.1 27.9L37.7 28.7L37.0 30.4L41.0 35.5L35.5 41.0L30.4 37.0L28.7 37.7L27.9 44.1L20.1 44.1L19.3 37.7L17.6 37.0L12.5 41.0L7.0 35.5L11.0 30.4L10.3 28.7L3.9 27.9L3.9 20.1L10.3 19.3L11.0 17.6L7.0 12.5L12.5 7.0L17.6 11.0Z"
+      fill="#7b5cff" stroke={INK} strokeWidth="3" strokeLinejoin="round"
     />
-    <circle cx="24" cy="24" r="6" fill="#fff" stroke={INK} strokeWidth="3.5" />
+    <circle cx="24" cy="24" r="6.5" fill="#fff" stroke={INK} strokeWidth="3" />
   </svg>
 );
 export const CloseIcon = () => (
