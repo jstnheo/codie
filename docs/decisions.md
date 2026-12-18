@@ -2,6 +2,11 @@
 
 Short notes on choices we've made, newest first.
 
+## 2026-12-18: Paint pots react on touch-down
+- **Picking a paint color now happens the moment her finger touches the pot**, not when it lifts. Codie's taps on the pots sometimes didn't register: a regular tap only counts if the finger lifts close to where it landed, and a small child's tap often slides or wobbles. The picture's shapes already worked on touch-down, which is why tapping the picture always worked and the pots didn't.
+- **Each pot's touch area reaches halfway into the gap around it**, so a touch between two pots still picks one.
+- This uses `press()` in `src/shared/tap.ts`. It's only for buttons where acting right away is harmless (nothing to undo, nothing nearby that scrolls). Buttons that leave a screen, like Home, keep `tap()`.
+
 ## 2026-12-18: Coloring numbers without the white dot
 - **The numbers in coloring pictures are now just the number**, with no white dot behind them. Justin found the dot unnecessary, and where a number sits near an edge (like the 3 by the unicorn's ear) the dot covered part of the outline.
 

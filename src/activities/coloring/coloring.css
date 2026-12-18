@@ -11,6 +11,9 @@
 .blob { width: 88px; height: 88px; border-radius: 50%; background: var(--c); display: grid; place-items: center; border: 6px solid rgba(255, 255, 255, 0.5); box-shadow: 0 6px 0 rgba(43, 35, 80, 0.2); transition: transform 0.15s, opacity 0.2s; }
 .blob:active { transform: translateY(5px) scale(0.97); }
 .blob span { width: 46px; height: 46px; border-radius: 50%; background: #fff; display: grid; place-items: center; font: 700 32px/1 var(--font); }
+/* Each pot's touch area reaches halfway into the gap around it, so a touch between two pots still picks one. */
+.blob { position: relative; }
+.blob::before { content: ''; position: absolute; inset: -14px; border-radius: 50%; }
 .blob.sel { transform: scale(1.2); border-color: #fff; box-shadow: 0 0 0 5px var(--ink); }
 .blob.done { opacity: 0.45; }
 .blob.hint { animation: hint 0.7s ease 2; }

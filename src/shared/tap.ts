@@ -42,3 +42,26 @@ export function tap(onTap: () => void) {
     },
   };
 }
+
+/**
+ * Like tap(), but it fires the moment a finger or Pencil touches down, without waiting for the lift.
+ *
+ * Use it for buttons where acting right away is harmless and nothing nearby scrolls, like picking
+ * a paint color. A small child's tap often slides or wobbles before it lifts, so waiting for a
+ * clean lift loses some of her taps. Touching down never misses.
+ *
+ * Use it as: <button {...press(() => pickColor())}>
+ */
+export function press(onPress: () => void) {
+  return {
+    onPointerDown: (e: PointerEvent<HTMLElement>) => {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      onPress();
+    },
+    // A keyboard or VoiceOver click has no pointer behind it, so it still works.
+    onClick: (e: MouseEvent<HTMLElement>) => {
+      if (e.detail === 0) onPress();
+    },
+  };
+}
