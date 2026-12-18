@@ -2,6 +2,11 @@
 
 Short notes on choices we've made, newest first.
 
+## 2026-12-18: Crossing off the shopping list, and tracing papers shared
+- **Each item on the list has a checkbox on the left.** Tapping it doesn't remove the item straight away: the word appears in the middle on tracing papers, and she writes it letter by letter, like the Codie word mode in ABC. When the last letter is done, the row shows a green check and a strike-through for a moment, then leaves the list, and the food comes back on the shelf. So adding is letter matching and crossing off is handwriting.
+- **The tracing paper now lives in `src/shared/tracing/`** (`TracingBoard.ts`, `TraceSlot.tsx`, the letter shapes in `letters.ts`, `paper.css`), because activities don't import from each other and both ABC and the shopping list use it. The ABC activity keeps its own word list and 3-in-a-row settings.
+- In landscape the shelf hides while she's crossing off, so the six papers of CHEESE are as wide as possible.
+
 ## 2026-12-18: Shopping list
 - **Spelling is letter matching.** Codie can't read, so each slot shows a faint letter and she finds the tile with the same shape. The next slot glows green, and the voice says "Find the C." A wrong tile gets a gentle sound, the voice repeats the letter, and the right tile wiggles. There are no extra tiles yet, only the word's own letters, shuffled.
 - **Tap or drag.** Tapping a food on the shelf starts spelling right away. Dragging it onto the board or the list does the same; dropping it anywhere else just puts it back. Both work because a 3-year-old's drag is often really a tap.

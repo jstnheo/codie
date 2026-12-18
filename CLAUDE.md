@@ -20,7 +20,7 @@ Codie is a learning and play app for a 3-year-old (she turns 4 in May 2027). She
 ## Code layout
 - `src/app/`: the shell. `App.tsx` switches screens, `Home.tsx` has the activity tiles.
 - `src/activities/<name>/`: one folder per activity, with its own components, data and CSS. Activities don't import from each other.
-- `src/shared/`: things every activity uses: sound, speech, storage, celebration, icons, `RoundButton`.
+- `src/shared/`: things every activity uses: sound, speech, storage, celebration, icons, `RoundButton`, and the letter-tracing paper (`tracing/`).
 - `docs/`: activity ideas and the decisions log.
 
 To add an activity: create `src/activities/<name>/`, add a screen to `App.tsx`, and add a tile to `Home.tsx`.
