@@ -58,6 +58,10 @@ export function Home({ onOpen }: { onOpen: (s: Screen) => void }) {
         <button className="tile tile-shop" aria-label="Shopping list" {...tap(() => open('shopping'))}>
           <ShopTileArt />
         </button>
+        <button className="tile tile-market" aria-label="Market math" {...tap(() => open('market'))}>
+          <MarketTileArt />
+          <b>1+2</b>
+        </button>
       </div>
       {settingsOpen && <SettingsPanel soundOn={soundOn} onSound={setSound} onClose={() => setSettingsOpen(false)} />}
     </section>
@@ -129,5 +133,21 @@ const ShopTileArt = () => (
     <text x="115" y="70" textAnchor="middle" fontFamily="Fredoka,sans-serif" fontWeight="700" fontSize="24" fill="#2b2350">A</text>
     <path d="M64 100l10 10 18-20" fill="none" stroke="#22c55e" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
     <path d="M64 136l10 10 18-20" fill="none" stroke="#22c55e" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+const MarketTileArt = () => (
+  <svg viewBox="0 0 200 200">
+    <g transform="translate(40 40)">
+      <path d="M0 24c-10-10-34-6-34 22c0 20 14 36 24 36c4 0 6-2 10-2s6 2 10 2c10 0 24-16 24-36c0-28-24-32-34-22Z" fill="#ff4d4d" stroke="#2b2350" strokeWidth="4" strokeLinejoin="round" transform="translate(34 10) scale(0.6)" />
+    </g>
+    <g transform="translate(118 40)">
+      <path d="M50 10c20 0 32 26 32 50a32 32 0 0 1-64 0c0-24 12-50 32-50Z" fill="#fff" stroke="#2b2350" strokeWidth="4" transform="translate(-14 -2) scale(0.5)" />
+      <path d="M50 10c20 0 32 26 32 50a32 32 0 0 1-64 0c0-24 12-50 32-50Z" fill="#fff" stroke="#2b2350" strokeWidth="4" transform="translate(16 2) scale(0.5)" />
+    </g>
+    <path d="M96 60h14M103 53v14" stroke="#fff" strokeWidth="6" strokeLinecap="round" />
+    <path d="M70 120l30-30 30 30" fill="none" stroke="#2b2350" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M30 120h140l-16 60H46Z" fill="#e0a05a" stroke="#2b2350" strokeWidth="6" strokeLinejoin="round" />
+    <path d="M62 134v34M82 134v36M100 134v36M118 134v36M138 134v34" stroke="#b87333" strokeWidth="5" strokeLinecap="round" />
   </svg>
 );

@@ -1,0 +1,82 @@
+.market-screen { background: #2ec4b6; }
+.market-stage { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px; padding: 0 20px 20px; }
+
+/* Two trays side by side. The active one has a green ring. */
+.trays { flex: 1; min-height: 0; display: flex; gap: 18px; }
+.tray {
+  flex: 1; min-width: 0; position: relative; background: #fff; border-radius: 32px; padding: 26px 18px 18px;
+  box-shadow: 0 10px 0 rgba(43, 35, 80, 0.15); display: flex; align-items: center; justify-content: center;
+  transition: box-shadow 0.25s, transform 0.15s;
+}
+.tray.active { box-shadow: 0 0 0 6px var(--green), 0 10px 0 rgba(43, 35, 80, 0.15); }
+/* In the compare step the whole tray is the button, so the items underneath let touches through. */
+.tray.pick { cursor: pointer; }
+.tray.pick:active { transform: translateY(4px); }
+.tray.pick .item { pointer-events: none; }
+.tray.hint { animation: hint 0.7s ease 2; }
+
+/* The number badge in the tray's corner: "?" until she has counted and picked. */
+.badge {
+  position: absolute; top: -16px; left: 50%; transform: translateX(-50%); min-width: 56px; height: 56px; padding: 0 14px;
+  border-radius: 28px; background: #d6d2e6; color: #fff; display: grid; place-items: center;
+  font: 700 32px/1 var(--font); box-shadow: 0 4px 0 rgba(43, 35, 80, 0.2); z-index: 1;
+}
+.badge.num { background: var(--green); animation: pop-in 0.4s ease; }
+@keyframes pop-in { 0% { transform: translateX(-50%) scale(0.4); } 60% { transform: translateX(-50%) scale(1.25); } }
+
+/* Items in a grid: up to three across, big enough for a fingertip even with nine. */
+.items { display: grid; gap: 10px; width: 100%; max-width: 440px; grid-template-columns: repeat(3, 1fr); align-content: center; justify-items: center; }
+.items.n1, .items.n2, .items.n4 { grid-template-columns: repeat(2, 1fr); max-width: 300px; }
+.items.n1 { grid-template-columns: 1fr; max-width: 150px; }
+.item {
+  position: relative; width: 100%; max-width: 140px; aspect-ratio: 1; border-radius: 22px; background: #f7f4ff; padding: 8%;
+  transition: transform 0.12s, background 0.2s, opacity 0.3s;
+}
+.item:active { transform: scale(0.94); }
+.item svg { width: 100%; height: 100%; }
+.item.counted { background: #e8fff0; }
+.item.gone { opacity: 0; transform: scale(0.3) translateY(60px); pointer-events: none; }
+/* The number she counted on each item, so she can see one tap is one number. */
+.item .count {
+  position: absolute; right: -6px; top: -6px; width: 34px; height: 34px; border-radius: 50%; background: var(--green); color: #fff;
+  display: grid; place-items: center; font: 700 20px/1 var(--font); box-shadow: 0 3px 0 rgba(43, 35, 80, 0.2);
+}
+
+/* Bottom: the question and number buttons, with the basket on the right (the friends sit bottom-left). */
+.market-bottom { flex: none; height: 150px; display: flex; gap: 18px; align-items: stretch; }
+.basket {
+  flex: none; width: 240px; position: relative; display: flex; align-items: flex-end; justify-content: center;
+  opacity: 0.45; transition: opacity 0.3s, transform 0.3s;
+}
+.basket.on { opacity: 1; }
+.basket-art { width: 220px; height: 150px; }
+.in-basket { position: absolute; left: 36px; right: 36px; bottom: 26px; display: flex; flex-wrap: wrap-reverse; justify-content: center; gap: 0; }
+.in-basket .mini { width: 34px; height: 34px; margin: -4px; animation: drop 0.4s ease; }
+.basket .badge { top: auto; bottom: -10px; left: 0; right: auto; transform: none; }
+.basket .badge.num { animation: none; }
+.ask { flex: 1; display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; }
+.eq { display: flex; align-items: center; gap: 10px; font: 700 clamp(40px, 7vmin, 64px)/1 var(--font); color: #fff; text-shadow: 0 4px 0 rgba(43, 35, 80, 0.2); }
+.eq i { font-style: normal; opacity: 0.8; }
+.eq .q { color: #ffd23f; }
+.eq .got { color: #ffd23f; animation: pop-in 0.4s ease; transform-origin: center; }
+.nums { display: flex; gap: 18px; }
+.num-btn {
+  width: 96px; height: 96px; border-radius: 50%; background: #fff; color: var(--ink);
+  font: 700 48px/1 var(--font); box-shadow: 0 8px 0 rgba(43, 35, 80, 0.2); transition: transform 0.1s;
+}
+.num-btn:active { transform: translateY(5px); }
+.num-btn.hint { animation: hint 0.7s ease 2; }
+
+@media (orientation: portrait) {
+  .tray { padding: 22px 10px 12px; }
+  .items { gap: 6px; }
+  .market-bottom { height: 170px; flex-wrap: wrap; }
+  .basket { width: 180px; }
+  .basket-art { width: 170px; height: 120px; }
+  .in-basket { left: 28px; right: 28px; bottom: 22px; }
+  .in-basket .mini { width: 26px; height: 26px; }
+  .num-btn { width: 84px; height: 84px; font-size: 42px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .badge.num, .eq .got, .in-basket .mini, .tray.hint, .num-btn.hint { animation: none; }
+}

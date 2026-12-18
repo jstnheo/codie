@@ -63,7 +63,7 @@ svg { display: block; }
 }
 .corner-buttons .round { width: 60px; height: 60px; }
 .corner-buttons .round svg { width: 32px; height: 32px; }
-/* Five tiles: three on top, two underneath, centered. */
+/* Six tiles: two rows of three, centered. */
 .tiles { flex: 1; display: flex; flex-wrap: wrap; gap: 4vmin; align-items: center; align-content: center; justify-content: center; padding: 2vmin 3vmin; position: relative; z-index: 1; }
 .tile {
   width: min(24vw, 32vh); aspect-ratio: 1; border-radius: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2%;
@@ -79,6 +79,8 @@ svg { display: block; }
 .tile-trip svg { width: 84%; height: 84%; }
 .tile-shop { background: #a78bfa; }
 .tile-shop svg { width: 78%; height: 78%; }
+.tile-market { background: #2ec4b6; }
+.tile-market svg { width: 62%; height: 62%; }
 .cloud { position: absolute; fill: #fff; opacity: 0.9; pointer-events: none; }
 @media (orientation: portrait) {
   /* Tall screens: two tiles to a row. */
