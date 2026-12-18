@@ -55,6 +55,9 @@ export function Home({ onOpen }: { onOpen: (s: Screen) => void }) {
         <button className="tile tile-trip" aria-label="Road trip map" {...tap(() => open('roadtrip'))}>
           <TripTileArt />
         </button>
+        <button className="tile tile-shop" aria-label="Shopping list" {...tap(() => open('shopping'))}>
+          <ShopTileArt />
+        </button>
       </div>
       {settingsOpen && <SettingsPanel soundOn={soundOn} onSound={setSound} onClose={() => setSettingsOpen(false)} />}
     </section>
@@ -114,5 +117,17 @@ const TripTileArt = () => (
       <circle cx="-8" cy="9" r="4.5" fill="#2b2350" />
       <circle cx="9" cy="9" r="4.5" fill="#2b2350" />
     </g>
+  </svg>
+);
+
+const ShopTileArt = () => (
+  <svg viewBox="0 0 200 200">
+    <rect x="46" y="22" width="108" height="156" rx="14" fill="#fffbe8" stroke="#2b2350" strokeWidth="5" />
+    <path d="M70 60h60M70 96h60M70 132h60" stroke="#e8dfc0" strokeWidth="3" />
+    <path d="M70 60c6-10 16-8 20 0c4-8 14-10 20 0c-8 14-20 22-20 22s-12-8-20-22Z" fill="#ff4d4d" stroke="#2b2350" strokeWidth="3" />
+    <rect x="98" y="46" width="34" height="34" rx="6" fill="#ffd23f" stroke="#2b2350" strokeWidth="3" />
+    <text x="115" y="70" textAnchor="middle" fontFamily="Fredoka,sans-serif" fontWeight="700" fontSize="24" fill="#2b2350">A</text>
+    <path d="M64 100l10 10 18-20" fill="none" stroke="#22c55e" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M64 136l10 10 18-20" fill="none" stroke="#22c55e" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
