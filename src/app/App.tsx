@@ -29,6 +29,8 @@ export function App() {
       {screen === 'memory' && <MemoryActivity onHome={goHome} />}
       <Friends place={screen === 'home' ? 'home' : 'corner'} />
       <Celebration />
+      {/* Which build is running, so a grown-up can tell if the iPad has the latest. */}
+      <div className="version" aria-hidden="true">{import.meta.env.VITE_VERSION || 'dev'}</div>
     </>
   );
 }

@@ -24,6 +24,13 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # The little label in the bottom-right corner: the pull request this merge came from,
+      # plus the commit, e.g. "v21 · 1a2b3c4". It matches the PR list on GitHub.
+      - name: Work out the version
+        run: |
+          pr=$(git log -1 --format=%s | grep -oE '#[0-9]+' | head -1 | tr -d '#')
+          sha=$(git rev-parse --short HEAD)
+          echo "VITE_VERSION=${pr:+v$pr · }$sha" >> "$GITHUB_ENV"
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

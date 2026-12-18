@@ -2,6 +2,10 @@
 
 Short notes on choices we've made, newest first.
 
+## 2026-12-18: A version label in the corner
+- **A tiny, faint label in the bottom-right corner shows which build is running**, like `v21 · 1a2b3c4`: the number of the pull request that was merged last, then its commit. If it matches the newest merged PR on GitHub, the iPad is up to date. A local build says `dev`.
+- The publish workflow works it out from the merge commit and passes it to the app as `VITE_VERSION`, so nobody has to bump a number by hand. Touches go straight through the label.
+
 ## 2026-12-18: Buttons answer the Pencil as well as a finger
 - **Every button uses `tap()` from `src/shared/tap.ts` instead of `onClick`.** Safari only turns a tap into a click when it's short and almost perfectly still, and it's much stricter with the Pencil than with a finger. So some Pencil taps on buttons did nothing. Now a tap counts whenever the press lifts within 30px of where it started, however long it took.
 - Dragging to scroll the picture gallery still scrolls and doesn't pick a picture.
