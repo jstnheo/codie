@@ -8,7 +8,7 @@ import { Sound } from '../../shared/sound';
 import { NUMBER_WORDS, say } from '../../shared/speech';
 import { celebrate } from '../../shared/Celebration';
 import { load, save } from '../../shared/storage';
-import { tap } from '../../shared/tap';
+import { press, tap } from '../../shared/tap';
 
 export function ColoringActivity({ onHome }: { onHome: () => void }) {
   const [picture, setPicture] = useState<Picture | null>(null);
@@ -112,7 +112,8 @@ function ColoringPage({ picture: p, onHome, onGallery, onFinish }: PageProps) {
                 className={`blob ${sel === n ? 'sel' : ''} ${colorDone(n, filled) ? 'done' : ''} ${hint?.n === n ? 'hint' : ''}`}
                 style={{ '--c': c } as CSSProperties}
                 aria-label={`Color ${n}`}
-                {...tap(() => {
+                // Paint pots react the moment she touches them, like the shapes in the picture do.
+                {...press(() => {
                   if (won) return;
                   setSel(n);
                   Sound.tap();
