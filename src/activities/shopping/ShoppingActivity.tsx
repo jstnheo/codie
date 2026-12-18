@@ -18,6 +18,7 @@ import { TraceSlot } from '../../shared/tracing/TraceSlot';
 const DRAG = 24; // a press that moves less than this is a tap, not a drag
 const CRAYON = '#ff4d8d'; // the color she traces with when crossing off
 const GONE_MS = 1400; // how long a crossed-off row shows its check before it leaves the list
+const SETTLE_MS = 750; // after the last letter, the finished word sits for a moment before the cheer
 
 type Spelling = {
   food: Food;
@@ -48,6 +49,8 @@ export function ShoppingActivity({ onHome }: { onHome: () => void }) {
   const [gone, setGone] = useState<string | null>(null);
   const listRefState = useRef(list);
   listRefState.current = list;
+  const settle = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(settle.current), []);
   const [newest, setNewest] = useState<string | null>(null);
   // Dragging a food from the shelf.
   const [drag, setDrag] = useState<{ id: string; x: number; y: number; over: boolean } | null>(null);
@@ -91,14 +94,19 @@ export function ShoppingActivity({ onHome }: { onHome: () => void }) {
     }
     const next = [...placed, i];
     if (next.length === food.word.length) {
-      setSpelling(null);
-      const added = [...list, food.id];
-      saveList(added);
-      setNewest(food.id);
-      Sound.yay();
-      celebrate();
-      say(`${food.word.split('').join(', ')}. ${food.say}! It's on the list.`);
-      if (added.length === FOODS.length) setTimeout(() => say('Your list is full! Great spelling!'), 2500);
+      // The last tile drops into place, then a short pause, then the cheer and the list.
+      Sound.pop();
+      setSpelling({ ...spelling, placed: next, hint: null });
+      settle.current = window.setTimeout(() => {
+        setSpelling(null);
+        const added = [...listRefState.current, food.id];
+        saveList(added);
+        setNewest(food.id);
+        Sound.yay();
+        celebrate();
+        say(`${food.word.split('').join(', ')}. ${food.say}! It's on the list.`);
+        if (added.length === FOODS.length) setTimeout(() => say('Your list is full! Great spelling!'), 2500);
+      }, SETTLE_MS);
       return;
     }
     Sound.pop();
@@ -129,18 +137,23 @@ export function ShoppingActivity({ onHome }: { onHome: () => void }) {
       setRemoving({ ...removing, filled: n });
       return;
     }
-    setRemoving(null);
-    setGone(food.id);
-    Sound.yay();
-    celebrate();
-    say(`${food.word.split('').join(', ')}. ${food.say} is crossed off!`);
-    setTimeout(() => {
-      saveList(listRefState.current.filter((id) => id !== food.id));
-      setGone(null);
-    }, GONE_MS);
+    // The last paper turns gold, then a short pause, then the cheer.
+    setRemoving({ ...removing, filled: n });
+    settle.current = window.setTimeout(() => {
+      setRemoving(null);
+      setGone(food.id);
+      Sound.yay();
+      celebrate();
+      say(`${food.word.split('').join(', ')}. ${food.say} is crossed off!`);
+      setTimeout(() => {
+        saveList(listRefState.current.filter((id) => id !== food.id));
+        setGone(null);
+      }, GONE_MS);
+    }, SETTLE_MS);
   };
 
   const restart = () => {
+    window.clearTimeout(settle.current);
     saveList([]);
     setSpelling(null);
     setRemoving(null);

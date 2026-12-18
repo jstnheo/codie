@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import './tracing.css';
 import { LETTER_SETS, ROW_LENGTH, WORDS } from './letters';
 import { TraceSlot } from '../../shared/tracing/TraceSlot';
@@ -10,6 +10,9 @@ import { celebrate } from '../../shared/Celebration';
 import { tap } from '../../shared/tap';
 
 const CRAYONS = ['#ff4d8d', '#7b5cff', '#1fb6ff', '#22c55e', '#ff8a00'];
+// After the last letter of a word, the finished word sits for a moment before the cheer.
+// Celebrating the instant she lifts her finger felt jarring.
+const SETTLE_MS = 750;
 const ABC = LETTER_SETS.abc;
 
 /**
@@ -31,6 +34,8 @@ export function TracingActivity({ onHome }: { onHome: () => void }) {
   const [filled, setFilled] = useState(0);
 
   const letter = ABC[idx];
+  const settle = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(settle.current), []);
   // Word mode: which word, from WORDS.
   const [wordIdx, setWordIdx] = useState(0);
   const word = WORDS[wordIdx];
@@ -48,6 +53,7 @@ export function TracingActivity({ onHome }: { onHome: () => void }) {
   }, [mode, word, attempt]);
 
   const restart = () => {
+    window.clearTimeout(settle.current);
     setAttempt((a) => a + 1);
     setFilled(0);
     if (mode === 'row' && rowLetter) say(rowLetter);
@@ -103,9 +109,11 @@ export function TracingActivity({ onHome }: { onHome: () => void }) {
       say(`${NUMBER_WORDS[n - 1]}!`);
       return;
     }
-    Sound.yay();
-    celebrate(140);
-    say(`${NUMBER_WORDS[n - 1]}! You wrote ${rowLetter} ${ROW_LENGTH} times!`);
+    settle.current = window.setTimeout(() => {
+      Sound.yay();
+      celebrate(140);
+      say(`${NUMBER_WORDS[n - 1]}! You wrote ${rowLetter} ${ROW_LENGTH} times!`);
+    }, SETTLE_MS);
   };
 
   const onNameSlotDone = () => {
@@ -117,9 +125,11 @@ export function TracingActivity({ onHome }: { onHome: () => void }) {
       say(word.letters[n]);
       return;
     }
-    Sound.yay();
-    celebrate(160);
-    say(`${word.letters.join(', ')}. You wrote ${word.say}!`);
+    settle.current = window.setTimeout(() => {
+      Sound.yay();
+      celebrate(160);
+      say(`${word.letters.join(', ')}. You wrote ${word.say}!`);
+    }, SETTLE_MS);
   };
 
   const picking = mode === 'row' && rowLetter === null;
