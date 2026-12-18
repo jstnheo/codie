@@ -1,7 +1,7 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import './tracing.css';
 import { LETTER_SETS, ROW_LENGTH, WORDS } from './letters';
-import { TraceSlot } from './TraceSlot';
+import { TraceSlot } from '../../shared/tracing/TraceSlot';
 import { RoundButton } from '../../shared/RoundButton';
 import { GridIcon, HomeIcon, NextIcon, PrevIcon, RestartIcon } from '../../shared/icons';
 import { Sound } from '../../shared/sound';

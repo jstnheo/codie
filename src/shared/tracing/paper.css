@@ -1,0 +1,5 @@
+/* One sheet of paper with a letter to trace, used by ABC and the shopping list. */
+.paper { flex: 1; height: 100%; position: relative; background: #fff; border-radius: 36px; box-shadow: 0 10px 0 rgba(43, 35, 80, 0.15); touch-action: none; overflow: hidden; }
+.paper canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+/* Letter help is only something to look at. Touches go through to the ink layer on top. */
+.paper canvas.help-layer { pointer-events: none; }

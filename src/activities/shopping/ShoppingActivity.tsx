@@ -8,11 +8,16 @@ import { say } from '../../shared/speech';
 import { celebrate } from '../../shared/Celebration';
 import { load, save } from '../../shared/storage';
 import { press } from '../../shared/tap';
+import { TraceSlot } from '../../shared/tracing/TraceSlot';
 
 // Shopping list: she picks a food from the shelf (a tap, or a drag onto the list), spells it
 // by matching letter tiles to the faint letters in the slots, and it lands on her list.
+// To cross something off, she taps its checkbox and then traces the word, letter by letter,
+// on the same papers as the ABC word mode.
 
 const DRAG = 24; // a press that moves less than this is a tap, not a drag
+const CRAYON = '#ff4d8d'; // the color she traces with when crossing off
+const GONE_MS = 1400; // how long a crossed-off row shows its check before it leaves the list
 
 type Spelling = {
   food: Food;
@@ -37,6 +42,12 @@ function shuffle(letters: string[]): string[] {
 export function ShoppingActivity({ onHome }: { onHome: () => void }) {
   const [list, setList] = useState<string[]>(() => load('shoppingList', []));
   const [spelling, setSpelling] = useState<Spelling | null>(null);
+  // Crossing off: which food, how many letters are traced, and a number that restarts the papers.
+  const [removing, setRemoving] = useState<{ food: Food; filled: number; attempt: number } | null>(null);
+  // A row that's just been crossed off, showing its check before it goes.
+  const [gone, setGone] = useState<string | null>(null);
+  const listRefState = useRef(list);
+  listRefState.current = list;
   const [newest, setNewest] = useState<string | null>(null);
   // Dragging a food from the shelf.
   const [drag, setDrag] = useState<{ id: string; x: number; y: number; over: boolean } | null>(null);
@@ -60,6 +71,7 @@ export function ShoppingActivity({ onHome }: { onHome: () => void }) {
       return;
     }
     const letters = food.word.split('');
+    setRemoving(null);
     setSpelling({ food, tiles: shuffle(letters), placed: [], hint: null });
     Sound.pop();
     say(`${food.say}! Find the ${letters[0]}.`);
@@ -94,9 +106,44 @@ export function ShoppingActivity({ onHome }: { onHome: () => void }) {
     setSpelling({ ...spelling, placed: next, hint: null });
   };
 
+  /** The checkbox: start crossing this food off (or stop, if she taps it again). */
+  const tickBox = (food: Food) => {
+    if (removing?.food.id === food.id) {
+      setRemoving(null);
+      Sound.tap();
+      return;
+    }
+    setSpelling(null);
+    setRemoving({ food, filled: 0, attempt: Date.now() });
+    Sound.pop();
+    say(`Cross off ${food.say}! Write the ${food.word[0]}.`);
+  };
+
+  const onTraceDone = () => {
+    if (!removing) return;
+    const { food } = removing;
+    const n = removing.filled + 1;
+    if (n < food.word.length) {
+      Sound.pop();
+      say(food.word[n]);
+      setRemoving({ ...removing, filled: n });
+      return;
+    }
+    setRemoving(null);
+    setGone(food.id);
+    Sound.yay();
+    celebrate();
+    say(`${food.word.split('').join(', ')}. ${food.say} is crossed off!`);
+    setTimeout(() => {
+      saveList(listRefState.current.filter((id) => id !== food.id));
+      setGone(null);
+    }, GONE_MS);
+  };
+
   const restart = () => {
     saveList([]);
     setSpelling(null);
+    setRemoving(null);
     setNewest(null);
     say("A new list! Pick something from the shelf.");
   };
@@ -141,6 +188,7 @@ export function ShoppingActivity({ onHome }: { onHome: () => void }) {
   };
 
   const dragging = drag ? FOODS.find((f) => f.id === drag.id) : null;
+  const word = removing?.food.word.split('') ?? null;
 
   return (
     <section className="screen shop-screen">
@@ -149,7 +197,7 @@ export function ShoppingActivity({ onHome }: { onHome: () => void }) {
         <div className="grow" />
         <RoundButton label="Start a new list" onPress={restart}><RestartIcon /></RoundButton>
       </div>
-      <div className="shop-stage">
+      <div className={`shop-stage ${removing ? 'removing' : ''}`}>
         <div className="shelf" data-scroll>
           {FOODS.map((f) => (
             <button
@@ -167,8 +215,27 @@ export function ShoppingActivity({ onHome }: { onHome: () => void }) {
           ))}
         </div>
 
-        <div className={`shop-board ${drag?.over ? 'over' : ''}`} ref={boardRef} style={{ '--n': spelling?.food.word.length ?? 4 } as CSSProperties}>
-          {spelling ? (
+        <div className={`shop-board ${drag?.over ? 'over' : ''} ${removing ? 'tracing' : ''}`} ref={boardRef} style={{ '--n': spelling?.food.word.length ?? 4 } as CSSProperties}>
+          {removing && word ? (
+            <>
+              <div className="small"><svg viewBox="0 0 100 100">{removing.food.art}</svg></div>
+              {/* The word on papers, traced left to right. Only the green-ringed one takes touches. */}
+              <div className="spell-row">
+                {word.map((L, i) => (
+                  <TraceSlot
+                    key={i}
+                    letter={L}
+                    color={CRAYON}
+                    attempt={removing.attempt}
+                    locked={i !== removing.filled}
+                    tight
+                    className={i < removing.filled ? 'done' : i === removing.filled ? 'now' : 'wait'}
+                    onDone={onTraceDone}
+                  />
+                ))}
+              </div>
+            </>
+          ) : spelling ? (
             <>
               <div className="big"><svg viewBox="0 0 100 100">{spelling.food.art}</svg></div>
               <div className="slots">
@@ -214,10 +281,21 @@ export function ShoppingActivity({ onHome }: { onHome: () => void }) {
           {list.map((id) => {
             const f = FOODS.find((x) => x.id === id);
             if (!f) return null;
+            const isGone = gone === id;
+            const pending = removing?.food.id === id;
             return (
-              <div key={id} className={`shop-row ${newest === id ? 'new' : ''}`} {...press(() => say(f.say))}>
-                <svg viewBox="0 0 100 100">{f.art}</svg>
-                <b>{f.word}</b>
+              <div key={id} className={`shop-row ${newest === id ? 'new' : ''} ${isGone ? 'gone' : ''} ${pending ? 'pending' : ''}`}>
+                <button className="box" aria-label={`Cross off ${f.say}`} aria-pressed={pending || isGone} {...press(() => !isGone && tickBox(f))}>
+                  {isGone && (
+                    <svg viewBox="0 0 48 48">
+                      <path d="M11 25l9 9 17-18" fill="none" stroke="#22c55e" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  )}
+                </button>
+                <div className="shop-name" {...press(() => say(f.say))}>
+                  <svg viewBox="0 0 100 100">{f.art}</svg>
+                  <b>{f.word}</b>
+                </div>
               </div>
             );
           })}

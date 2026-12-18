@@ -1,9 +1,10 @@
 import { useEffect, useRef } from 'react';
+import './paper.css';
 import { LETTERS } from './letters';
 import { TracingBoard } from './TracingBoard';
-import { Sound } from '../../shared/sound';
-import { say } from '../../shared/speech';
-import { LetterHelp } from '../../shared/settings';
+import { Sound } from '../sound';
+import { say } from '../speech';
+import { LetterHelp } from '../settings';
 
 type Props = {
   letter: string;
