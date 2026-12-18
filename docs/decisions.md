@@ -2,6 +2,14 @@
 
 Short notes on choices we've made, newest first.
 
+## 2026-12-18: Dot to dot
+- **The line snaps, she doesn't have to be precise.** She must start on the current dot (the glowing green one, or dot 1), and from there the line follows her pencil like a rubber band. Reaching anywhere within the next dot's hit circle joins it, says its number and lets her keep going or lift off. Lifting off between dots just drops the rubber band; the joined lines stay. Touching a wrong dot says which number to find and wiggles it. No buzz.
+- **Closing the shape is the finish.** Every picture is a closed outline, so the last stroke goes back to dot 1. Then the three-quarter-second pause (same as words), the cheer, and the voice says what it is ("It's a kite!"). The outline fills with color and a few details (windows, a tail, whiskers) draw in.
+- **A whisper of the shape is shown** as a faint dotted outline behind the dots, so she can guess what's hiding and knows roughly where to head. Dots are numbered 1 to 10 at most, because that's how far she counts; pictures start at 4 dots.
+- **Finished pictures are remembered** (`dotsDone`). Opening the activity lands on the first unfinished picture; the arrows go through all nine; the restart button clears the one on screen.
+- **Hand-eye games count.** Justin: helping her pencil control is as good as reading help, so not every activity needs letters or numbers in it.
+- Activity CSS is global, so class names should carry the activity name (`.dots-ghost`, not `.ghost`): the shopping list's drag ghost styled the dot-to-dot outline until renamed.
+
 ## 2026-12-18: A beat before the cheer
 - **After the last letter of a word, nothing happens for three quarters of a second (one second felt a little slow).** Then the celebration, the voice and (in the shopping list) the item landing on the list. Justin found the instant cheer jarring: she's focused on the last letter and the confetti pops before she's looked up. Applies to the Codie word mode, 3-in-a-row, spelling in the shopping list and crossing off. It's `SETTLE_MS` in each activity.
 

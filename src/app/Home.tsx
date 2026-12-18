@@ -62,6 +62,9 @@ export function Home({ onOpen }: { onOpen: (s: Screen) => void }) {
           <MarketTileArt />
           <b>1+2</b>
         </button>
+        <button className="tile tile-dots" aria-label="Dot to dot" {...tap(() => open('dots'))}>
+          <DotsTileArt />
+        </button>
       </div>
       {settingsOpen && <SettingsPanel soundOn={soundOn} onSound={setSound} onClose={() => setSettingsOpen(false)} />}
     </section>
@@ -149,5 +152,23 @@ const MarketTileArt = () => (
     <path d="M70 120l30-30 30 30" fill="none" stroke="#2b2350" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
     <path d="M30 120h140l-16 60H46Z" fill="#e0a05a" stroke="#2b2350" strokeWidth="6" strokeLinejoin="round" />
     <path d="M62 134v34M82 134v36M100 134v36M118 134v36M138 134v34" stroke="#b87333" strokeWidth="5" strokeLinecap="round" />
+  </svg>
+);
+
+const DotsTileArt = () => (
+  <svg viewBox="0 0 200 200">
+    <polygon points="100,30 170,170 30,170" fill="none" stroke="#2b2350" strokeWidth="4" strokeDasharray="2 12" strokeLinecap="round" opacity="0.35" />
+    <path d="M100 30L170 170" stroke="#7b5cff" strokeWidth="10" strokeLinecap="round" />
+    <path d="M170 170L120 170" stroke="#7b5cff" strokeWidth="10" strokeLinecap="round" />
+    <g fontFamily="Fredoka,sans-serif" fontWeight="700" fontSize="20" fill="#fff" textAnchor="middle">
+      <circle cx="100" cy="30" r="20" fill="#7b5cff" stroke="#fff" strokeWidth="4" /><text x="100" y="37">1</text>
+      <circle cx="170" cy="170" r="20" fill="#7b5cff" stroke="#fff" strokeWidth="4" /><text x="170" y="177">2</text>
+      <circle cx="30" cy="170" r="20" fill="#22c55e" stroke="#fff" strokeWidth="4" /><text x="30" y="177">3</text>
+    </g>
+    <g transform="translate(118 150) rotate(35)">
+      <rect x="-9" y="-50" width="18" height="60" rx="3" fill="#ffd23f" stroke="#2b2350" strokeWidth="4" />
+      <path d="M-9 10l9 18 9-18Z" fill="#f6dfa4" stroke="#2b2350" strokeWidth="4" strokeLinejoin="round" />
+      <path d="M-3 22l3 6 3-6Z" fill="#2b2350" />
+    </g>
   </svg>
 );
