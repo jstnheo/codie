@@ -3,7 +3,7 @@
 Short notes on choices we've made, newest first.
 
 ## 2026-12-18: A beat before the cheer
-- **After the last letter of a word, nothing happens for one second.** Then the celebration, the voice and (in the shopping list) the item landing on the list. Justin found the instant cheer jarring: she's focused on the last letter and the confetti pops before she's looked up. Applies to the Codie word mode, 3-in-a-row, spelling in the shopping list and crossing off. It's `SETTLE_MS` in each activity.
+- **After the last letter of a word, nothing happens for three quarters of a second (one second felt a little slow).** Then the celebration, the voice and (in the shopping list) the item landing on the list. Justin found the instant cheer jarring: she's focused on the last letter and the confetti pops before she's looked up. Applies to the Codie word mode, 3-in-a-row, spelling in the shopping list and crossing off. It's `SETTLE_MS` in each activity.
 
 ## 2026-12-18: Market math
 - **Three ideas in one trip, in the order she'd learn them**: count a group (one tap, one number: she taps each item and the voice counts with her, and the number appears on the item), connect the count to a numeral (three big number buttons), compare two groups ("which is more?", tapping the tray), then join them in the basket while the voice keeps counting, and name the total. The addition is literally putting both groups together, which is what adding means at her age.

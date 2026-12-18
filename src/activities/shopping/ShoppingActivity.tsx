@@ -18,7 +18,7 @@ import { TraceSlot } from '../../shared/tracing/TraceSlot';
 const DRAG = 24; // a press that moves less than this is a tap, not a drag
 const CRAYON = '#ff4d8d'; // the color she traces with when crossing off
 const GONE_MS = 1400; // how long a crossed-off row shows its check before it leaves the list
-const SETTLE_MS = 1000; // after the last letter, the finished word sits for a moment before the cheer
+const SETTLE_MS = 750; // after the last letter, the finished word sits for a moment before the cheer
 
 type Spelling = {
   food: Food;

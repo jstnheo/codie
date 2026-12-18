@@ -12,7 +12,7 @@ import { tap } from '../../shared/tap';
 const CRAYONS = ['#ff4d8d', '#7b5cff', '#1fb6ff', '#22c55e', '#ff8a00'];
 // After the last letter of a word, the finished word sits for a moment before the cheer.
 // Celebrating the instant she lifts her finger felt jarring.
-const SETTLE_MS = 1000;
+const SETTLE_MS = 750;
 const ABC = LETTER_SETS.abc;
 
 /**
