@@ -43,3 +43,15 @@ export const StarIcon = () => (
     <path d="M0-55L15-18L55-17L24 8L35 48L0 25L-35 48L-24 8L-55-17L-15-18Z" fill="#ffd23f" stroke={INK} strokeWidth="7" strokeLinejoin="round" />
   </svg>
 );
+export const GearIcon = () => (
+  <svg viewBox="0 0 48 48">
+    <path
+      d="M21 5h6l1 5a15 15 0 0 1 4 2l5-2l3 5l-4 3a15 15 0 0 1 0 5l4 3l-3 5l-5-2a15 15 0 0 1-4 2l-1 5h-6l-1-5a15 15 0 0 1-4-2l-5 2l-3-5l4-3a15 15 0 0 1 0-5l-4-3l3-5l5 2a15 15 0 0 1 4-2z"
+      fill="#9aa3b5" stroke={INK} strokeWidth="3.5" strokeLinejoin="round"
+    />
+    <circle cx="24" cy="24" r="6" fill="#fff" stroke={INK} strokeWidth="3.5" />
+  </svg>
+);
+export const CloseIcon = () => (
+  <svg viewBox="0 0 48 48"><path d="M13 13L35 35M35 13L13 35" stroke={INK} strokeWidth="7" strokeLinecap="round" /></svg>
+);

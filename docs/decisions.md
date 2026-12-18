@@ -2,6 +2,12 @@
 
 Short notes on choices we've made, newest first.
 
+## 2026-12-18: Grown-up settings behind the gear
+- **A gear button sits next to the sound button on the home screen.** It opens only after it's **held down for 2 seconds**, while a green ring fills around it. A quick tap from Codie does nothing, so she can't wander in. The hold time is `HOLD_MS` in `src/app/Settings.tsx`.
+- **The panel uses words**, because it's for grown-ups, not Codie. It's in `src/app/Settings.tsx`, and new settings get a row there.
+- **First settings:** Sound on/off (the same switch as the speaker button), and **Start over**, which asks first and then clears saved progress (finished pictures, memory level). It keeps settings like sound. Keys that are settings go in `SETTING_KEYS` so Start over leaves them alone.
+- Everything is saved only on the iPad, through `storage.ts`.
+
 ## 2026-12-18: A version label in the corner
 - **A tiny, faint label in the bottom-right corner shows which build is running**, like `v21 · 1a2b3c4`: the number of the pull request that was merged last, then its commit. If it matches the newest merged PR on GitHub, the iPad is up to date. A local build says `dev`.
 - The publish workflow works it out from the merge commit and passes it to the app as `VITE_VERSION`, so nobody has to bump a number by hand. Touches go straight through the label.

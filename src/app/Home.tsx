@@ -3,12 +3,20 @@ import type { Screen } from './App';
 import { Sound } from '../shared/sound';
 import { SoundOffIcon, SoundOnIcon } from '../shared/icons';
 import { tap } from '../shared/tap';
+import { hush } from '../shared/speech';
+import { SettingsButton, SettingsPanel } from './Settings';
 
 // To add a new activity: give it a tile here and a screen in App.tsx.
 const CLOUD = 'M10 55a18 18 0 0 1 14-30a26 26 0 0 1 48-8a22 22 0 0 1 38 38z';
 
 export function Home({ onOpen }: { onOpen: (s: Screen) => void }) {
   const [soundOn, setSoundOn] = useState(Sound.on);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const setSound = (on: boolean) => {
+    Sound.on = on;
+    setSoundOn(on);
+    Sound.tap();
+  };
   const open = (s: Screen) => {
     Sound.tap();
     onOpen(s);
@@ -21,17 +29,17 @@ export function Home({ onOpen }: { onOpen: (s: Screen) => void }) {
       <h1 className="logo">
         {'Codie'.split('').map((ch, i) => <span key={i}>{ch}</span>)}
       </h1>
-      <button
-        className="round sound-toggle"
-        aria-label="Sound on or off"
-        {...tap(() => {
-          Sound.on = !Sound.on;
-          setSoundOn(Sound.on);
-          Sound.tap();
-        })}
-      >
-        {soundOn ? <SoundOnIcon /> : <SoundOffIcon />}
-      </button>
+      <div className="corner-buttons">
+        <SettingsButton
+          onOpen={() => {
+            hush();
+            setSettingsOpen(true);
+          }}
+        />
+        <button className="round sound-toggle" aria-label="Sound on or off" {...tap(() => setSound(!Sound.on))}>
+          {soundOn ? <SoundOnIcon /> : <SoundOffIcon />}
+        </button>
+      </div>
       <div className="tiles">
         <button className="tile tile-tracing" aria-label="Trace letters" {...tap(() => open('tracing'))}>
           <TracingTileArt />
@@ -45,6 +53,7 @@ export function Home({ onOpen }: { onOpen: (s: Screen) => void }) {
           <MemoryTileArt />
         </button>
       </div>
+      {settingsOpen && <SettingsPanel soundOn={soundOn} onSound={setSound} onClose={() => setSettingsOpen(false)} />}
     </section>
   );
 }
