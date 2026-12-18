@@ -65,7 +65,7 @@ svg { display: block; }
 .corner-buttons .round svg { width: 32px; height: 32px; }
 .tiles { flex: 1; display: flex; gap: 5vmin; align-items: center; justify-content: center; padding: 3vmin; position: relative; z-index: 1; }
 .tile {
-  width: min(28vw, 46vh); aspect-ratio: 1; border-radius: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2%;
+  width: min(21vw, 42vh); aspect-ratio: 1; border-radius: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2%;
   box-shadow: 0 12px 0 rgba(43, 35, 80, 0.2); transition: transform 0.1s;
 }
 .tile svg { width: 72%; height: 72%; }
@@ -74,9 +74,11 @@ svg { display: block; }
 .tile-coloring { background: var(--pink); }
 .tile-memory { background: #6cc79a; }
 .tile-memory svg { width: 82%; height: 82%; }
+.tile-trip { background: #ff9f43; }
+.tile-trip svg { width: 84%; height: 84%; }
 .cloud { position: absolute; fill: #fff; opacity: 0.9; pointer-events: none; }
 @media (orientation: portrait) {
-  /* Three tiles: two side by side, the third centered underneath. */
+  /* Four tiles, two by two. */
   .tiles { flex-wrap: wrap; align-content: center; }
   .tile { width: min(42vw, 30vh); }
 }

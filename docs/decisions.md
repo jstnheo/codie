@@ -2,6 +2,14 @@
 
 Short notes on choices we've made, newest first.
 
+## 2026-12-18: Road trip map
+- **Built for a real trip**: Oceanside to Walnut Creek, leaving around 7pm, a hotel on the way, then the hotel in Walnut Creek. The map has those three stops and two pieces of road. It's a treasure map: dotted trail, X marks the spot, compass, sea by home, mountains, farms and windmills along the way.
+- **She traces the road we're on.** She has to start at the car and follow the road; the driven part fills in orange and the car moves with her finger. Touching somewhere else gets a gentle "Start at the car!". Each stop gets a celebration and the voice says where we are.
+- **"I spy" list beside the map**: twelve pictures to tap when she sees the thing (a cow, the moon, a big truck, a red car...). Tapping again un-spots it. All twelve spotted is a celebration. The list is in `spy.tsx` and is meant to be adjusted per trip.
+- **No brand names or logos.** Justin's list had McDonald's; it's drawn as a generic burger sign and the voice says "a burger stop".
+- **Progress is saved** (`roadTrip` in storage), so the map and list keep up with the trip across days. The restart button only resets the road, not the list. Start over in settings clears both.
+- The knobs are at the top of `TripMap.tsx` (`TOL`, `START`, `AHEAD`, `END`) if following the road feels too hard.
+
 ## 2026-12-18: Paint pots react on touch-down
 - **Picking a paint color now happens the moment her finger touches the pot**, not when it lifts. Codie's taps on the pots sometimes didn't register: a regular tap only counts if the finger lifts close to where it landed, and a small child's tap often slides or wobbles. The picture's shapes already worked on touch-down, which is why tapping the picture always worked and the pots didn't.
 - **Each pot's touch area reaches halfway into the gap around it**, so a touch between two pots still picks one.
