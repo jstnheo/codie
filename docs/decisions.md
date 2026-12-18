@@ -2,6 +2,12 @@
 
 Short notes on choices we've made, newest first.
 
+## 2026-12-18: Market math
+- **Three ideas in one trip, in the order she'd learn them**: count a group (one tap, one number: she taps each item and the voice counts with her, and the number appears on the item), connect the count to a numeral (three big number buttons), compare two groups ("which is more?", tapping the tray), then join them in the basket while the voice keeps counting, and name the total. The addition is literally putting both groups together, which is what adding means at her age.
+- **Numbers grow with her.** Level 1 has groups of 1 to 4 and totals up to 6; level 2 up to 6 and 9; level 3 up to 9 and 10. She moves up after three rounds in a row. Totals never pass ten, because that's as far as the number buttons and the counting words go for now. The two groups are always different sizes, so "more" always has an answer.
+- **Wrong taps teach instead of buzz**: a wrong number says the right one and wiggles its button; a wrong tray says "two is less, four apples is more" and glows the right tray. Tapping an item she already counted just repeats its number.
+- **The foods are shared** (`src/shared/foods.tsx`), used by the shopping list and market math. Only foods with a natural plural are counted (apples, eggs, donuts...).
+
 ## 2026-12-18: Crossing off the shopping list, and tracing papers shared
 - **Each item on the list has a checkbox on the left.** Tapping it doesn't remove the item straight away: the word appears in the middle on tracing papers, and she writes it letter by letter, like the Codie word mode in ABC. When the last letter is done, the row shows a green check and a strike-through for a moment, then leaves the list, and the food comes back on the shelf. So adding is letter matching and crossing off is handwriting.
 - **The tracing paper now lives in `src/shared/tracing/`** (`TracingBoard.ts`, `TraceSlot.tsx`, the letter shapes in `letters.ts`, `paper.css`), because activities don't import from each other and both ABC and the shopping list use it. The ABC activity keeps its own word list and 3-in-a-row settings.

@@ -1,4 +1,4 @@
-// The foods on the shelf. To add one, draw it in a 100 x 100 box and give it a short word.
+// The foods used by the shopping list and market math. To add one, draw it in a 100 x 100 box and give it a short word.
 // `word` is what she spells (capital letters). `say` is how the voice says it.
 
 import type { ReactNode } from 'react';

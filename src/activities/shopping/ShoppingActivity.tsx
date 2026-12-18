@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 import './shopping.css';
-import { FOODS, type Food } from './foods';
+import { FOODS, type Food } from '../../shared/foods';
 import { RoundButton } from '../../shared/RoundButton';
 import { HomeIcon, RestartIcon } from '../../shared/icons';
 import { Sound } from '../../shared/sound';
