@@ -52,6 +52,9 @@ export function Home({ onOpen }: { onOpen: (s: Screen) => void }) {
         <button className="tile tile-memory" aria-label="Memory cards" {...tap(() => open('memory'))}>
           <MemoryTileArt />
         </button>
+        <button className="tile tile-trip" aria-label="Road trip map" {...tap(() => open('roadtrip'))}>
+          <TripTileArt />
+        </button>
       </div>
       {settingsOpen && <SettingsPanel soundOn={soundOn} onSound={setSound} onClose={() => setSettingsOpen(false)} />}
     </section>
@@ -95,6 +98,21 @@ const MemoryTileArt = () => (
     <g transform="rotate(9 132 104)">
       <rect x="84" y="46" width="96" height="120" rx="20" fill="#fff" stroke="#2b2350" strokeWidth="4" />
       <path d="M132 136c-26-16-34-30-28-42c5-10 20-11 28 1c8-12 23-11 28-1c6 12-2 26-28 42z" fill="#ff4d8d" stroke="#2b2350" strokeWidth="4" strokeLinejoin="round" />
+    </g>
+  </svg>
+);
+
+const TripTileArt = () => (
+  <svg viewBox="0 0 200 200">
+    <rect x="22" y="30" width="156" height="140" rx="18" fill="#f7e6c4" stroke="#b98a4a" strokeWidth="6" />
+    <path d="M52 140C80 150 90 110 110 100C130 90 120 60 150 56" fill="none" stroke="#7a5a3a" strokeWidth="6" strokeDasharray="10 11" strokeLinecap="round" />
+    <path d="M52 140C80 150 90 110 110 100" fill="none" stroke="#ff8c42" strokeWidth="13" strokeLinecap="round" />
+    <path d="M38 132l14-14 14 14v16H38Z" fill="#ff8fc0" stroke="#2b2350" strokeWidth="4" strokeLinejoin="round" />
+    <path d="M136 42l28 28M164 42l-28 28" stroke="#ff4d4d" strokeWidth="9" strokeLinecap="round" />
+    <g transform="translate(110 100)">
+      <path d="M-16 8v-9h6l6-9h12l6 9h5v9Z" fill="#ff4d4d" stroke="#2b2350" strokeWidth="3" strokeLinejoin="round" />
+      <circle cx="-8" cy="9" r="4.5" fill="#2b2350" />
+      <circle cx="9" cy="9" r="4.5" fill="#2b2350" />
     </g>
   </svg>
 );

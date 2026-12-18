@@ -5,6 +5,7 @@
 - **Color by number (123).** Six pictures. Pick a numbered paint pot, tap matching shapes. A wrong tap says the right number and wiggles the hint.
 
 - **Memory cards.** Flip two cards to find a matching pair of animals. Easy, medium and hard have 8, 16 and 24 cards.
+- **Road trip map.** A treasure map of a real drive (Oceanside to Walnut Creek, with a sleep-over hotel on the way). She puts her finger on the car and follows the dotted road; the part she has driven fills in orange. Next to it, an "I spy" list of pictures (a cow, the moon, a big truck...) to tap when she spots them out of the window. Progress is saved, so it keeps up with the trip across days. Items are in `src/activities/roadtrip/spy.tsx`, the route in `TripMap.tsx`.
 
 ## Ideas
 - Letter sounds ("A says ah") and a picture for each letter (A for apple).
@@ -23,10 +24,7 @@ Codie builds a shopping list by spelling the things she wants.
 - Open questions: start with short words only (egg, jam, milk, cake), and should the letter tiles show only the letters she needs, or a few extras later on when it gets easy?
 
 ### Map maker (Justin, 2026-12-18)
-Codie makes a playful treasure-map-style trip, from home to a destination.
-- A paper map with a hand-drawn look: wavy edges, a little compass, grass and a river.
-- Home is the starting point and Grandma's house is the destination, both already on the map.
-- She drags places from a tray onto the map along the way: grocery store, gas station, park, playground, bakery.
-- A dotted line joins them in the order she placed them, from home to Grandma's house, like a pirate map trail. When she's done, a little car (or the friends) drives along the dotted line, the voice names each stop, and there's a celebration at Grandma's.
-- She can move a place by dragging it again, and the dotted line follows.
-- Open questions: should she draw the dotted line herself with her finger (good tracing practice), or should it join up on its own? Maps could be saved and replayed.
+A first version is built as the **Road trip map** above, for the December 2026 trip. Ideas still open:
+- Let her add her own stops by dragging places (grocery store, gas station, park) onto the map, with the dotted line following.
+- Other trips: a map editor for grown-ups, or a few ready-made routes (to Grandma's house, to the zoo).
+- At the end, the car or the friends drive the whole route while the voice names each stop.
