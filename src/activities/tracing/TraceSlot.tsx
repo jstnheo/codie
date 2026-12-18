@@ -3,6 +3,7 @@ import { LETTERS } from './letters';
 import { TracingBoard } from './TracingBoard';
 import { Sound } from '../../shared/sound';
 import { say } from '../../shared/speech';
+import { LetterHelp } from '../../shared/settings';
 
 type Props = {
   letter: string;
@@ -21,6 +22,7 @@ type Props = {
 export function TraceSlot({ letter, color, attempt, locked = false, tight = false, className = '', onDone }: Props) {
   const paperRef = useRef<HTMLDivElement>(null);
   const guideRef = useRef<HTMLCanvasElement>(null);
+  const helpRef = useRef<HTMLCanvasElement>(null);
   const inkRef = useRef<HTMLCanvasElement>(null);
   const boardRef = useRef<TracingBoard | null>(null);
 
@@ -33,7 +35,8 @@ export function TraceSlot({ letter, color, attempt, locked = false, tight = fals
       onStrokeDone: () => Sound.pop(),
       onLetterDone: () => doneRef.current(),
       onNudge: () => say('Keep going, all the way to the star!'),
-    });
+    }, helpRef.current);
+    board.help = LetterHelp.on;
     board.margin = tight ? 6 : 18;
     boardRef.current = board;
     return () => board.destroy();
@@ -54,6 +57,7 @@ export function TraceSlot({ letter, color, attempt, locked = false, tight = fals
   return (
     <div className={`paper ${className}`} ref={paperRef}>
       <canvas ref={guideRef} />
+      <canvas ref={helpRef} className="help-layer" />
       <canvas ref={inkRef} />
     </div>
   );

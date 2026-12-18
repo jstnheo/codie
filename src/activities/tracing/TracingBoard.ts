@@ -18,6 +18,12 @@ const END = 18;
 const SHORT = 0.2;
 const NUDGE = 0.4; // lifting off after getting this far along (but not done) gets a "keep going"
 const PALM_MS = 3000; // ignore finger touches this long after the Pencil was used
+// Letter help (a grown-up setting): the next stroke's dashes march the way to draw, and a dot
+// glides from its start to its end, rests, and goes again.
+const HELP_DASH_SPEED = 14; // how fast the dashes march, in letter units a second
+const HELP_DOT_SPEED = 55; // how fast the dot glides, in letter units a second
+const HELP_REST = 0.9; // seconds the dot waits at the end before it goes again
+const HELP_TAIL = 34; // length of the soft trail behind the dot, in letter units
 
 type Pt = { x: number; y: number; w: number };
 type GuidePt = { x: number; y: number };
@@ -91,8 +97,31 @@ export class TracingBoard {
   private box = { left: 0, top: 0 };
   private ro: ResizeObserver;
   color = '#ff4d8d';
+  private isLocked = false;
+  private helpOn = false;
+  private h: CanvasRenderingContext2D | null;
+  private raf = 0;
+  private helpFrom = 0;
+  private still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   /** When true the board ignores touches (used for the waiting slots in 3-in-a-row). */
-  locked = false;
+  get locked() {
+    return this.isLocked;
+  }
+  set locked(v: boolean) {
+    this.isLocked = v;
+    this.drawGuide();
+    this.kickHelp();
+  }
+  /** Letter help: show which way to draw the next stroke. */
+  get help() {
+    return this.helpOn;
+  }
+  set help(v: boolean) {
+    this.helpOn = v;
+    this.drawGuide();
+    this.kickHelp();
+  }
   /** Space around the letter, in letter units. Narrow papers (Codie's name) use less, so the letter is bigger. */
   margin = 18;
 
@@ -101,8 +130,11 @@ export class TracingBoard {
     private guide: HTMLCanvasElement,
     private inkCanvas: HTMLCanvasElement,
     private events: BoardEvents,
+    /** An optional layer between the guide and the ink, for the letter help animation. */
+    private helpCanvas: HTMLCanvasElement | null = null,
   ) {
     this.g = guide.getContext('2d')!;
+    this.h = helpCanvas?.getContext('2d') ?? null;
     this.k = inkCanvas.getContext('2d')!;
 
     inkCanvas.addEventListener('pointerdown', this.down);
@@ -114,6 +146,8 @@ export class TracingBoard {
   }
 
   destroy() {
+    cancelAnimationFrame(this.raf);
+    this.raf = 0;
     this.ro.disconnect();
     this.inkCanvas.removeEventListener('pointerdown', this.down);
     this.inkCanvas.removeEventListener('pointermove', this.move);
@@ -130,6 +164,8 @@ export class TracingBoard {
     this.cur = null;
     this.drawGuide();
     this.drawInk();
+    this.helpFrom = performance.now();
+    this.kickHelp();
   }
 
   private sample(d: string): Stroke {
@@ -153,8 +189,7 @@ export class TracingBoard {
   }
 
   /** A small gold star at the end of the next stroke, so she knows where to go. */
-  private star(s: Stroke) {
-    const g = this.g;
+  private star(g: CanvasRenderingContext2D, s: Stroke) {
     const p = s.pts[s.pts.length - 1];
     // A loop like O ends where it starts, under the green start dot. Skip the star there.
     if (Math.hypot(p.x - s.pts[0].x, p.y - s.pts[0].y) < 14) return;
@@ -188,7 +223,8 @@ export class TracingBoard {
     this.dpr = Math.min(devicePixelRatio || 1, 2);
     const w = Math.round(r.width * this.dpr);
     const h = Math.round(r.height * this.dpr);
-    for (const c of [this.guide, this.inkCanvas]) {
+    for (const c of [this.guide, this.inkCanvas, this.helpCanvas]) {
+      if (!c) continue;
       // Setting a canvas size wipes it and makes the iPad set aside new memory, even when
       // the size is the same. Only do it when the paper really changed size.
       if (c.width !== w) c.width = w;
@@ -201,8 +237,7 @@ export class TracingBoard {
     this.drawInk();
   }
 
-  private arrow(s: Stroke) {
-    const g = this.g;
+  private arrow(g: CanvasRenderingContext2D, s: Stroke) {
     const n = s.pts.length;
     const a = s.pts[Math.min(7, n - 2)];
     const b = s.pts[Math.min(9, n - 1)];
@@ -238,34 +273,109 @@ export class TracingBoard {
     g.setLineDash([5, 7]);
     g.lineWidth = 2.5;
     g.strokeStyle = '#a899e8';
-    for (const s of this.strokes) if (!s.done) g.stroke(s.path);
-    g.setLineDash([]);
     const next = this.strokes.findIndex((s) => !s.done);
-    g.textAlign = 'center';
-    g.textBaseline = 'middle';
+    // With letter help showing, the next stroke's dashes are drawn moving on the help layer.
+    const moving = this.helpStroke();
+    for (const s of this.strokes) if (!s.done && s !== moving) g.stroke(s.path);
+    g.setLineDash([]);
     // Start dots can sit on the same spot (A, B, D, E, F share a corner). Draw the later
     // strokes first and the next stroke's dot last, so the number on top is always the
     // one Codie should start with.
-    const badge = (i: number) => {
-      const s = this.strokes[i];
-      const p = s.pts[0];
-      const isNext = i === next;
-      if (isNext) {
-        this.arrow(s);
-        this.star(s);
-      }
-      g.beginPath();
-      g.arc(p.x, p.y, isNext ? 9 : 7, 0, 7);
-      g.fillStyle = isNext ? '#22c55e' : '#c9bff5';
-      g.fill();
-      g.fillStyle = '#fff';
-      g.font = `700 ${isNext ? 11 : 9}px Fredoka, sans-serif`;
-      g.fillText(String(i + 1), p.x, p.y + 0.5);
-    };
     for (let i = this.strokes.length - 1; i >= 0; i--) {
-      if (i !== next && !this.strokes[i].done) badge(i);
+      if (i !== next && !this.strokes[i].done) this.badge(g, i, false);
     }
-    if (next >= 0) badge(next);
+    // With letter help showing, the next stroke's badge goes on the help layer, on top of the
+    // moving dashes, so the number stays readable and the dot seems to come out of it.
+    if (next >= 0 && !moving) this.badge(g, next, true);
+  }
+
+  /** A stroke's numbered start dot. The next stroke's is bigger and green, with its arrow and star. */
+  private badge(g: CanvasRenderingContext2D, i: number, isNext: boolean) {
+    const s = this.strokes[i];
+    const p = s.pts[0];
+    if (isNext) {
+      this.arrow(g, s);
+      this.star(g, s);
+    }
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.beginPath();
+    g.arc(p.x, p.y, isNext ? 9 : 7, 0, 7);
+    g.fillStyle = isNext ? '#22c55e' : '#c9bff5';
+    g.fill();
+    g.fillStyle = '#fff';
+    g.font = `700 ${isNext ? 11 : 9}px Fredoka, sans-serif`;
+    g.fillText(String(i + 1), p.x, p.y + 0.5);
+  }
+
+  /** The stroke letter help is showing right now, or null when it shouldn't show. */
+  private helpStroke(): Stroke | null {
+    if (!this.helpOn || !this.h || this.isLocked || this.won || this.still) return null;
+    return this.strokes.find((s) => !s.done) ?? null;
+  }
+
+  /** Start the help animation if it should be running. It stops itself when it's not needed. */
+  private kickHelp() {
+    if (this.raf || !this.h) return;
+    this.raf = requestAnimationFrame(this.helpFrame);
+  }
+
+  private helpFrame = (now: number) => {
+    const h = this.h!;
+    this.clear(h);
+    const s = this.helpStroke();
+    if (!s) {
+      this.raf = 0;
+      return;
+    }
+    this.raf = requestAnimationFrame(this.helpFrame);
+    this.xf(h);
+    h.lineCap = h.lineJoin = 'round';
+    const t = (now - this.helpFrom) / 1000;
+
+    // Dashes marching from the start of the stroke towards its end.
+    h.setLineDash([5, 7]);
+    h.lineDashOffset = -t * HELP_DASH_SPEED;
+    h.lineWidth = 3;
+    h.strokeStyle = '#7b5cff';
+    h.stroke(s.path);
+    h.setLineDash([]);
+
+    // The gliding dot hides while she is drawing, and starts again from the top when she lifts.
+    if (this.active === null) this.helpDot(h, s, t);
+    this.badge(h, this.strokes.indexOf(s), true);
+  };
+
+  private helpDot(h: CanvasRenderingContext2D, s: Stroke, t: number) {
+    const L = s.at[s.at.length - 1];
+    const cycle = L / HELP_DOT_SPEED + HELP_REST;
+    const d = Math.min(L, (t % cycle) * HELP_DOT_SPEED);
+    const i = this.ptAt(s, d);
+    const tail = this.ptAt(s, d - HELP_TAIL);
+    if (i > tail) {
+      h.beginPath();
+      h.moveTo(s.pts[tail].x, s.pts[tail].y);
+      for (let j = tail + 1; j <= i; j++) h.lineTo(s.pts[j].x, s.pts[j].y);
+      h.lineWidth = 12;
+      h.strokeStyle = 'rgba(34, 197, 94, 0.28)';
+      h.stroke();
+    }
+    const p = s.pts[i];
+    h.beginPath();
+    h.arc(p.x, p.y, 7, 0, 7);
+    h.fillStyle = '#22c55e';
+    h.fill();
+    h.lineWidth = 2.5;
+    h.strokeStyle = '#fff';
+    h.stroke();
+  }
+
+  /** The guide point about d letter units along the stroke. */
+  private ptAt(s: Stroke, d: number) {
+    if (d <= 0) return 0;
+    let i = 0;
+    while (i < s.at.length - 1 && s.at[i + 1] <= d) i++;
+    return i;
   }
 
   private seg(a: Pt, b: Pt, col: string) {
@@ -359,6 +469,7 @@ export class TracingBoard {
       }
     }
     if (!changed) return;
+    this.helpFrom = performance.now();
     if (this.strokes.every((s) => s.done)) {
       this.won = true;
       this.drawGuide();
@@ -431,6 +542,8 @@ export class TracingBoard {
       }
       this.active = null;
       this.cur = null;
+      // Letter help: the dot starts again from the beginning of the stroke.
+      this.helpFrom = performance.now();
     }
   };
 }
