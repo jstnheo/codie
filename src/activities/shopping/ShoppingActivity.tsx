@@ -203,7 +203,8 @@ export function ShoppingActivity({ onHome }: { onHome: () => void }) {
           )}
         </div>
 
-        <div className={`shop-list ${drag?.over ? 'over' : ''}`} ref={listRef} data-scroll aria-label="Shopping list">
+        <div className={`shop-list ${drag?.over ? 'over' : ''}`} ref={listRef} data-scroll>
+          <h2>Shopping list</h2>
           {list.length === 0 && (
             <svg className="basket" viewBox="0 0 100 100" aria-hidden="true">
               <path d="M12 40h76l-10 46H22Z" fill="#fff" stroke="#2b2350" strokeWidth="4" strokeLinejoin="round" />
