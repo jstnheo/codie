@@ -125,15 +125,16 @@ export const FOODS: Food[] = [
     ),
   },
   {
-    id: 'pie',
-    word: 'PIE',
-    say: 'pie',
+    id: 'bread',
+    word: 'BREAD',
+    say: 'bread',
     art: (
-      <g stroke={INK} strokeWidth="4" strokeLinejoin="round">
-        <path d="M10 56h80v10a40 24 0 0 1-80 0Z" fill="#e0a05a" />
-        <path d="M10 56a40 24 0 0 1 80 0Z" fill="#f6c77a" />
-        <path d="M22 50l12 8 10-8 12 8 10-8 12 8" fill="none" stroke="#b87333" strokeWidth="3" />
-        <path d="M50 30q6 8 0 14q-6-6 0-14" fill="#fff" stroke="none" />
+      <g stroke={INK} strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">
+        {/* A loaf with a bumpy top and three scores in the crust */}
+        <path d="M14 56c0-14 10-22 20-22c6 0 10 2 16 2s10-2 16-2c10 0 20 8 20 22v22a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8Z" fill="#e0a05a" />
+        <path d="M14 56c0-14 10-22 20-22c6 0 10 2 16 2s10-2 16-2c10 0 20 8 20 22v10H14Z" fill="#f2c27b" stroke="none" />
+        <path d="M14 56c0-14 10-22 20-22c6 0 10 2 16 2s10-2 16-2c10 0 20 8 20 22v22a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8Z" fill="none" />
+        <path d="M32 44q6 6 0 12M50 42q6 6 0 12M68 44q6 6 0 12" fill="none" stroke="#b87333" strokeWidth="3.5" />
       </g>
     ),
   },
