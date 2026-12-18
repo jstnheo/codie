@@ -62,16 +62,17 @@ export const FOODS: Food[] = [
     word: 'MEAT',
     say: 'meat',
     art: (
-      <g stroke={INK} strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">
-        {/* A cartoon chop: a juicy piece of meat with the bone sticking out */}
-        <path d="M22 78L48 52" stroke="#fff" strokeWidth="14" />
-        <path d="M22 78L48 52" strokeWidth="2" stroke="none" />
-        <circle cx="16" cy="74" r="8" fill="#fff" />
-        <circle cx="26" cy="84" r="8" fill="#fff" />
-        <path d="M22 78L48 52" fill="none" />
-        <path d="M40 58C26 40 42 12 66 12c20 0 28 16 24 34C86 66 70 78 54 72c-8-2-10-8-14-14Z" fill="#e8505b" />
-        <path d="M50 44c-4-14 8-24 20-22" fill="none" stroke="#fff" strokeWidth="5" />
-        <ellipse cx="68" cy="46" rx="10" ry="7" fill="#ffb3b3" stroke="none" />
+      <g stroke={INK} strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round">
+        {/* A cartoon steak: a thick cut with a cream fat rim and a T-shaped bone */}
+        <path d="M12 58C10 38 30 26 50 34C66 40 76 26 90 32C98 36 96 60 82 72C66 86 40 90 24 80C14 74 12 66 12 58Z" fill="#b23a2b" />
+        <path d="M12 50C10 30 30 18 50 26C66 32 76 18 90 24C98 28 96 52 82 64C66 78 40 82 24 72C14 66 12 58 12 50Z" fill="#f6dfa4" />
+        <path d="M20 50C19 36 34 27 50 33C64 38 74 27 86 30C91 32 89 50 78 60C64 72 42 73 29 65C22 61 20 55 20 50Z" fill="#f0582a" stroke="none" />
+        <path d="M58 36C56 46 54 56 50 66" fill="none" stroke="#f6dfa4" strokeWidth="7" />
+        <path d="M58 36C56 46 54 56 50 66" fill="none" strokeWidth="2" />
+        <path d="M56 50C66 46 72 42 78 38" fill="none" stroke="#f6dfa4" strokeWidth="7" />
+        <path d="M56 50C66 46 72 42 78 38" fill="none" strokeWidth="2" />
+        <ellipse cx="80" cy="36" rx="7" ry="5.5" fill="#fff" strokeWidth="2" />
+        <path d="M28 46C30 40 36 36 44 37" fill="none" stroke="#ff8a5c" strokeWidth="4" />
       </g>
     ),
   },
