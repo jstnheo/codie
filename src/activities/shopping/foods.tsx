@@ -1,0 +1,133 @@
+// The foods on the shelf. To add one, draw it in a 100 x 100 box and give it a short word.
+// `word` is what she spells (capital letters). `say` is how the voice says it.
+
+import type { ReactNode } from 'react';
+
+export type Food = { id: string; word: string; say: string; art: ReactNode };
+
+const INK = '#2b2350';
+
+export const FOODS: Food[] = [
+  {
+    id: 'egg',
+    word: 'EGG',
+    say: 'egg',
+    art: (
+      <g stroke={INK} strokeWidth="4">
+        <path d="M50 10c20 0 32 26 32 50a32 32 0 0 1-64 0c0-24 12-50 32-50Z" fill="#fff" />
+        <circle cx="42" cy="38" r="5" fill="#f3f0e6" stroke="none" />
+      </g>
+    ),
+  },
+  {
+    id: 'jam',
+    word: 'JAM',
+    say: 'jam',
+    art: (
+      <g stroke={INK} strokeWidth="4" strokeLinejoin="round">
+        <rect x="22" y="30" width="56" height="60" rx="10" fill="#e0245e" />
+        <rect x="26" y="16" width="48" height="18" rx="5" fill="#ffd23f" />
+        <rect x="32" y="48" width="36" height="26" rx="4" fill="#fff" />
+        <circle cx="50" cy="61" r="7" fill="#e0245e" stroke="none" />
+      </g>
+    ),
+  },
+  {
+    id: 'milk',
+    word: 'MILK',
+    say: 'milk',
+    art: (
+      <g stroke={INK} strokeWidth="4" strokeLinejoin="round">
+        <path d="M30 36l8-20h24l8 20v54H30Z" fill="#fff" />
+        <path d="M30 36h40" />
+        <rect x="38" y="52" width="24" height="22" rx="4" fill="#4fb3ff" />
+      </g>
+    ),
+  },
+  {
+    id: 'cake',
+    word: 'CAKE',
+    say: 'cake',
+    art: (
+      <g stroke={INK} strokeWidth="4" strokeLinejoin="round">
+        <rect x="14" y="46" width="72" height="42" rx="8" fill="#ff8fc0" />
+        <path d="M14 56q9 10 18 0t18 0t18 0t18 0" fill="none" stroke="#fff" strokeWidth="6" />
+        <rect x="47" y="18" width="6" height="28" fill="#4fb3ff" />
+        <path d="M50 8q6 8 0 14q-6-6 0-14Z" fill="#ffd23f" />
+      </g>
+    ),
+  },
+  {
+    id: 'meat',
+    word: 'MEAT',
+    say: 'meat',
+    art: (
+      <g stroke={INK} strokeWidth="4" strokeLinejoin="round">
+        <path d="M22 44c0-20 48-30 60-10c10 18-8 40-30 44c-20 4-30-14-30-34Z" fill="#e8647a" />
+        <path d="M40 46c0-10 22-16 30-6c6 8-4 20-14 22c-10 2-16-6-16-16Z" fill="#ffb3c7" stroke="none" />
+        <circle cx="18" cy="76" r="8" fill="#fff" />
+      </g>
+    ),
+  },
+  {
+    id: 'fish',
+    word: 'FISH',
+    say: 'fish',
+    art: (
+      <g stroke={INK} strokeWidth="4" strokeLinejoin="round">
+        <path d="M14 50c14-20 36-28 56-14l16-14v56L70 64c-20 14-42 6-56-14Z" fill="#4fb3ff" />
+        <circle cx="34" cy="46" r="4" fill={INK} stroke="none" />
+        <path d="M44 38q10 12 0 24" fill="none" stroke="#fff" strokeWidth="3" />
+      </g>
+    ),
+  },
+  {
+    id: 'corn',
+    word: 'CORN',
+    say: 'corn',
+    art: (
+      <g stroke={INK} strokeWidth="4" strokeLinejoin="round">
+        <path d="M50 10c16 0 22 30 22 48s-10 30-22 30s-22-12-22-30s6-48 22-48Z" fill="#ffd23f" />
+        <path d="M30 50q-14 20-10 40q14-4 22-14M70 50q14 20 10 40q-14-4-22-14" fill="#3fa65b" />
+        <path d="M50 24v56M40 36v40M60 36v40" stroke="#e0a800" strokeWidth="3" />
+      </g>
+    ),
+  },
+  {
+    id: 'pear',
+    word: 'PEAR',
+    say: 'pear',
+    art: (
+      <g stroke={INK} strokeWidth="4" strokeLinejoin="round">
+        <path d="M50 26c10 0 12 14 20 26c10 16 2 38-20 38S20 68 30 52c8-12 10-26 20-26Z" fill="#b5e061" />
+        <path d="M50 26q0-12 8-18" fill="none" strokeLinecap="round" />
+        <path d="M54 14q12-6 16 6q-12 6-16-6Z" fill="#3fa65b" />
+      </g>
+    ),
+  },
+  {
+    id: 'apple',
+    word: 'APPLE',
+    say: 'apple',
+    art: (
+      <g stroke={INK} strokeWidth="4" strokeLinejoin="round">
+        <path d="M50 34c-10-10-34-6-34 22c0 20 14 36 24 36c4 0 6-2 10-2s6 2 10 2c10 0 24-16 24-36c0-28-24-32-34-22Z" fill="#ff4d4d" />
+        <path d="M50 34q0-12 6-20" fill="none" strokeLinecap="round" />
+        <path d="M54 22q12-8 18 2q-12 8-18-2Z" fill="#3fa65b" />
+      </g>
+    ),
+  },
+  {
+    id: 'pie',
+    word: 'PIE',
+    say: 'pie',
+    art: (
+      <g stroke={INK} strokeWidth="4" strokeLinejoin="round">
+        <path d="M10 56h80v10a40 24 0 0 1-80 0Z" fill="#e0a05a" />
+        <path d="M10 56a40 24 0 0 1 80 0Z" fill="#f6c77a" />
+        <path d="M22 50l12 8 10-8 12 8 10-8 12 8" fill="none" stroke="#b87333" strokeWidth="3" />
+        <path d="M50 30q6 8 0 14q-6-6 0-14" fill="#fff" stroke="none" />
+      </g>
+    ),
+  },
+];

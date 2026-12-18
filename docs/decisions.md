@@ -2,6 +2,13 @@
 
 Short notes on choices we've made, newest first.
 
+## 2026-12-18: Shopping list
+- **Spelling is letter matching.** Codie can't read, so each slot shows a faint letter and she finds the tile with the same shape. The next slot glows green, and the voice says "Find the C." A wrong tile gets a gentle sound, the voice repeats the letter, and the right tile wiggles. There are no extra tiles yet, only the word's own letters, shuffled.
+- **Tap or drag.** Tapping a food on the shelf starts spelling right away. Dragging it onto the board or the list does the same; dropping it anywhere else just puts it back. Both work because a 3-year-old's drag is often really a tap.
+- **Short words only** for now: 3 to 5 letters. The foods are in `foods.tsx`, one drawing and one word each.
+- **The list is saved** (`shoppingList`) and the restart button starts a fresh list. Foods already on the list fade on the shelf; tapping one says it's already there.
+- Spoken letters use the device voice's letter names, which is what she hears when we spell out loud.
+
 ## 2026-12-18: Road trip map
 - **Built for a real trip**: Oceanside to Walnut Creek, leaving around 7pm, a hotel on the way, then the hotel in Walnut Creek. The map has those three stops and two pieces of road. It's a treasure map: dotted trail, X marks the spot, compass, sea by home, mountains, farms and windmills along the way.
 - **She traces the road we're on.** She has to start at the car and follow the road; the driven part fills in orange and the car moves with her finger. Touching somewhere else gets a gentle "Start at the car!". Each stop gets a celebration and the voice says where we are.
