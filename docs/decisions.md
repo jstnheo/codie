@@ -2,6 +2,9 @@
 
 Short notes on choices we've made, newest first.
 
+## 2026-12-18: A beat before the cheer
+- **After the last letter of a word, nothing happens for one second.** Then the celebration, the voice and (in the shopping list) the item landing on the list. Justin found the instant cheer jarring: she's focused on the last letter and the confetti pops before she's looked up. Applies to the Codie word mode, 3-in-a-row, spelling in the shopping list and crossing off. It's `SETTLE_MS` in each activity.
+
 ## 2026-12-18: Market math
 - **Three ideas in one trip, in the order she'd learn them**: count a group (one tap, one number: she taps each item and the voice counts with her, and the number appears on the item), connect the count to a numeral (three big number buttons), compare two groups ("which is more?", tapping the tray), then join them in the basket while the voice keeps counting, and name the total. The addition is literally putting both groups together, which is what adding means at her age.
 - **Numbers grow with her.** Level 1 has groups of 1 to 4 and totals up to 6; level 2 up to 6 and 9; level 3 up to 9 and 10. She moves up after three rounds in a row. Totals never pass ten, because that's as far as the number buttons and the counting words go for now. The two groups are always different sizes, so "more" always has an answer.
