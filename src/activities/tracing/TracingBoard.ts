@@ -11,7 +11,12 @@ const TOL = 14; // how close a touch must be to count, in letter units
 const SKIP = 4; // how far ahead (in guide points, 3 units apart) one touch can move her along
 const CORNER = 8; // how many guide points she may skip when she rounds off a sharp corner
 const RESUME = 10; // after lifting her finger, how close to where she stopped she must start again
-const NEED = 0.93; // how far along a stroke she must get. 0.93 is what felt right on C
+// A stroke finishes once she is within END units of its end (about a fingertip), but never
+// with more than SHORT of a short stroke left. A flat percentage was too strict on long
+// strokes: 7% of A's long legs is only 9 units, so she kept stopping just short.
+const END = 18;
+const SHORT = 0.2;
+const NUDGE = 0.4; // lifting off after getting this far along (but not done) gets a "keep going"
 const PALM_MS = 3000; // ignore finger touches this long after the Pencil was used
 
 type Pt = { x: number; y: number; w: number };
@@ -29,6 +34,9 @@ type Stroke = {
   bwd: number;
   fwdBy: Ink | null;
   bwdBy: Ink | null;
+  /** How far along the stroke each guide point is, in letter units. */
+  at: number[];
+  nudged: boolean;
 };
 type Ink = { color: string; pts: Pt[] };
 
@@ -64,6 +72,8 @@ function guidePoints(d: string): GuidePt[] {
 export type BoardEvents = {
   onStrokeDone: () => void;
   onLetterDone: () => void;
+  /** She lifted off partway along a stroke. A gentle "keep going", once per stroke. */
+  onNudge: () => void;
 };
 
 export class TracingBoard {
@@ -124,7 +134,42 @@ export class TracingBoard {
 
   private sample(d: string): Stroke {
     const pts = guidePoints(d);
-    return { path: new Path2D(d), pts, done: false, fwd: -1, bwd: pts.length, fwdBy: null, bwdBy: null };
+    const at = [0];
+    for (let i = 1; i < pts.length; i++) at.push(at[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
+    return { path: new Path2D(d), pts, done: false, fwd: -1, bwd: pts.length, fwdBy: null, bwdBy: null, at, nudged: false };
+  }
+
+  /** How far she has got along a stroke, in letter units, going whichever way is further. */
+  private progress(s: Stroke) {
+    const last = s.pts.length - 1;
+    const f = s.fwd >= 0 ? s.at[s.fwd] : 0;
+    const b = s.bwd <= last ? s.at[last] - s.at[s.bwd] : 0;
+    return Math.max(f, b);
+  }
+
+  private finished(s: Stroke) {
+    const L = s.at[s.at.length - 1];
+    return L - this.progress(s) <= Math.min(END, SHORT * L);
+  }
+
+  /** A small gold star at the end of the next stroke, so she knows where to go. */
+  private star(s: Stroke) {
+    const g = this.g;
+    const p = s.pts[s.pts.length - 1];
+    // A loop like O ends where it starts, under the green start dot. Skip the star there.
+    if (Math.hypot(p.x - s.pts[0].x, p.y - s.pts[0].y) < 14) return;
+    g.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const r = i % 2 ? 4.2 : 9.5;
+      const a = -Math.PI / 2 + (i * Math.PI) / 5;
+      g.lineTo(p.x + r * Math.cos(a), p.y + r * Math.sin(a));
+    }
+    g.closePath();
+    g.fillStyle = '#ffc21a';
+    g.fill();
+    g.lineWidth = 1.5;
+    g.strokeStyle = '#fff';
+    g.stroke();
   }
 
   private xf(ctx: CanvasRenderingContext2D) {
@@ -205,7 +250,10 @@ export class TracingBoard {
       const s = this.strokes[i];
       const p = s.pts[0];
       const isNext = i === next;
-      if (isNext) this.arrow(s);
+      if (isNext) {
+        this.arrow(s);
+        this.star(s);
+      }
       g.beginPath();
       g.arc(p.x, p.y, isNext ? 9 : 7, 0, 7);
       g.fillStyle = isNext ? '#22c55e' : '#c9bff5';
@@ -299,14 +347,13 @@ export class TracingBoard {
     let changed = false;
     for (const s of this.strokes) {
       if (s.done) continue;
-      const last = s.pts.length - 1;
       const fwd = follow(s.pts, s.fwd, 1, s.fwdBy === this.cur);
       const bwd = follow(s.pts, s.bwd, -1, s.bwdBy === this.cur);
       if (fwd !== s.fwd) s.fwdBy = this.cur;
       if (bwd !== s.bwd) s.bwdBy = this.cur;
       s.fwd = fwd;
       s.bwd = bwd;
-      if (fwd >= NEED * last || last - bwd >= NEED * last) {
+      if (this.finished(s)) {
         s.done = true;
         changed = true;
       }
@@ -373,6 +420,15 @@ export class TracingBoard {
 
   private up = (e: PointerEvent) => {
     if (e.pointerId === this.active) {
+      // She stopped partway along a stroke this line was tracing: cheer her on to the star.
+      const cur = this.cur;
+      const s = this.strokes.find(
+        (s) => !s.done && (s.fwdBy === cur || s.bwdBy === cur) && this.progress(s) >= NUDGE * s.at[s.at.length - 1],
+      );
+      if (s && !s.nudged && !this.won) {
+        s.nudged = true;
+        this.events.onNudge();
+      }
       this.active = null;
       this.cur = null;
     }
