@@ -2,6 +2,12 @@
 
 Short notes on choices we've made, newest first.
 
+## 2026-12-18: Letter help
+- **A grown-up setting, on by default.** In ABC, AAA and Codie, the next stroke shows which way to draw: its dashes march from the start to the star, and a green dot glides along it, rests at the end, and goes again. Once she finishes a stroke, the help moves to the next one (on B: the line down, then the top bump, then the bottom bump).
+- **The dot hides while she's drawing** and starts again from the beginning when she lifts her finger, so it never races ahead of her.
+- **It's drawn on its own layer** between the guide and her ink, so only that small layer redraws each frame. It stops when the letter is finished, in waiting 3-in-a-row slots, and when the iPad is set to reduce motion.
+- Speeds are `HELP_DASH_SPEED`, `HELP_DOT_SPEED` and `HELP_REST` at the top of `TracingBoard.ts`. The setting lives in `src/shared/settings.ts`, and Start over keeps it.
+
 ## 2026-12-18: Grown-up settings behind the gear
 - **A gear button sits next to the sound button on the home screen.** It opens only after it's **held down for 2 seconds**, while a green ring fills around it. A quick tap from Codie does nothing, so she can't wander in. The hold time is `HOLD_MS` in `src/app/Settings.tsx`.
 - **The panel uses words**, because it's for grown-ups, not Codie. It's in `src/app/Settings.tsx`, and new settings get a row there.
