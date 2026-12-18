@@ -62,10 +62,16 @@ export const FOODS: Food[] = [
     word: 'MEAT',
     say: 'meat',
     art: (
-      <g stroke={INK} strokeWidth="4" strokeLinejoin="round">
-        <path d="M22 44c0-20 48-30 60-10c10 18-8 40-30 44c-20 4-30-14-30-34Z" fill="#e8647a" />
-        <path d="M40 46c0-10 22-16 30-6c6 8-4 20-14 22c-10 2-16-6-16-16Z" fill="#ffb3c7" stroke="none" />
-        <circle cx="18" cy="76" r="8" fill="#fff" />
+      <g stroke={INK} strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">
+        {/* A cartoon chop: a juicy piece of meat with the bone sticking out */}
+        <path d="M22 78L48 52" stroke="#fff" strokeWidth="14" />
+        <path d="M22 78L48 52" strokeWidth="2" stroke="none" />
+        <circle cx="16" cy="74" r="8" fill="#fff" />
+        <circle cx="26" cy="84" r="8" fill="#fff" />
+        <path d="M22 78L48 52" fill="none" />
+        <path d="M40 58C26 40 42 12 66 12c20 0 28 16 24 34C86 66 70 78 54 72c-8-2-10-8-14-14Z" fill="#e8505b" />
+        <path d="M50 44c-4-14 8-24 20-22" fill="none" stroke="#fff" strokeWidth="5" />
+        <ellipse cx="68" cy="46" rx="10" ry="7" fill="#ffb3b3" stroke="none" />
       </g>
     ),
   },
