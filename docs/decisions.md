@@ -2,6 +2,11 @@
 
 Short notes on choices we've made, newest first.
 
+## 2026-12-18: Buttons answer the Pencil as well as a finger
+- **Every button uses `tap()` from `src/shared/tap.ts` instead of `onClick`.** Safari only turns a tap into a click when it's short and almost perfectly still, and it's much stricter with the Pencil than with a finger. So some Pencil taps on buttons did nothing. Now a tap counts whenever the press lifts within 30px of where it started, however long it took.
+- Dragging to scroll the picture gallery still scrolls and doesn't pick a picture.
+- Keyboard and VoiceOver presses still work.
+
 ## 2026-12-15: More words: Mom, Dad and Sunny
 - **Word mode has four words: CODIE, MOM, DAD and SUNNY.** They live in `WORDS` in `letters.ts`, each with how the voice says it, so adding a word is one line. The mode's button still says Codie, since her name comes first.
 - **The big back and next arrows are back** to step between words, the same way ABC steps between letters, because she can't pick a word by reading it. The voice says the new word right away, and Next pulses once she finishes.

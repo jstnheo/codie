@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { Screen } from './App';
 import { Sound } from '../shared/sound';
 import { SoundOffIcon, SoundOnIcon } from '../shared/icons';
+import { tap } from '../shared/tap';
 
 // To add a new activity: give it a tile here and a screen in App.tsx.
 const CLOUD = 'M10 55a18 18 0 0 1 14-30a26 26 0 0 1 48-8a22 22 0 0 1 38 38z';
@@ -23,24 +24,24 @@ export function Home({ onOpen }: { onOpen: (s: Screen) => void }) {
       <button
         className="round sound-toggle"
         aria-label="Sound on or off"
-        onClick={() => {
+        {...tap(() => {
           Sound.on = !Sound.on;
           setSoundOn(Sound.on);
           Sound.tap();
-        }}
+        })}
       >
         {soundOn ? <SoundOnIcon /> : <SoundOffIcon />}
       </button>
       <div className="tiles">
-        <button className="tile tile-tracing" aria-label="Trace letters" onClick={() => open('tracing')}>
+        <button className="tile tile-tracing" aria-label="Trace letters" {...tap(() => open('tracing'))}>
           <TracingTileArt />
           <b>ABC</b>
         </button>
-        <button className="tile tile-coloring" aria-label="Color by number" onClick={() => open('coloring')}>
+        <button className="tile tile-coloring" aria-label="Color by number" {...tap(() => open('coloring'))}>
           <ColoringTileArt />
           <b>123</b>
         </button>
-        <button className="tile tile-memory" aria-label="Memory cards" onClick={() => open('memory')}>
+        <button className="tile tile-memory" aria-label="Memory cards" {...tap(() => open('memory'))}>
           <MemoryTileArt />
         </button>
       </div>

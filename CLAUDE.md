@@ -8,6 +8,7 @@ Codie is a learning and play app for a 3-year-old (she turns 4 in May 2027). She
 - Mistakes are never punished. A wrong tap gets a gentle sound and a hint, never a buzzer, a lost life or a timer.
 - Every finished task gets a celebration (`celebrate()` plus `Sound.yay()`).
 - Support both finger and Apple Pencil through Pointer Events. Ignore palm touches while the Pencil is in use.
+- Buttons use `{...tap(fn)}` from `src/shared/tap.ts`, never plain `onClick`, so Pencil taps always register.
 - Work in landscape and portrait.
 
 ## Hard rules

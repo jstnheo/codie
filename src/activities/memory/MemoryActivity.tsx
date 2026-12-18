@@ -7,6 +7,7 @@ import { Sound } from '../../shared/sound';
 import { say } from '../../shared/speech';
 import { celebrate } from '../../shared/Celebration';
 import { load, save } from '../../shared/storage';
+import { tap } from '../../shared/tap';
 
 /** Easy, medium, hard: how many cards are on the table. */
 const LEVELS = [8, 16, 24];
@@ -113,7 +114,7 @@ export function MemoryActivity({ onHome }: { onHome: () => void }) {
         <RoundButton label="Home" onPress={onHome}><HomeIcon /></RoundButton>
         <div className="seg">
           {LEVELS.map((n, lv) => (
-            <button key={n} className={lv === level ? 'on' : ''} aria-label={`${n} cards`} onClick={() => pickLevel(lv)}>
+            <button key={n} className={lv === level ? 'on' : ''} aria-label={`${n} cards`} {...tap(() => pickLevel(lv))}>
               <LevelIcon size={lv + 2} />
             </button>
           ))}
