@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type PointerEvent } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 import './shopping.css';
 import { FOODS, type Food } from './foods';
 import { RoundButton } from '../../shared/RoundButton';
@@ -167,7 +167,7 @@ export function ShoppingActivity({ onHome }: { onHome: () => void }) {
           ))}
         </div>
 
-        <div className={`shop-board ${drag?.over ? 'over' : ''}`} ref={boardRef}>
+        <div className={`shop-board ${drag?.over ? 'over' : ''}`} ref={boardRef} style={{ '--n': spelling?.food.word.length ?? 4 } as CSSProperties}>
           {spelling ? (
             <>
               <div className="big"><svg viewBox="0 0 100 100">{spelling.food.art}</svg></div>

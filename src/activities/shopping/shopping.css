@@ -39,7 +39,9 @@
 .ltile:active { transform: translateY(4px); }
 .ltile.used { visibility: hidden; }
 .ltile.hint { animation: hint 0.7s ease 2; }
-.shop-board { --k: clamp(64px, 11vmin, 96px); }
+/* Letter tiles: as big as comfortable, but a long word (CHEESE) shrinks them so they stay on one row.
+   --n is the word's length, set by the board. */
+.shop-board { container-type: inline-size; --n: 4; --k: clamp(56px, min(11vmin, (100cqw - 40px - (var(--n) - 1) * 12px) / var(--n)), 96px); }
 
 .shop-list {
   flex: none; width: min(32vw, 320px); background: #fffbe8; border-radius: 28px; box-shadow: 0 10px 0 rgba(43, 35, 80, 0.15);
@@ -54,7 +56,7 @@
   border-bottom: 3px solid #ff8fc0;
 }
 .shop-list.over { outline: 6px dashed var(--green); outline-offset: -8px; }
-.shop-list .basket { width: 60%; margin: 20px auto; opacity: 0.35; display: block; }
+.shop-list .basket { width: min(60%, 150px); margin: 20px auto; opacity: 0.35; display: block; }
 .shop-row { display: flex; align-items: center; gap: 10px; height: 60px; }
 .shop-row svg { width: 48px; height: 48px; flex: none; }
 .shop-row b { font: 700 26px/1 var(--font); letter-spacing: 0.06em; }

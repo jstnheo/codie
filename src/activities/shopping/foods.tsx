@@ -138,4 +138,92 @@ export const FOODS: Food[] = [
       </g>
     ),
   },
+  {
+    id: 'pizza',
+    word: 'PIZZA',
+    say: 'pizza',
+    art: (
+      <g stroke={INK} strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">
+        <path d="M50 90L14 24Q50 10 86 24Z" fill="#f6c77a" />
+        <path d="M14 24Q50 10 86 24" fill="none" stroke="#d9954a" strokeWidth="11" />
+        <path d="M14 24Q50 10 86 24" fill="none" />
+        <circle cx="38" cy="40" r="7" fill="#e0245e" />
+        <circle cx="62" cy="44" r="7" fill="#e0245e" />
+        <circle cx="49" cy="62" r="7" fill="#e0245e" />
+      </g>
+    ),
+  },
+  {
+    id: 'onion',
+    word: 'ONION',
+    say: 'onion',
+    art: (
+      <g stroke={INK} strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">
+        <path d="M50 30C72 30 86 48 86 64C86 80 70 90 50 90S14 80 14 64C14 48 28 30 50 30Z" fill="#c77dd8" />
+        <path d="M38 34C30 50 30 72 38 88M62 34C70 50 70 72 62 88M50 30V90" fill="none" stroke="#9b4fb0" strokeWidth="3" />
+        <path d="M44 30L40 12M50 30L50 8M56 30L60 12" fill="none" stroke="#3fa65b" strokeWidth="5" />
+        <path d="M46 90l-4 6M54 90l4 6" />
+      </g>
+    ),
+  },
+  {
+    id: 'cheese',
+    word: 'CHEESE',
+    say: 'cheese',
+    art: (
+      <g stroke={INK} strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">
+        <path d="M12 76L88 76L88 50L50 28L12 50Z" fill="#ffd23f" />
+        <path d="M12 50L50 28L88 50L50 62Z" fill="#ffe27a" />
+        <path d="M12 50L50 62L88 50" fill="none" />
+        <circle cx="30" cy="64" r="5" fill="#e0a800" />
+        <circle cx="56" cy="70" r="4" fill="#e0a800" />
+        <circle cx="74" cy="62" r="5" fill="#e0a800" />
+        <circle cx="48" cy="44" r="4" fill="#f0c020" stroke="none" />
+      </g>
+    ),
+  },
+  {
+    id: 'grape',
+    word: 'GRAPE',
+    say: 'grape',
+    art: (
+      <g stroke={INK} strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">
+        <path d="M50 30V12" fill="none" />
+        <path d="M50 20q14-12 24-2q-12 10-24 2Z" fill="#3fa65b" />
+        <circle cx="34" cy="44" r="11" fill="#7b5cff" />
+        <circle cx="66" cy="44" r="11" fill="#7b5cff" />
+        <circle cx="50" cy="40" r="11" fill="#7b5cff" />
+        <circle cx="40" cy="62" r="11" fill="#7b5cff" />
+        <circle cx="60" cy="62" r="11" fill="#7b5cff" />
+        <circle cx="50" cy="80" r="11" fill="#7b5cff" />
+      </g>
+    ),
+  },
+  {
+    id: 'donut',
+    word: 'DONUT',
+    say: 'donut',
+    art: (
+      <g stroke={INK} strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">
+        <circle cx="50" cy="52" r="36" fill="#e0a05a" />
+        <path d="M50 20a32 32 0 0 1 32 32c0 6-4 10-10 8c-8-2-10 6-18 4s-12 6-20 2S18 60 18 52a32 32 0 0 1 32-32Z" fill="#ff8fc0" />
+        <circle cx="50" cy="52" r="11" fill="#fff" />
+        <path d="M34 42l4-6M60 34l6 2M70 50l5-4M42 30l-2 6" stroke="#fff" strokeWidth="3.5" />
+        <path d="M52 40l6 2M30 54l-2-6" stroke="#4fb3ff" strokeWidth="3.5" />
+      </g>
+    ),
+  },
+  {
+    id: 'lemon',
+    word: 'LEMON',
+    say: 'lemon',
+    art: (
+      <g stroke={INK} strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">
+        <path d="M18 56C14 36 30 24 52 24C76 24 90 38 84 56C78 74 60 82 42 80C24 78 20 68 18 56Z" fill="#ffd23f" />
+        <path d="M14 56l-4-4M88 50l6-4" />
+        <path d="M58 24q10-14 22-8q-8 12-22 8Z" fill="#3fa65b" />
+        <path d="M30 60c-2-10 4-20 14-24" fill="none" stroke="#fff" strokeWidth="4" opacity="0.8" />
+      </g>
+    ),
+  },
 ];
