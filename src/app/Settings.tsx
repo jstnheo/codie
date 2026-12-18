@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { RoundButton } from '../shared/RoundButton';
 import { CloseIcon, GearIcon } from '../shared/icons';
 import { Sound } from '../shared/sound';
+import { LetterHelp } from '../shared/settings';
 import { clearAllExcept } from '../shared/storage';
 import { tap } from '../shared/tap';
 
@@ -10,7 +11,7 @@ import { tap } from '../shared/tap';
 const HOLD_MS = 2000;
 
 // Saved keys that are settings, not progress. "Start over" keeps these.
-const SETTING_KEYS = ['sound'];
+const SETTING_KEYS = ['sound', 'letterHelp'];
 
 /** The gear button. Hold it to open settings; a ring fills up while it's held. */
 export function SettingsButton({ onOpen }: { onOpen: () => void }) {
@@ -32,8 +33,12 @@ export function SettingsButton({ onOpen }: { onOpen: () => void }) {
     }
     window.clearTimeout(timer.current);
     setHolding(true);
+    const button = e.currentTarget;
     timer.current = window.setTimeout(() => {
       setHolding(false);
+      // The long press leaves the gear focused, and the browser then draws its white focus
+      // ring around it. Nobody is using a keyboard here, so let go of the focus.
+      button.blur();
       Sound.tap();
       onOpen();
     }, HOLD_MS);
@@ -66,6 +71,7 @@ type PanelProps = {
 /** The grown-up settings panel. Everything here is saved on this iPad only. */
 export function SettingsPanel({ soundOn, onSound, onClose }: PanelProps) {
   const [step, setStep] = useState<'idle' | 'confirm' | 'done'>('idle');
+  const [letterHelp, setLetterHelp] = useState(LetterHelp.on);
 
   return (
     <div className="settings-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-title">
@@ -77,21 +83,17 @@ export function SettingsPanel({ soundOn, onSound, onClose }: PanelProps) {
           </RoundButton>
         </div>
 
-        <div className="settings-row">
-          <div>
-            <b>Sound</b>
-            <small>Sound effects and the spoken voice</small>
-          </div>
-          <button
-            className={`switch ${soundOn ? 'on' : ''}`}
-            role="switch"
-            aria-checked={soundOn}
-            aria-label="Sound"
-            {...tap(() => onSound(!soundOn))}
-          >
-            <span />
-          </button>
-        </div>
+        <SwitchRow title="Sound" detail="Sound effects and the spoken voice" on={soundOn} onChange={onSound} />
+        <SwitchRow
+          title="Letter help"
+          detail="In ABC, moving dashes and a gliding dot show which way to draw each line"
+          on={letterHelp}
+          onChange={(on) => {
+            LetterHelp.on = on;
+            setLetterHelp(on);
+            Sound.tap();
+          }}
+        />
 
         <div className="settings-row">
           <div>
@@ -124,6 +126,23 @@ export function SettingsPanel({ soundOn, onSound, onClose }: PanelProps) {
 
         <p className="settings-foot">Saved on this device only · {import.meta.env.VITE_VERSION || 'dev'}</p>
       </div>
+    </div>
+  );
+}
+
+type SwitchRowProps = { title: string; detail: string; on: boolean; onChange: (on: boolean) => void };
+
+/** One on/off setting: a name and a short explanation on the left, the switch on the right. */
+function SwitchRow({ title, detail, on, onChange }: SwitchRowProps) {
+  return (
+    <div className="settings-row">
+      <div>
+        <b>{title}</b>
+        <small>{detail}</small>
+      </div>
+      <button className={`switch ${on ? 'on' : ''}`} role="switch" aria-checked={on} aria-label={title} {...tap(() => onChange(!on))}>
+        <span />
+      </button>
     </div>
   );
 }
