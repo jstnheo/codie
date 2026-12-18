@@ -32,4 +32,5 @@ React + TypeScript, built with Vite, installable as a PWA. It's published to Git
 - Work on a branch and open a pull request. Never push to `main`; merging is how Justin approves a change.
 - Keep pull requests small, one feature each, and describe them in plain language Justin can follow.
 - Run `npm run build` before pushing. It type-checks too.
+- Put the build number in every pull request description, as its first line: `**Build:** v<PR number>`. That's what the bottom-right label on the iPad shows once the PR is merged (see `.github/workflows/deploy.yml`), so Justin can check the iPad has it. The number is only known after the PR exists, so open it first, then add the line with `gh pr edit`.
 - Record any lasting choice in `docs/decisions.md`.
