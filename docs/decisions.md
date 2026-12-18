@@ -7,6 +7,9 @@ Short notes on choices we've made, newest first.
 - **Each pot's touch area reaches halfway into the gap around it**, so a touch between two pots still picks one.
 - This uses `press()` in `src/shared/tap.ts`. It's only for buttons where acting right away is harmless (nothing to undo, nothing nearby that scrolls). Buttons that leave a screen, like Home, keep `tap()`.
 
+## 2026-12-18: Coloring numbers without the white dot
+- **The numbers in coloring pictures are now just the number**, with no white dot behind them. Justin found the dot unnecessary, and where a number sits near an edge (like the 3 by the unicorn's ear) the dot covered part of the outline.
+
 ## 2026-12-18: Letter help
 - **A grown-up setting, on by default.** In ABC, AAA and Codie, the next stroke shows which way to draw: its dashes march from the start to the star, and a green dot glides along it, rests at the end, and goes again. Once she finishes a stroke, the help moves to the next one (on B: the line down, then the top bump, then the bottom bump).
 - **The dot hides while she's drawing** and starts again from the beginning when she lifts her finger, so it never races ahead of her.
