@@ -66,14 +66,21 @@ export function MazeActivity({ onHome }: { onHome: () => void }) {
   const bumps = useRef(0);
   const lastBump = useRef(0);
   const timers = useRef<number[]>([]);
+  const raf = useRef(0);
   const W = maze.cols * S;
   const H = maze.rows * S;
   const cell = trail[trail.length - 1];
 
   const later = (fn: () => void, ms: number) => timers.current.push(window.setTimeout(fn, ms));
   useEffect(() => {
+    // The run animation moves the animal by hand, so put it back at the start by hand too: React
+    // skips the transform when the start hasn't changed.
+    runner.current?.setAttribute('transform', `translate(${center(maze.start).join(' ')})`);
     later(() => say(`${pair.animal.name} is hungry! Draw the way to the ${pair.food.say}.`), 500);
-    return () => timers.current.forEach(clearTimeout);
+    return () => {
+      timers.current.forEach(clearTimeout);
+      cancelAnimationFrame(raf.current);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [maze]);
 
@@ -157,7 +164,7 @@ export function MazeActivity({ onHome }: { onHome: () => void }) {
       const b = full[i];
       const f = lens[i] === lens[i - 1] ? 0 : (d - lens[i - 1]) / (lens[i] - lens[i - 1]);
       runner.current?.setAttribute('transform', `translate(${a[0] + (b[0] - a[0]) * f} ${a[1] + (b[1] - a[1]) * f})`);
-      if (k < 1) requestAnimationFrame(step);
+      if (k < 1) raf.current = requestAnimationFrame(step);
       else {
         later(() => {
           setEaten(true);
@@ -173,11 +180,12 @@ export function MazeActivity({ onHome }: { onHome: () => void }) {
         }, SETTLE_MS);
       }
     };
-    requestAnimationFrame(step);
+    raf.current = requestAnimationFrame(step);
   };
 
   const reset = (level: number, samePair: boolean) => {
     timers.current.forEach(clearTimeout);
+    cancelAnimationFrame(raf.current);
     const m = newMaze(level);
     if (!samePair) setPair(newPair(pair.animal.id));
     setMaze(m);
