@@ -28,6 +28,9 @@ Short notes on choices we've made, newest first.
 ## 2026-12-18: Three word games dropped
 - **Sound it out, Read the sign and Letter picnic were built and then set aside** at Justin's request, before merging. They were the three letter-and-word games of the six concepts (see `docs/activities.md`). The three that stayed are the pencil-and-play ones: Dot to dot, Feed the animal and Hidden pictures.
 
+## 2026-12-18: Color by number pictures are wide
+- **The frame is 560 by 400, not square**, so there's room for more detail left and right (Justin, 2026-12-18). The 22 pictures are still drawn in their 400 by 400 box, which sits in the middle; x runs from -80 to 480, and every sky, ground, water and snow shape reaches those edges. New details can go in the side strips. Gallery thumbnails have the same shape.
+
 ## 2026-12-18: Feed the animal: the line snaps to the corridor
 - **Her line runs through the middle of each cell** instead of following her finger exactly. Justin found the raw trail messy (fat pink scribbles overlapping themselves). Now the trail is the list of cells she has passed through, drawn as straight segments between their centers; going back the way she came erases those cells. Her finger still steers, and walls still bump.
 

@@ -1,6 +1,6 @@
 .coloring-screen { background: var(--pink); }
-.grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, min(27vw, 36vh)); gap: 3vmin; justify-content: center; align-content: start; align-content: safe center; padding: 14px 20px 24px; overflow-y: auto; touch-action: pan-y; -webkit-overflow-scrolling: touch; }
-.thumb { aspect-ratio: 1; border-radius: 32px; background: #fff; padding: 10px; position: relative; box-shadow: 0 8px 0 rgba(43, 35, 80, 0.18); transition: transform 0.1s; }
+.grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, min(28vw, 50vh)); gap: 3vmin; justify-content: center; align-content: start; align-content: safe center; padding: 14px 20px 24px; overflow-y: auto; touch-action: pan-y; -webkit-overflow-scrolling: touch; }
+.thumb { aspect-ratio: 560 / 400; border-radius: 32px; background: #fff; padding: 10px; position: relative; box-shadow: 0 8px 0 rgba(43, 35, 80, 0.18); transition: transform 0.1s; }
 .thumb:active { transform: translateY(5px) scale(0.97); }
 .thumb > svg { width: 100%; height: 100%; pointer-events: none; }
 .thumb .badge { position: absolute; top: -14px; right: -14px; width: 56px; height: 56px; }
@@ -28,7 +28,7 @@
   .pstage { flex-direction: column; }
   .pic { width: 100%; flex: 1; }
   .pal { flex-direction: row; }
-  .grid { grid-template-columns: repeat(2, min(40vw, 25vh)); }
+  .grid { grid-template-columns: repeat(2, min(42vw, 35vh)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .blob.hint, .lab.wig { animation-duration: 0.01s; }
