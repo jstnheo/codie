@@ -1,6 +1,7 @@
-// The winter castle page: an ice-blue castle on a snowy hill, with mountains, a frozen lake and
-// snowy pine trees, in an 800 x 500 box. The middle and bottom stay open snow, so the stickers
-// have room. Its stickers are below: a princess, a snowman, a reindeer and other wintry things.
+// The winter castle page: an ice-blue castle on a snowy hill, with mountains and a frozen lake,
+// in an 800 x 500 box. The middle and bottom stay open snow, so the stickers have room (the
+// pine trees that stood there came out on 2026-12-18 so she can fill it herself). Its stickers
+// are below: a princess, a snowman, a reindeer and other wintry things.
 // Everything here is drawn for this app; it's a winter-castle feeling, not any film's characters.
 
 import type { Sticker } from './stickers';
@@ -16,17 +17,6 @@ function star(cx: number, cy: number, R: number, r = R * 0.45) {
     return `${(cx + d * Math.cos(a)).toFixed(1)} ${(cy + d * Math.sin(a)).toFixed(1)}`;
   });
   return `M${pts.join('L')}Z`;
-}
-
-/** A snowy pine tree with its foot at (x, y). */
-function Pine({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
-  return (
-    <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <rect x="-8" y="-24" width="16" height="24" fill="#8d6e63" {...line} />
-      <path d="M0-130l34 50H-34zM0-100l44 56H-44zM0-70l52 50H-52z" fill="#2d8a4e" {...line} />
-      <path d="M-30-82q15 8 30 0t30 0M-40-46q20 10 40 0t40 0M-48-22q24 10 48 0t48 0" fill="none" stroke="#fff" strokeWidth="7" strokeLinecap="round" />
-    </g>
-  );
 }
 
 /** A tower with a pointed roof, its foot at (x, y). */
@@ -82,10 +72,6 @@ export function CastleArt() {
       {/* the frozen lake */}
       <ellipse cx="190" cy="430" rx="150" ry="40" fill="#bfe6ff" {...line} />
       <path d="M110 420l40-12M190 440l50-14M250 418l24-6" stroke="#fff" strokeWidth="6" strokeLinecap="round" />
-      {/* snowy pine trees */}
-      <Pine x={80} y={350} s={1.1} />
-      <Pine x={350} y={340} s={0.8} />
-      <Pine x={770} y={400} s={0.9} />
       {/* falling snow */}
       {[[150, 260], [250, 230], [400, 200], [420, 300], [40, 280], [780, 280], [330, 260], [210, 320]].map(([x, y]) => (
         <circle key={`${x}-${y}`} cx={x} cy={y} r="4" fill="#fff" />
@@ -216,16 +202,24 @@ export const CASTLE_STICKERS: Sticker[] = [
     ),
   },
   {
-    id: 'crown',
-    say: 'a crown',
+    id: 'polarbear',
+    say: 'a polar bear',
     art: (
       <g stroke={INK} strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">
-        <path d="M18 72l-6-42 22 18 16-28 16 28 22-18-6 42z" fill="#ffd23f" />
-        <rect x="16" y="68" width="68" height="14" rx="4" fill="#f4a300" />
-        <circle cx="34" cy="75" r="4" fill="#48cae4" strokeWidth="2" />
-        <circle cx="50" cy="75" r="4" fill="#e63946" strokeWidth="2" />
-        <circle cx="66" cy="75" r="4" fill="#48cae4" strokeWidth="2" />
-        <circle cx="50" cy="18" r="5" fill="#bde0fe" strokeWidth="3" />
+        <ellipse cx="28" cy="88" rx="11" ry="6" fill="#f4f6fb" />
+        <ellipse cx="72" cy="88" rx="11" ry="6" fill="#f4f6fb" />
+        <ellipse cx="50" cy="66" rx="30" ry="26" fill="#f4f6fb" />
+        <circle cx="32" cy="26" r="9" fill="#f4f6fb" />
+        <circle cx="68" cy="26" r="9" fill="#f4f6fb" />
+        <circle cx="32" cy="26" r="4" fill="#ffc2d9" stroke="none" />
+        <circle cx="68" cy="26" r="4" fill="#ffc2d9" stroke="none" />
+        <circle cx="50" cy="36" r="22" fill="#f4f6fb" />
+        <path d="M30 56q20 12 40 0v8q-20 10-40 0z" fill="#48cae4" />
+        <path d="M64 64q8 6 6 16" fill="none" stroke="#48cae4" strokeWidth="8" />
+        <ellipse cx="50" cy="44" rx="10" ry="7" fill="#fff" strokeWidth="3" />
+        <circle cx="50" cy="42" r="4" fill={INK} stroke="none" />
+        <circle cx="41" cy="32" r="2.5" fill={INK} stroke="none" />
+        <circle cx="59" cy="32" r="2.5" fill={INK} stroke="none" />
       </g>
     ),
   },
@@ -246,17 +240,26 @@ export const CASTLE_STICKERS: Sticker[] = [
     ),
   },
   {
-    id: 'skate',
-    say: 'an ice skate',
+    id: 'bunny',
+    say: 'a snow bunny',
     art: (
       <g stroke={INK} strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">
-        <path d="M34 74v10M70 74v10" stroke="#9aa3b5" strokeWidth="5" />
-        <path d="M18 84h62q8 0 10-6" fill="none" stroke="#9aa3b5" strokeWidth="6" />
-        <path d="M18 84h62q8 0 10-6" fill="none" strokeWidth="2" />
-        <path d="M30 14h24v40q26 4 28 20H26q-4-30 4-60z" fill="#fff" />
-        <path d="M30 14h24v8H30z" fill="#9fd3ff" />
-        <path d="M54 30l-12 4M54 40l-12 4M56 50l-12 4" stroke="#e63946" strokeWidth="3" />
-        <path d="M26 66h56" stroke="#9fd3ff" strokeWidth="4" />
+        <ellipse cx="38" cy="26" rx="8" ry="20" fill="#f4f6fb" transform="rotate(-10 38 26)" />
+        <ellipse cx="62" cy="26" rx="8" ry="20" fill="#f4f6fb" transform="rotate(10 62 26)" />
+        <ellipse cx="38" cy="28" rx="3.5" ry="13" fill="#ffc2d9" stroke="none" transform="rotate(-10 38 28)" />
+        <ellipse cx="62" cy="28" rx="3.5" ry="13" fill="#ffc2d9" stroke="none" transform="rotate(10 62 28)" />
+        <ellipse cx="50" cy="74" rx="26" ry="20" fill="#f4f6fb" />
+        <ellipse cx="34" cy="90" rx="10" ry="5" fill="#f4f6fb" />
+        <ellipse cx="66" cy="90" rx="10" ry="5" fill="#f4f6fb" />
+        <circle cx="78" cy="68" r="7" fill="#fff" />
+        <circle cx="50" cy="52" r="20" fill="#f4f6fb" />
+        <circle cx="42" cy="48" r="2.5" fill={INK} stroke="none" />
+        <circle cx="58" cy="48" r="2.5" fill={INK} stroke="none" />
+        <circle cx="36" cy="58" r="4" fill="#ffc2d9" stroke="none" />
+        <circle cx="64" cy="58" r="4" fill="#ffc2d9" stroke="none" />
+        <path d="M46 56h8l-4 5z" fill="#ff7aa8" strokeWidth="2" />
+        <path d="M50 61v4M45 65q5 4 10 0" fill="none" strokeWidth="2.5" />
+        <path d="M30 56l-10-2M30 60l-10 2M70 56l10-2M70 60l10 2" strokeWidth="2.5" />
       </g>
     ),
   },
@@ -273,18 +276,17 @@ export const CASTLE_STICKERS: Sticker[] = [
     ),
   },
   {
-    id: 'cocoa',
-    say: 'hot chocolate',
+    id: 'igloo',
+    say: 'an igloo',
     art: (
       <g stroke={INK} strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">
-        <path d="M38 24q-6-8 0-14M52 24q-6-8 0-14" fill="none" stroke="#9aa3b5" strokeWidth="4" />
-        <path d="M70 48q16 0 16 14t-16 14" fill="none" strokeWidth="8" />
-        <path d="M70 48q16 0 16 14t-16 14" fill="none" stroke="#e63946" strokeWidth="3" />
-        <rect x="24" y="32" width="48" height="56" rx="10" fill="#e63946" />
-        <ellipse cx="48" cy="36" rx="22" ry="5" fill="#7a4b1d" strokeWidth="3" />
-        <rect x="36" y="28" width="10" height="9" rx="2" fill="#fff" strokeWidth="2" transform="rotate(-12 41 32)" />
-        <rect x="50" y="29" width="10" height="9" rx="2" fill="#fff" strokeWidth="2" transform="rotate(10 55 33)" />
-        <path d="M40 62l16-10M40 52l16 10M48 48v18" stroke="#fff" strokeWidth="3" />
+        <path d="M10 76a40 40 0 0 1 80 0z" fill="#e3f2ff" />
+        <path d="M14 60h72M22 44h56M38 60v16M62 60v16M30 44v16M50 44v16M70 44v16M44 36v8M56 36v8" stroke="#9fd3ff" strokeWidth="3" />
+        <path d="M48 76v-14a14 14 0 0 1 28 0v14z" fill="#e3f2ff" />
+        <path d="M54 76v-12a8 8 0 0 1 16 0v12z" fill="#2b3a55" />
+        <path d="M6 76h88" strokeWidth="5" />
+        <path d="M50 36v-10M50 22l6 6" fill="none" strokeWidth="3" />
+        <path d="M24 66q4-3 8 0M72 50q4-3 8 0" fill="none" stroke="#fff" strokeWidth="3" />
       </g>
     ),
   },
