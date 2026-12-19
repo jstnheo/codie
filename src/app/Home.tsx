@@ -71,6 +71,9 @@ export function Home({ onOpen }: { onOpen: (s: Screen) => void }) {
         <button className="tile tile-signs" aria-label="Read the sign" {...tap(() => open('signs'))}>
           <SignsTileArt />
         </button>
+        <button className="tile tile-picnic" aria-label="Letter picnic" {...tap(() => open('picnic'))}>
+          <PicnicTileArt />
+        </button>
       </div>
       {settingsOpen && <SettingsPanel soundOn={soundOn} onSound={setSound} onClose={() => setSettingsOpen(false)} />}
     </section>
@@ -205,6 +208,25 @@ const SignsTileArt = () => (
       <circle r="26" fill="#ff4d4d" stroke="#2b2350" strokeWidth="4" />
       <path d="M0 -24q4 -14 12 -18" fill="none" stroke="#2b2350" strokeWidth="4" strokeLinecap="round" />
       <path d="M4 -30q14 -8 20 4q-14 6 -20 -4z" fill="#22c55e" stroke="#2b2350" strokeWidth="3" />
+    </g>
+  </svg>
+);
+
+const PicnicTileArt = () => (
+  <svg viewBox="0 0 200 200">
+    {/* A checked blanket, a basket, and the letter card M held up over it. */}
+    <rect x="20" y="120" width="160" height="60" rx="14" fill="#fff" stroke="#2b2350" strokeWidth="4" />
+    <path d="M40 120v60M80 120v60M120 120v60M160 120v60M20 150h160" stroke="#ff8fab" strokeWidth="10" opacity="0.8" />
+    <path d="M60 100h80l-8 46H68Z" fill="#e0a458" stroke="#2b2350" strokeWidth="4" strokeLinejoin="round" />
+    <path d="M76 100q24-26 48 0" fill="none" stroke="#2b2350" strokeWidth="4" strokeLinecap="round" />
+    <g transform="translate(128 60) rotate(10)">
+      <rect x="-34" y="-34" width="68" height="68" rx="14" fill="#fff" stroke="#2b2350" strokeWidth="4" />
+      <text y="18" fontFamily="Fredoka,sans-serif" fontWeight="700" fontSize="52" fill="#2b2350" textAnchor="middle">M</text>
+    </g>
+    <g transform="translate(60 62)">
+      <path d="M-18 -26h36l-4 48h-28z" fill="#fff" stroke="#2b2350" strokeWidth="4" strokeLinejoin="round" />
+      <path d="M-18 -26l6-12h24l6 12" fill="#dbeafe" stroke="#2b2350" strokeWidth="4" strokeLinejoin="round" />
+      <rect x="-12" y="-8" width="24" height="18" rx="3" fill="#4fa3ff" />
     </g>
   </svg>
 );

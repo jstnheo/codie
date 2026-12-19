@@ -11,6 +11,7 @@
 - **Dot to dot.** Nine hidden pictures (kite, house, boat, tree, fish, heart, cat, car, star), 4 to 10 dots each. She puts her pencil on dot 1 and draws to 2, 3... The line snaps to each dot she reaches, the next dot glows green and the voice says its number. Closing the shape back to dot 1 reveals the colored picture and the voice names it. Pictures are in `src/activities/dots/pictures.tsx`; finished ones are remembered so the arrows open on the next new one.
 - **Sound it out.** A picture, empty boxes for its letters, and shuffled letter tiles. The voice asks "which letter says juh?" and she taps the tile that makes that sound. Each tile says its sound when it lands; when the word is full the voice blends them ("juh, ah, mmm, jam!"). Only words that sound the way they're spelled (JAM, EGG, PIG, MILK, FROG, CORN, DONUT, LEMON, PANDA). Higher levels add letters that don't belong. Letter sounds are in `src/shared/phonics.ts`.
 - **Read the sign.** A picture and three signs with words on them; she taps the sign that says the picture's name. Wrong taps read the sign she tapped ("that says EGG"). At first the other words look very different; then they share the first letter; at level 3 the word is on top and she picks the picture. Every fifth right answer is a cheer (the stars in the bar). Words come from the foods and animals.
+- **Letter picnic.** An animal holds up a letter and the voice says its sound ("Tiger wants something that starts with mmm"). Three to five foods float by; she taps the one that starts with that sound and it lands in the basket. Three foods make a picnic. Higher levels offer foods with easy-to-mix-up sounds (B and P), then show the words under the foods.
 
 ## Ideas
 - Letter sounds ("A says ah") and a picture for each letter (A for apple).
@@ -63,7 +64,7 @@ Brief from Justin: six ideas for a 3.5-year-old who recognizes every food and an
 - **What it practices:** pencil control and planning ahead, with a kind of drawing (long, steady lines with turns) that letters need. Wide corridors at first.
 - **Gets better over time:** mazes start as one wiggly road with no choices, then one fork, then real mazes with dead ends; corridors narrow slowly. A food-and-animal pairing per maze (Panda and bamboo, Kitty and fish).
 
-### 6. Letter picnic (first sounds)
+### 6. Letter picnic (built, see above)
 - **What she does:** an animal holds up a big letter and the voice says its sound ("Tiger wants something that starts with mmm"). Four foods float by; she taps the one that starts with that sound (MILK). It lands in Tiger's basket. Three foods fill the basket and Tiger has a picnic.
 - **What it practices:** matching a letter to the first sound of a word she knows, which is how she'll start sounding out written words. Uses exactly the skill she has (letter sounds) to reach for the one she doesn't (words).
 - **Gets better over time:** level 1 offers foods whose first sounds are very different (MILK, EGG, CAKE). Level 2 offers similar sounds (M and N, B and P). Level 3 shows the written word on each food too, so she starts to see the letter inside the word.

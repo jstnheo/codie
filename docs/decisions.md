@@ -2,6 +2,12 @@
 
 Short notes on choices we've made, newest first.
 
+## 2026-12-18: Letter picnic
+- **First sounds, with the sounds she already knows.** The voice names a letter by its sound and she finds the food that starts with it. A wrong food isn't a buzz: the voice says what it does start with ("donut starts with duh, find mmm") and the right food wiggles. Every option starts with a different letter, so there's exactly one right answer.
+- **Three foods make a picnic**, with a different animal hosting each one. The right food flies into the basket on the blanket. Three in the basket is the cheer, and the voice lists the picnic.
+- **Levels**: three foods with very different first sounds; four foods including ones that sound alike (B, P, D; C and G; A, E, O); five foods with the written word under each, so she starts to see the letter at the front of the word. Two clean picnics in a row move her up.
+- CHEESE is left out because it starts with "ch", not "kuh". Letter sounds come from `src/shared/phonics.ts`, shared with Sound it out.
+
 ## 2026-12-18: Read the sign
 - **Whole words by their look.** She can't sound out yet, but she can notice that KITTY and EGG look nothing alike. So: a picture, three signs, tap the one that says it. The voice always reads the sign she tapped, right or wrong, so every tap teaches a word.
 - **Three levels**: the other two signs start with different letters and have different lengths; then they share the first letter or the length (PEAR, PIZZA, PANDA); then it flips, with one big word on top and three pictures to choose from. Four clean rounds in a row move her up.

@@ -87,6 +87,8 @@ svg { display: block; }
 .tile-sounds svg { width: 78%; height: 78%; }
 .tile-signs { background: #f368e0; }
 .tile-signs svg { width: 80%; height: 80%; }
+.tile-picnic { background: #9bc53d; }
+.tile-picnic svg { width: 80%; height: 80%; }
 .cloud { position: absolute; fill: #fff; opacity: 0.9; pointer-events: none; }
 @media (orientation: portrait) {
   /* Tall screens: three tiles to a row. */
