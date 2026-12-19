@@ -23,7 +23,7 @@ export type Page = {
 };
 
 export const PAGES: Page[] = [
-  { id: 'road', say: 'The road trip!', w: 400, h: 300, size: 64, art: <RoadArt />, stickers: ROAD_STICKERS },
+  { id: 'road', say: 'The road trip!', w: 480, h: 300, size: 64, art: <RoadArt />, stickers: ROAD_STICKERS },
   { id: 'farm', say: 'The farm!', w: 800, h: 500, size: 124, art: <FarmArt />, stickers: FARM_STICKERS },
   { id: 'castle', say: 'The winter castle!', w: 800, h: 500, size: 124, art: <CastleArt />, stickers: CASTLE_STICKERS },
 ];

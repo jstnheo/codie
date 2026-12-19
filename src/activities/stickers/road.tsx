@@ -1,4 +1,5 @@
-// The road-trip page: the treasure map from the road trip, drawn in a 400 x 300 box.
+// The road-trip page: the treasure map from the road trip, in a 480 x 300 box, as wide as the
+// other pages so it fills the paper. The map itself is drawn 400 wide and moved 40 to the right.
 // It's only the background. Codie's stickers go on top of it (see StickerActivity).
 
 /** The road from home to the hotel, in two pieces (it used to stop at a hotel in the middle). */
@@ -17,19 +18,29 @@ const INK = '#2b2350';
 export function RoadArt() {
   return (
     <g>
-      {/* Paper */}
-      <rect x="4" y="4" width="392" height="292" rx="22" fill="#f7e6c4" stroke="#b98a4a" strokeWidth="5" />
-      <rect x="14" y="14" width="372" height="272" rx="14" fill="none" stroke="#d9b98a" strokeWidth="2" strokeDasharray="4 6" />
+      {/* Paper. The sea and hills are clipped to it so they don't spill past its edge. */}
+      <defs>
+        <clipPath id="road-paper">
+          <rect x="4" y="4" width="472" height="292" rx="22" />
+        </clipPath>
+      </defs>
+      <rect x="4" y="4" width="472" height="292" rx="22" fill="#f7e6c4" />
+      <rect x="14" y="14" width="452" height="272" rx="14" fill="none" stroke="#d9b98a" strokeWidth="2" strokeDasharray="4 6" />
+      <g clipPath="url(#road-paper)">
+        <g transform="translate(40 0)">
+          {/* Sea by Oceanside */}
+          <path d="M-40 300V244C-10 238 36 260 62 270C84 278 90 300 90 300Z" fill="#9fd6ff" opacity="0.8" />
+          <path d="M-20 278q8-6 16 0t16 0t16 0t16 0M-10 292q8-6 16 0t16 0t16 0t16 0" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" />
+          {/* Hills, out to the right edge */}
+          <path d="M196 300q8-48 34-68q40-40 90-14t60 10q30 6 60-8V300Z" fill="#c8dca6" opacity="0.7" />
+        </g>
+      </g>
+      <rect x="4" y="4" width="472" height="292" rx="22" fill="none" stroke="#b98a4a" strokeWidth="5" />
 
-      {/* Sea by Oceanside */}
-      <path d="M4 300V250C30 244 40 262 62 270C84 278 90 300 90 300Z" fill="#9fd6ff" opacity="0.8" />
-      <path d="M10 278q8-6 16 0t16 0M20 292q8-6 16 0t16 0" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" />
-
+      <g transform="translate(40 0)">
       {/* Mountains in the middle */}
       <path d="M90 170l34-54 22 30 18-26 42 50Z" fill="#b7c6a3" stroke="#6e8a5a" strokeWidth="3" strokeLinejoin="round" />
       <path d="M124 116l-9 14h18ZM164 120l-7 10h14Z" fill="#fff" />
-      {/* Hills */}
-      <path d="M230 232q40-40 90-14t60 10V300H230Z" fill="#c8dca6" opacity="0.7" />
 
       {/* Trees */}
       {[
@@ -37,6 +48,9 @@ export function RoadArt() {
         [170, 276],
         [292, 206],
         [320, 226],
+        [-12, 140],
+        [410, 150],
+        [404, 250],
       ].map(([x, y], i) => (
         <g key={i} transform={`translate(${x} ${y})`}>
           <rect x="-3" y="4" width="6" height="12" fill="#8a5a2b" />
@@ -89,6 +103,7 @@ export function RoadArt() {
         <rect x="5" y="1" width="7" height="7" fill="#fff" />
         <rect x="-5" y="6" width="10" height="10" fill={INK} />
         </g>
+      </g>
       </g>
     </g>
   );
