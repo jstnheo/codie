@@ -13,10 +13,11 @@ import { TraceSlot } from '../../shared/tracing/TraceSlot';
 // Shopping list: she taps a food on the shelf, spells it
 // by matching letter tiles to the faint letters in the slots, and it lands on her list.
 // To cross something off, she taps its checkbox and then traces the word, letter by letter,
-// on the same papers as the ABC word mode.
+// on the same papers as the ABC word mode. Crossed-off items stay on the list with a check and a
+// line through them, like a real list; when everything is crossed off, the list clears itself.
 
 const CRAYON = '#ff4d8d'; // the color she traces with when crossing off
-const GONE_MS = 1400; // how long a crossed-off row shows its check before it leaves the list
+const CLEAR_MS = 2200; // once the last item is crossed off, the finished list shows this long before it clears
 const SETTLE_MS = 750; // after the last letter, the finished word sits for a moment before the cheer
 
 type Spelling = {
@@ -41,13 +42,15 @@ function shuffle(letters: string[]): string[] {
 
 export function ShoppingActivity({ onHome }: { onHome: () => void }) {
   const [list, setList] = useState<string[]>(() => load('shoppingList', []));
+  // The items on the list that are crossed off already.
+  const [done, setDone] = useState<string[]>(() => load('shoppingDone', []));
   const [spelling, setSpelling] = useState<Spelling | null>(null);
   // Crossing off: which food, how many letters are traced, and a number that restarts the papers.
   const [removing, setRemoving] = useState<{ food: Food; filled: number; attempt: number } | null>(null);
-  // A row that's just been crossed off, showing its check before it goes.
-  const [gone, setGone] = useState<string | null>(null);
   const listRefState = useRef(list);
   listRefState.current = list;
+  const doneRef = useRef(done);
+  doneRef.current = done;
   const settle = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(settle.current), []);
   const [newest, setNewest] = useState<string | null>(null);
@@ -61,10 +64,14 @@ export function ShoppingActivity({ onHome }: { onHome: () => void }) {
     setList(next);
     save('shoppingList', next);
   };
+  const saveDone = (next: string[]) => {
+    setDone(next);
+    save('shoppingDone', next);
+  };
 
   const start = (food: Food) => {
     if (list.includes(food.id)) {
-      say(`${food.say} is already on the list!`);
+      say(done.includes(food.id) ? `${food.say} is crossed off already!` : `${food.say} is already on the list!`);
       return;
     }
     const letters = food.word.split('');
@@ -110,6 +117,10 @@ export function ShoppingActivity({ onHome }: { onHome: () => void }) {
 
   /** The checkbox: start crossing this food off (or stop, if she taps it again). */
   const tickBox = (food: Food) => {
+    if (done.includes(food.id)) {
+      say(`${food.say} is crossed off already!`);
+      return;
+    }
     if (removing?.food.id === food.id) {
       setRemoving(null);
       Sound.tap();
@@ -135,20 +146,28 @@ export function ShoppingActivity({ onHome }: { onHome: () => void }) {
     setRemoving({ ...removing, filled: n });
     settle.current = window.setTimeout(() => {
       setRemoving(null);
-      setGone(food.id);
+      const crossed = [...doneRef.current, food.id];
+      saveDone(crossed);
       Sound.yay();
       celebrate();
-      say(`${food.word.split('').join(', ')}. ${food.say} is crossed off!`);
-      setTimeout(() => {
-        saveList(listRefState.current.filter((id) => id !== food.id));
-        setGone(null);
-      }, GONE_MS);
+      const all = listRefState.current.every((id) => crossed.includes(id));
+      say(`${food.word.split('').join(', ')}. ${food.say} is crossed off!${all ? ' Everything is crossed off. All done shopping!' : ''}`);
+      if (all) {
+        // The whole list is done: let her see it, then clear it for the next trip.
+        settle.current = window.setTimeout(() => {
+          saveList([]);
+          saveDone([]);
+          setNewest(null);
+          Sound.pop();
+        }, CLEAR_MS);
+      }
     }, SETTLE_MS);
   };
 
   const restart = () => {
     window.clearTimeout(settle.current);
     saveList([]);
+    saveDone([]);
     setSpelling(null);
     setRemoving(null);
     setNewest(null);
@@ -245,12 +264,12 @@ export function ShoppingActivity({ onHome }: { onHome: () => void }) {
           {list.map((id) => {
             const f = FOODS.find((x) => x.id === id);
             if (!f) return null;
-            const isGone = gone === id;
+            const isDone = done.includes(id);
             const pending = removing?.food.id === id;
             return (
-              <div key={id} className={`shop-row ${newest === id ? 'new' : ''} ${isGone ? 'gone' : ''} ${pending ? 'pending' : ''}`}>
-                <button className="box" aria-label={`Cross off ${f.say}`} aria-pressed={pending || isGone} {...press(() => !isGone && tickBox(f))}>
-                  {isGone && (
+              <div key={id} className={`shop-row ${newest === id ? 'new' : ''} ${isDone ? 'done' : ''} ${pending ? 'pending' : ''}`}>
+                <button className="box" aria-label={`Cross off ${f.say}`} aria-pressed={pending || isDone} {...press(() => tickBox(f))}>
+                  {isDone && (
                     <svg viewBox="0 0 48 48">
                       <path d="M11 25l9 9 17-18" fill="none" stroke="#22c55e" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
