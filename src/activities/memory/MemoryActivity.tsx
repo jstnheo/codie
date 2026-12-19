@@ -10,7 +10,7 @@ import { load, save } from '../../shared/storage';
 import { tap } from '../../shared/tap';
 
 /** Easy, medium, hard: how many cards are on the table. */
-const LEVELS = [8, 16, 24];
+const LEVELS = [12, 16, 24];
 /** How long two different cards stay face up before turning back over. */
 const PEEK_MS = 1300;
 /** How long a matching pair stays up before it clears away. */
@@ -149,8 +149,8 @@ export function MemoryActivity({ onHome }: { onHome: () => void }) {
 const MAX_CARD = 240;
 
 /**
- * Lay the cards out as a squarish block: 8 cards are 4x2, 16 are 4x4, 24 are 6x4
- * (4x6 in portrait). Long strips like 8x3 are never used, even when they would
+ * Lay the cards out as a squarish block: 12 cards are 4x3, 16 are 4x4, 24 are 6x4
+ * (3x4 and 4x6 in portrait). Long strips like 6x2 are never used, even when they would
  * make the cards a little bigger. Among the squarish shapes, pick the biggest cards.
  */
 function useTableLayout(ref: React.RefObject<HTMLDivElement | null>, count: number): CSSProperties {

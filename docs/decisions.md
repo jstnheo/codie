@@ -2,6 +2,9 @@
 
 Short notes on choices we've made, newest first.
 
+## 2026-12-18: Memory easy mode is 12 cards
+- **Easy went from 8 cards to 12** (four by three, three by four in portrait). Justin watched her and eight was too easy: two rows of four is over in a few flips. Medium and hard stay at 16 and 24.
+
 ## 2026-12-18: Hidden pictures
 - **Circling is the mechanic**, because a loop is the hardest pencil shape she's practising (letters with curves) and because tapping a busy scene would be too easy to get right by accident. A loop counts if the thing's center is inside it; a scribble or a firm tap right on the thing counts too. A loop around half the scene doesn't count.
 - **Things are tucked, not buried.** Each scene draws its background, then the six things, then a few props on top (a bowl rim, a fence rail, a bush), so each thing is partly covered but recognisable. At three and a half, finding them should take a look, not a hunt. Harder scenes can come later.
@@ -157,7 +160,7 @@ Justin noticed hang-ups and freezing. These are the lasting choices from the cle
 - **No backend.** Progress lives in the iPad's local storage.
 - **Work happens in the cloud**, through pull requests that Justin reviews and merges. Local development can come later.
 - The first version was ported from a single-file prototype that Justin tried and liked.
-- **Grids stay squarish and centered** (2026-12-15). Long rows looked awkward on a wide screen. Memory cards use only grids where neither side is more than twice the other (8 = 4x2, 16 = 4x4, 24 = 6x4 or 4x6), centered, at most 240px a card. The AAA letter picker is a centered block of 7 per row (7, 7, 7, 5).
+- **Grids stay squarish and centered** (2026-12-15). Long rows looked awkward on a wide screen. Memory cards use only grids where neither side is more than twice the other (12 = 4x3 or 3x4, 16 = 4x4, 24 = 6x4 or 4x6), centered, at most 240px a card. The AAA letter picker is a centered block of 7 per row (7, 7, 7, 5).
 
 ## 2026-12-15: N and M start at the top
 - **Every letter now starts at the top.** N and M used to be one stroke starting bottom left and going up. Now stroke 1 is the left side, top to bottom, and stroke 2 starts back at the top left and goes in one go: for N down the diagonal and up the right side, for M down to the middle, up to the top right, and down the right side. This matches how Justin wants them taught.
