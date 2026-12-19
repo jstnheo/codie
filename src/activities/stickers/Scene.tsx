@@ -4,15 +4,14 @@
 export const SCENE_W = 400;
 export const SCENE_H = 300;
 
-/** The road, in two pieces: home to the sleep-over hotel, then on to Walnut Creek. */
+/** The road from home to the hotel, in two pieces (it used to stop at a hotel in the middle). */
 const ROAD = [
   'M62 240C104 262 150 240 170 206C184 184 184 162 212 154',
   'M212 154C250 144 232 104 266 94C298 84 318 94 338 64',
 ];
-/** Where each stop sits: home, the sleep-over hotel, the Walnut Creek hotel. */
+/** Where the two ends of the road are: home and the hotel. */
 const STOPS = [
   { x: 62, y: 240 },
-  { x: 212, y: 154 },
   { x: 338, y: 64 },
 ];
 
@@ -37,8 +36,8 @@ export function SceneArt() {
 
       {/* Trees */}
       {[
-        [110, 232],
-        [140, 258],
+        [118, 212],
+        [170, 276],
         [292, 206],
         [320, 226],
       ].map(([x, y], i) => (
@@ -67,23 +66,15 @@ export function SceneArt() {
         <circle cx="5" cy="3" r="2" fill={INK} />
       </g>
 
-      {/* Compass rose */}
-      <g transform="translate(352 254)" stroke={INK} strokeWidth="1.5" strokeLinejoin="round">
-        <path d="M0-26l6 20-6 6-6-6Z" fill="#ff4d4d" />
-        <path d="M0 26l6-20-6-6-6 6Z" fill="#fff" />
-        <path d="M-26 0l20-6 6 6-6 6Z" fill="#fff" />
-        <path d="M26 0l-20-6-6 6 6 6Z" fill="#fff" />
-        <circle r="3" fill={INK} />
-      </g>
       {/* Sun */}
       <circle cx="56" cy="52" r="16" fill="#ffd23f" stroke="#f0a500" strokeWidth="3" />
 
-      {/* The road from home, past the sleep-over hotel, to X marks the spot. */}
+      {/* The road from home to the hotel. Wide, so it reads as a road for her stickers to drive on. */}
       {ROAD.map((d, i) => (
-        <path key={`road${i}`} d={d} fill="none" stroke="#ff8c42" strokeWidth="12" strokeLinecap="round" />
+        <path key={`road${i}`} d={d} fill="none" stroke="#ff8c42" strokeWidth="24" strokeLinecap="round" />
       ))}
       {ROAD.map((d, i) => (
-        <path key={`dash${i}`} d={d} fill="none" stroke="#fff3dd" strokeWidth="2.5" strokeDasharray="6 8" strokeLinecap="round" />
+        <path key={`dash${i}`} d={d} fill="none" stroke="#fff3dd" strokeWidth="4" strokeDasharray="10 12" strokeLinecap="round" />
       ))}
 
       {/* Stops */}
@@ -92,16 +83,7 @@ export function SceneArt() {
         <rect x="-5" y="8" width="10" height="12" fill={INK} />
         <path d="M-30-6c6-20 20-24 30-10c-8 2-14 2-18 0c4 6 2 12-2 14" fill="#3fa65b" stroke="#2b7a3f" strokeWidth="2" />
       </g>
-      <g transform={`translate(${STOPS[1].x} ${STOPS[1].y - 30})`}>
-        <rect x="-18" y="-14" width="36" height="30" rx="4" fill="#7b5cff" stroke={INK} strokeWidth="3" />
-        <rect x="-12" y="-8" width="7" height="7" fill="#ffe27a" />
-        <rect x="5" y="-8" width="7" height="7" fill="#ffe27a" />
-        <rect x="-5" y="4" width="10" height="12" fill={INK} />
-        <path d="M24-22a9 9 0 1 0 7 15a7 7 0 0 1-7-15Z" fill="#ffe27a" stroke={INK} strokeWidth="2" />
-        <text y="-18" textAnchor="middle" fontSize="11" fontWeight="700" fill={INK}>z z</text>
-      </g>
-      <g transform={`translate(${STOPS[2].x} ${STOPS[2].y})`}>
-        <path d="M-8-8l16 16M8-8l-16 16" stroke="#ff4d4d" strokeWidth="6" strokeLinecap="round" />
+      <g transform={`translate(${STOPS[1].x} ${STOPS[1].y})`}>
         <g transform="translate(28 -8)">
         <rect x="-18" y="-16" width="36" height="32" rx="4" fill="#4fb3ff" stroke={INK} strokeWidth="3" />
         <rect x="-12" y="-10" width="7" height="7" fill="#fff" />
