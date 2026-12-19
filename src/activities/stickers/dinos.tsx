@@ -35,14 +35,16 @@ export function DinoArt() {
       {/* far-away flyers */}
       <path d="M300 90l12-8 6 6 6-6 12 8M380 60l10-6 4 4 4-4 10 6" fill="none" stroke={INK} strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
       {/* far mountains */}
-      <path d="M0 300l90-90 70 60 100-110 110 120 80-70 120 90H0z" fill="#d9b48f" {...line} />
+      <path d="M0 320l90-110 70 60 100-110 110 120 80-70 120 90 230 20H0z" fill="#d9b48f" />
+      <path d="M0 320l90-110 70 60 100-110 110 120 80-70 120 90" fill="none" {...line} />
       {/* the volcano, smoking */}
       <path d="M500 310l110-190h70l110 190z" fill="#8d6e63" {...line} />
       <path d="M610 120q35 14 70 0l-8-10h-54z" fill="#ff6b35" {...line} />
       <path d="M624 124q-10 30 2 60q10-20 8-58zM662 126q12 26 0 48q-10-24-8-46z" fill="#ff9f43" {...line} strokeWidth="3" />
       <circle cx="630" cy="88" r="18" fill="#c9c4d6" /><circle cx="660" cy="66" r="24" fill="#d8d3e4" /><circle cx="700" cy="40" r="20" fill="#e6e2ef" />
       {/* the valley floor */}
-      <path d="M0 310q200-30 400-6t400 6v166a24 24 0 0 1-24 24H24a24 24 0 0 1-24-24z" fill="#a3c46c" {...line} />
+      <path d="M0 310q200-30 400-6t400 6v166a24 24 0 0 1-24 24H24a24 24 0 0 1-24-24z" fill="#a3c46c" />
+      <path d="M0 310q200-30 400-6t400 6" fill="none" {...line} />
       <path d="M0 400q200-24 400 0t400 0v76a24 24 0 0 1-24 24H24a24 24 0 0 1-24-24z" fill="#8fb35a" />
       {/* the watering hole */}
       <ellipse cx="430" cy="440" rx="120" ry="30" fill="#6cc7e0" {...line} />

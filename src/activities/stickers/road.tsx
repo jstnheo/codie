@@ -18,14 +18,13 @@ const INK = '#2b2350';
 export function RoadArt() {
   return (
     <g>
-      {/* Paper. The sea and hills are clipped to it so they don't spill past its edge. */}
+      {/* Paper, edge to edge with no frame (Justin). The sea and hills are clipped to it. */}
       <defs>
         <clipPath id="road-paper">
-          <rect x="4" y="4" width="472" height="292" rx="22" />
+          <rect width="480" height="300" rx="14" />
         </clipPath>
       </defs>
-      <rect x="4" y="4" width="472" height="292" rx="22" fill="#f7e6c4" />
-      <rect x="14" y="14" width="452" height="272" rx="14" fill="none" stroke="#d9b98a" strokeWidth="2" strokeDasharray="4 6" />
+      <rect width="480" height="300" rx="14" fill="#f7e6c4" />
       <g clipPath="url(#road-paper)">
         <g transform="translate(40 0)">
           {/* Sea by Oceanside */}
@@ -35,7 +34,6 @@ export function RoadArt() {
           <path d="M196 300q8-48 34-68q40-40 90-14t60 10q30 6 60-8V300Z" fill="#c8dca6" opacity="0.7" />
         </g>
       </g>
-      <rect x="4" y="4" width="472" height="292" rx="22" fill="none" stroke="#b98a4a" strokeWidth="5" />
 
       <g transform="translate(40 0)">
       {/* Mountains in the middle */}
