@@ -189,4 +189,430 @@ const park: Scene = {
   ),
 };
 
-export const SCENES: Scene[] = [kitchen, farm, park];
+const bedroom: Scene = {
+  id: 'bedroom',
+  say: 'the bedroom',
+  things: [
+    { id: 'bunny', x: 560, y: 330 },
+    { id: 'puppy', x: 130, y: 420 },
+    { id: 'cheese', x: 170, y: 150 },
+    { id: 'milk', x: 362, y: 290 },
+    { id: 'owl', x: 650, y: 120 },
+    { id: 'cake', x: 470, y: 450 },
+  ],
+  back: (
+    <g>
+      <rect width="800" height="500" fill="#e0c3fc" />
+      <rect y="380" width="800" height="120" fill="#ffb4a2" />
+      <path d="M0 400h800M0 440h800M0 480h800" stroke="#f6a08a" strokeWidth="3" />
+      {/* night window with the moon */}
+      <rect x="570" y="50" width="160" height="140" rx="10" fill="#1d3557" {...line} />
+      <circle cx="610" cy="90" r="20" fill="#ffd23f" />
+      <circle cx="690" cy="80" r="3" fill="#fff" /><circle cx="710" cy="130" r="3" fill="#fff" /><circle cx="600" cy="150" r="3" fill="#fff" />
+      {/* shelf with books */}
+      <rect x="60" y="180" width="240" height="14" rx="4" fill="#8d6e63" {...line} />
+      <rect x="70" y="120" width="26" height="60" fill="#ff8fab" {...line} />
+      <rect x="98" y="130" width="26" height="50" fill="#90e0ef" {...line} />
+      <rect x="126" y="112" width="26" height="68" fill="#b5e48c" {...line} />
+      <rect x="230" y="126" width="60" height="54" rx="8" fill="#ffd23f" {...line} />
+      {/* bed */}
+      <rect x="430" y="250" width="320" height="140" rx="14" fill="#8d6e63" {...line} />
+      <rect x="440" y="290" width="300" height="80" fill="#fff" {...line} />
+      <rect x="640" y="268" width="90" height="46" rx="14" fill="#fff" {...line} />
+      {/* nightstand and lamp */}
+      <rect x="320" y="300" width="90" height="90" rx="8" fill="#a0673b" {...line} />
+      <rect x="330" y="330" width="70" height="12" rx="4" fill="#8d6e63" />
+      {/* toy box */}
+      <rect x="70" y="400" width="130" height="80" rx="8" fill="#48cae4" {...line} />
+      {/* rug */}
+      <ellipse cx="400" cy="460" rx="190" ry="30" fill="#b5e48c" {...line} />
+    </g>
+  ),
+  front: (
+    <g>
+      {/* blanket over Bunny */}
+      <path d="M440 330h190q10 20-10 40h-180z" fill="#ff8fab" {...line} />
+      <path d="M460 345h150M460 360h150" stroke="#fff" strokeWidth="4" opacity="0.8" />
+      {/* toy box lid rim over Puppy */}
+      <rect x="60" y="430" width="150" height="54" rx="8" fill="#0096c7" {...line} />
+      <path d="M90 455h90" stroke="#fff" strokeWidth="6" strokeLinecap="round" />
+      {/* a book leans in front of the cheese */}
+      <rect x="150" y="130" width="24" height="50" fill="#e63946" {...line} transform="rotate(-12 162 180)" />
+      {/* lamp shade over the milk */}
+      <path d="M332 262h60l12 30h-84z" fill="#ffd23f" {...line} />
+      <rect x="356" y="292" width="12" height="30" fill="#8d6e63" />
+      {/* window bars over Owl */}
+      <path d="M650 50v140M570 120h160" stroke={INK} strokeWidth="6" />
+      {/* bed skirt in front of the cake */}
+      <path d="M430 390h320v30q-40 12-80 0t-80 0t-80 0t-80 0z" fill="#8d6e63" {...line} />
+    </g>
+  ),
+};
+
+const beach: Scene = {
+  id: 'beach',
+  say: 'the beach',
+  things: [
+    { id: 'turtle', x: 560, y: 262 },
+    { id: 'fish', x: 300, y: 200 },
+    { id: 'lemon', x: 690, y: 400 },
+    { id: 'donut', x: 180, y: 420 },
+    { id: 'kitty', x: 420, y: 395 },
+    { id: 'pear', x: 112, y: 148 },
+  ],
+  back: (
+    <g>
+      <rect width="800" height="500" fill="#bde0fe" />
+      <circle cx="700" cy="70" r="40" fill="#ffd23f" />
+      <path d="M400 70q30-40 60 0q40-20 50 20q-60 10-110 0q-20-10 0-20z" fill="#fff" />
+      <rect y="150" width="800" height="150" fill="#48cae4" />
+      <path d="M0 300q200-40 400 0t400 0v200H0z" fill="#ffe8a3" />
+      {/* palm tree */}
+      <path d="M100 330q0-100 30-160" fill="none" stroke="#a0673b" strokeWidth="18" strokeLinecap="round" />
+      <path d="M130 170q-70-30-110 0q60 10 110 0zM130 170q60-50 110-10q-60-10-110 10zM130 170q-20-70 20-90q0 50-20 90z" fill="#52b788" {...line} />
+      {/* umbrella pole and towel */}
+      <path d="M200 240v170" stroke={INK} strokeWidth="8" strokeLinecap="round" />
+      <rect x="110" y="400" width="190" height="60" rx="8" fill="#ff8fab" {...line} />
+      <path d="M110 420h190M110 440h190" stroke="#fff" strokeWidth="6" />
+      {/* sandcastle */}
+      <rect x="370" y="340" width="110" height="90" fill="#f4c27a" {...line} />
+      <path d="M370 340v-24h22v24M414 340v-24h22v24M458 340v-24h22v24" fill="#f4c27a" {...line} />
+      <path d="M425 316l-6-28 30 10z" fill="#e63946" {...line} />
+      {/* bucket */}
+      <path d="M655 380h70l-8 70h-54z" fill="#e63946" {...line} />
+    </g>
+  ),
+  front: (
+    <g>
+      {/* waves in front of the turtle and the fish */}
+      <path d="M470 280q45-30 90 0t90 0t90 0v20H470z" fill="#90e0ef" {...line} />
+      <path d="M220 220q40-24 80 0t80 0v20H220z" fill="#90e0ef" {...line} />
+      {/* umbrella top shades the donut */}
+      <path d="M90 250q110-90 220 0q-28-12-55 0t-55 0t-55 0t-55 0z" fill="#e63946" {...line} />
+      <path d="M200 160v90" stroke="#fff" strokeWidth="5" />
+      {/* a shovel leans across the bucket */}
+      <path d="M660 360l60 90" stroke="#ffd23f" strokeWidth="10" strokeLinecap="round" />
+      <path d="M660 360l60 90" stroke={INK} strokeWidth="3" />
+      <path d="M700 420l34 40-20 10z" fill="#ffd23f" {...line} />
+      {/* castle wall hides Kitty's chin */}
+      <rect x="360" y="400" width="130" height="40" rx="4" fill="#f4c27a" {...line} />
+      <path d="M380 410h20M420 410h20M460 410h20" stroke="#e0a05a" strokeWidth="6" strokeLinecap="round" />
+      {/* palm leaf over the pear */}
+      <path d="M130 170q-50 10-80 50q40-40 80-50z" fill="#2d8a4e" {...line} />
+    </g>
+  ),
+};
+
+const grocery: Scene = {
+  id: 'grocery',
+  say: 'the grocery store',
+  things: [
+    { id: 'bread', x: 150, y: 148 },
+    { id: 'onion', x: 230, y: 388 },
+    { id: 'grape', x: 350, y: 148 },
+    { id: 'piglet', x: 540, y: 380 },
+    { id: 'lion', x: 690, y: 290 },
+    { id: 'jam', x: 92, y: 418 },
+  ],
+  back: (
+    <g>
+      <rect width="800" height="500" fill="#fff3d6" />
+      <rect y="440" width="800" height="60" fill="#c7b8ea" />
+      <path d="M0 470h800" stroke="#b4a3e0" strokeWidth="3" />
+      {/* sign */}
+      <rect x="300" y="30" width="200" height="50" rx="10" fill="#e63946" {...line} />
+      <circle cx="340" cy="55" r="12" fill="#ffd23f" /><circle cx="400" cy="55" r="12" fill="#b5e48c" /><circle cx="460" cy="55" r="12" fill="#ff8fab" />
+      {/* shelves */}
+      <rect x="40" y="100" width="400" height="200" rx="8" fill="#a0673b" {...line} />
+      <rect x="55" y="112" width="370" height="70" fill="#ffe8a3" />
+      <rect x="55" y="210" width="370" height="70" fill="#ffe8a3" />
+      <path d="M40 182h400M40 282h400" stroke={INK} strokeWidth="4" />
+      {/* cans and boxes on the shelves */}
+      <rect x="220" y="130" width="40" height="50" rx="6" fill="#90e0ef" {...line} />
+      <rect x="265" y="138" width="40" height="42" rx="6" fill="#ff8fab" {...line} />
+      <rect x="70" y="228" width="60" height="50" rx="6" fill="#b5e48c" {...line} />
+      <rect x="150" y="222" width="46" height="56" rx="6" fill="#ffd23f" {...line} />
+      <rect x="220" y="236" width="80" height="42" rx="6" fill="#e63946" {...line} />
+      <rect x="330" y="228" width="60" height="50" rx="6" fill="#48cae4" {...line} />
+      {/* crates on the floor */}
+      <rect x="170" y="370" width="130" height="70" fill="#f4c27a" {...line} />
+      <rect x="40" y="400" width="110" height="40" rx="6" fill="#a0673b" {...line} />
+      {/* checkout counter */}
+      <rect x="620" y="300" width="160" height="140" rx="8" fill="#ff9f43" {...line} />
+      <rect x="640" y="230" width="60" height="70" rx="6" fill="#48cae4" {...line} />
+      {/* cart */}
+      <path d="M470 340h150l-16 70H490z" fill="#90e0ef" {...line} />
+      <path d="M470 340l-20-40h-30" fill="none" stroke={INK} strokeWidth="8" strokeLinecap="round" />
+    </g>
+  ),
+  front: (
+    <g>
+      {/* price tag over the bread */}
+      <rect x="128" y="160" width="60" height="26" rx="6" fill="#ffd23f" {...line} />
+      <path d="M140 173h36" stroke={INK} strokeWidth="4" strokeLinecap="round" />
+      {/* crate front over the onions */}
+      <rect x="170" y="400" width="130" height="40" fill="#e0a05a" {...line} />
+      <path d="M190 420h90" stroke="#a0673b" strokeWidth="6" strokeLinecap="round" />
+      {/* a cereal box hides part of the grapes */}
+      <rect x="360" y="118" width="48" height="64" rx="6" fill="#ff8fab" {...line} />
+      <circle cx="384" cy="142" r="10" fill="#ffd23f" />
+      {/* cart grid over Piggy */}
+      <path d="M470 340h150l-16 70H490z" fill="none" {...line} strokeWidth="6" />
+      <path d="M500 345l10 60M540 345l6 60M580 345l-6 60M478 370h130M486 395h116" stroke={INK} strokeWidth="3" opacity="0.6" />
+      <circle cx="505" cy="430" r="14" fill={INK} /><circle cx="590" cy="430" r="14" fill={INK} />
+      {/* counter top over Lion */}
+      <rect x="610" y="300" width="180" height="26" rx="6" fill="#e0a05a" {...line} />
+      <rect x="720" y="260" width="50" height="40" rx="6" fill="#e0f2fe" {...line} />
+      {/* basket rim over the jam */}
+      <path d="M50 420h100l-6 20H56z" fill="#8d6e63" {...line} />
+      <path d="M60 400q35-40 70 0" fill="none" {...line} strokeWidth="6" />
+    </g>
+  ),
+};
+
+const garden: Scene = {
+  id: 'garden',
+  say: 'the garden',
+  things: [
+    { id: 'frog', x: 150, y: 420 },
+    { id: 'bunny', x: 650, y: 400 },
+    { id: 'apple', x: 400, y: 362 },
+    { id: 'corn', x: 540, y: 250 },
+    { id: 'egg', x: 180, y: 290 },
+    { id: 'turtle', x: 300, y: 440 },
+  ],
+  back: (
+    <g>
+      <rect width="800" height="500" fill="#bde0fe" />
+      <circle cx="120" cy="70" r="36" fill="#ffd23f" />
+      <rect y="300" width="800" height="200" fill="#a7d36b" />
+      {/* shed */}
+      <rect x="560" y="120" width="200" height="180" fill="#ff9f43" {...line} />
+      <path d="M545 120l115-70 115 70z" fill="#e63946" {...line} />
+      <rect x="680" y="200" width="56" height="100" fill="#8d6e63" {...line} />
+      {/* bush with a nest */}
+      <ellipse cx="190" cy="320" rx="90" ry="55" fill="#52b788" {...line} />
+      <ellipse cx="180" cy="306" rx="40" ry="18" fill="#a0673b" {...line} />
+      {/* sunflowers */}
+      <path d="M500 300v-40M580 300v-60" stroke="#2d8a4e" strokeWidth="10" strokeLinecap="round" />
+      <circle cx="500" cy="230" r="26" fill="#ffd23f" {...line} /><circle cx="500" cy="230" r="10" fill="#8d6e63" />
+      <circle cx="580" cy="210" r="26" fill="#ffd23f" {...line} /><circle cx="580" cy="210" r="10" fill="#8d6e63" />
+      {/* wheelbarrow */}
+      <path d="M340 340h130l-20 60h-90z" fill="#e63946" {...line} />
+      <path d="M470 340l40-20" stroke={INK} strokeWidth="8" strokeLinecap="round" />
+      {/* flower bed */}
+      <path d="M560 440q50-30 100 0t100 0v40H560z" fill="#8d6e63" {...line} />
+      {/* watering can */}
+      <rect x="250" y="400" width="80" height="60" rx="8" fill="#48cae4" {...line} />
+      {/* leaves on the ground */}
+      <ellipse cx="150" cy="450" rx="60" ry="26" fill="#74c69d" />
+    </g>
+  ),
+  front: (
+    <g>
+      {/* a big leaf over the frog */}
+      <path d="M100 440q50-40 110 0q-55 20-110 0z" fill="#2d8a4e" {...line} />
+      <path d="M110 438h90" stroke="#a7d36b" strokeWidth="3" />
+      {/* flowers in front of Bunny */}
+      <path d="M620 420v40M660 426v34M700 420v40" stroke="#2d8a4e" strokeWidth="6" strokeLinecap="round" />
+      <circle cx="620" cy="416" r="14" fill="#ff8fab" {...line} /><circle cx="660" cy="422" r="14" fill="#ffd23f" {...line} /><circle cx="700" cy="416" r="14" fill="#e63946" {...line} />
+      {/* wheelbarrow rim and wheel over the apple */}
+      <rect x="330" y="372" width="150" height="20" rx="6" fill="#9d0208" {...line} />
+      <circle cx="400" cy="420" r="22" fill={INK} /><circle cx="400" cy="420" r="8" fill="#fff" />
+      {/* sunflower leaves over the corn */}
+      <path d="M540 300q-40-20-40-50q30 10 40 50zM540 300q40-20 40-50q-30 10-40 50z" fill="#2d8a4e" {...line} />
+      {/* nest front over the egg */}
+      <path d="M140 306a40 18 0 0 0 80 0q-40 22-80 0z" fill="#8d6e63" {...line} />
+      <path d="M150 310l60-2M156 320l50-4" stroke="#ffd23f" strokeWidth="3" />
+      {/* watering can spout over the turtle */}
+      <path d="M330 420l40-20v30" fill="#48cae4" {...line} />
+      <circle cx="372" cy="400" r="12" fill="#0096c7" {...line} />
+      <path d="M250 430q40-50 80 0" fill="none" {...line} strokeWidth="8" />
+    </g>
+  ),
+};
+
+const snow: Scene = {
+  id: 'snow',
+  say: 'the snowy day',
+  things: [
+    { id: 'panda', x: 150, y: 405 },
+    { id: 'puppy', x: 640, y: 395 },
+    { id: 'cake', x: 650, y: 190 },
+    { id: 'duck', x: 420, y: 150 },
+    { id: 'lemon', x: 290, y: 340 },
+    { id: 'bread', x: 540, y: 430 },
+  ],
+  back: (
+    <g>
+      <rect width="800" height="500" fill="#90e0ef" />
+      <circle cx="120" cy="80" r="4" fill="#fff" /><circle cx="300" cy="60" r="4" fill="#fff" /><circle cx="520" cy="50" r="4" fill="#fff" /><circle cx="700" cy="90" r="4" fill="#fff" /><circle cx="60" cy="200" r="4" fill="#fff" /><circle cx="760" cy="300" r="4" fill="#fff" />
+      <path d="M0 320q200-60 400 0t400 0v180H0z" fill="#fff" />
+      {/* house */}
+      <rect x="560" y="140" width="200" height="160" fill="#e63946" {...line} />
+      <path d="M545 140l115-80 115 80z" fill="#1d3557" {...line} />
+      <rect x="700" y="60" width="26" height="60" fill="#8d6e63" {...line} />
+      <circle cx="713" cy="40" r="14" fill="#fff" opacity="0.8" /><circle cx="730" cy="20" r="10" fill="#fff" opacity="0.6" />
+      <rect x="610" y="160" width="80" height="70" rx="6" fill="#ffd23f" {...line} />
+      <rect x="590" y="240" width="50" height="60" fill="#8d6e63" {...line} />
+      {/* pine tree */}
+      <rect x="406" y="240" width="28" height="60" fill="#8d6e63" {...line} />
+      <path d="M420 60l80 90h-160zM420 110l100 110H320z" fill="#2d8a4e" {...line} />
+      {/* snowman */}
+      <circle cx="290" cy="380" r="56" fill="#fff" {...line} />
+      <circle cx="290" cy="290" r="40" fill="#fff" {...line} />
+      <circle cx="278" cy="282" r="4" fill={INK} /><circle cx="302" cy="282" r="4" fill={INK} />
+      <path d="M290 292l24 6-24 6z" fill="#ff9f43" {...line} />
+      {/* sled */}
+      <rect x="500" y="400" width="200" height="30" rx="8" fill="#a0673b" {...line} />
+      <path d="M490 445h220q10 0 10-12" fill="none" stroke="#e63946" strokeWidth="10" strokeLinecap="round" />
+      {/* snow drift */}
+      <ellipse cx="150" cy="450" rx="110" ry="40" fill="#e0f2fe" />
+    </g>
+  ),
+  front: (
+    <g>
+      {/* snowdrift in front of Panda */}
+      <path d="M30 430q60-40 120 0t120 0v70H30z" fill="#fff" {...line} />
+      {/* sled rail in front of Puppy */}
+      <path d="M580 400v-40h60v40" fill="none" {...line} strokeWidth="8" />
+      <rect x="500" y="400" width="200" height="30" rx="8" fill="#a0673b" {...line} />
+      {/* curtains in the window over the cake */}
+      <path d="M610 160h22q6 35 0 70h-22zM668 160h22v70h-22q-6-35 0-70z" fill="#ff8fab" {...line} />
+      <path d="M610 195h80" stroke={INK} strokeWidth="4" />
+      {/* a snowy branch across the duck */}
+      <path d="M420 160l110 120H310z" fill="#2d8a4e" {...line} />
+      <path d="M330 280q90-40 180 0" fill="none" stroke="#fff" strokeWidth="10" strokeLinecap="round" />
+      {/* scarf over the lemon */}
+      <path d="M250 312q40 20 80 0v18q-40 20-80 0z" fill="#e63946" {...line} />
+      <path d="M322 320l20 50h-24z" fill="#e63946" {...line} />
+      {/* sled basket front over the bread */}
+      <path d="M510 430h60v20h-60z" fill="#8d6e63" {...line} />
+      <path d="M515 440h50" stroke="#a0673b" strokeWidth="4" />
+    </g>
+  ),
+};
+
+const party: Scene = {
+  id: 'party',
+  say: 'the birthday party',
+  things: [
+    { id: 'cake', x: 400, y: 268 },
+    { id: 'donut', x: 230, y: 290 },
+    { id: 'tiger', x: 660, y: 390 },
+    { id: 'elephant', x: 120, y: 400 },
+    { id: 'grape', x: 560, y: 288 },
+    { id: 'kitty', x: 650, y: 150 },
+  ],
+  back: (
+    <g>
+      <rect width="800" height="500" fill="#ffe8a3" />
+      <rect y="400" width="800" height="100" fill="#c7b8ea" />
+      {/* banner */}
+      <path d="M40 40q360 80 720 0" fill="none" stroke={INK} strokeWidth="4" />
+      {[80, 160, 240, 320, 400, 480, 560, 640, 720].map((x, i) => (
+        <path key={x} d={`M${x - 22} ${56 + Math.sin((x / 760) * Math.PI) * 36}l22 44 22-44z`} fill={['#e63946', '#ffd23f', '#48cae4', '#ff8fab', '#b5e48c'][i % 5]} {...line} />
+      ))}
+      {/* balloons */}
+      <path d="M100 330v-70M650 300v-80" stroke={INK} strokeWidth="3" />
+      <ellipse cx="100" cy="230" rx="32" ry="40" fill="#e63946" {...line} />
+      <ellipse cx="650" cy="150" rx="34" ry="42" fill="#48cae4" {...line} opacity="0" />
+      {/* table */}
+      <rect x="180" y="300" width="440" height="24" rx="6" fill="#a0673b" {...line} />
+      <path d="M210 324v110M590 324v110" stroke={INK} strokeWidth="10" strokeLinecap="round" />
+      {/* cake stand */}
+      <path d="M360 300v-10h80v10" fill="#fff" {...line} />
+      <ellipse cx="400" cy="300" rx="60" ry="10" fill="#fff" {...line} />
+      {/* plate */}
+      <ellipse cx="230" cy="306" rx="40" ry="8" fill="#fff" {...line} />
+      {/* bowl back */}
+      <path d="M520 290q40 40 80 0" fill="#ff8fab" {...line} />
+      {/* presents */}
+      <rect x="600" y="360" width="90" height="80" rx="6" fill="#b5e48c" {...line} />
+      <rect x="60" y="360" width="120" height="80" rx="6" fill="#ffd23f" {...line} />
+    </g>
+  ),
+  front: (
+    <g>
+      {/* tablecloth hangs in front of the table edge */}
+      <path d="M180 318h440v30l-27 14-28-14-28 14-28-14-28 14-28-14-28 14-28-14-28 14-28-14-28 14-28-14-28 14-28-14-27 14z" fill="#ff8fab" {...line} />
+      {/* a candle box in front of the cake */}
+      <rect x="410" y="272" width="44" height="30" rx="4" fill="#48cae4" {...line} />
+      {/* a cup in front of the donut */}
+      <path d="M190 268h40l-6 44h-28z" fill="#ffd23f" {...line} />
+      <path d="M230 278q18 4 0 24" fill="none" {...line} />
+      {/* present with a bow in front of Tiger */}
+      <rect x="620" y="400" width="110" height="70" rx="6" fill="#e63946" {...line} />
+      <path d="M675 400v70M620 435h110" stroke="#ffd23f" strokeWidth="10" />
+      <path d="M675 400q-30-30-20-10t20 10q30-30 20-10t-20 10z" fill="#ffd23f" {...line} />
+      {/* present in front of Elephant */}
+      <rect x="70" y="420" width="110" height="60" rx="6" fill="#48cae4" {...line} />
+      <path d="M125 420v60M70 450h110" stroke="#fff" strokeWidth="8" />
+      {/* bowl rim over the grapes */}
+      <path d="M520 290q40 40 80 0q-40 12-80 0z" fill="#e8457f" {...line} />
+      {/* balloon in front of Kitty */}
+      <ellipse cx="610" cy="170" rx="30" ry="38" fill="#ffd23f" {...line} />
+      <path d="M610 208l-6 10h12z" fill="#ffd23f" {...line} />
+      <path d="M610 218v80" stroke={INK} strokeWidth="3" />
+    </g>
+  ),
+};
+
+const camp: Scene = {
+  id: 'camp',
+  say: 'the campsite',
+  things: [
+    { id: 'owl', x: 120, y: 150 },
+    { id: 'lion', x: 620, y: 320 },
+    { id: 'fish', x: 180, y: 430 },
+    { id: 'meat', x: 400, y: 262 },
+    { id: 'jam', x: 540, y: 420 },
+    { id: 'frog', x: 310, y: 388 },
+  ],
+  back: (
+    <g>
+      <rect width="800" height="500" fill="#1d3557" />
+      <circle cx="680" cy="80" r="34" fill="#ffd23f" />
+      <circle cx="80" cy="50" r="3" fill="#fff" /><circle cx="250" cy="40" r="3" fill="#fff" /><circle cx="400" cy="70" r="3" fill="#fff" /><circle cx="540" cy="40" r="3" fill="#fff" /><circle cx="760" cy="160" r="3" fill="#fff" /><circle cx="320" cy="120" r="3" fill="#fff" />
+      <rect y="300" width="800" height="200" fill="#2d6a4f" />
+      {/* lake */}
+      <ellipse cx="180" cy="430" rx="150" ry="50" fill="#0096c7" {...line} />
+      {/* tree */}
+      <rect x="106" y="200" width="28" height="110" fill="#8d6e63" {...line} />
+      <circle cx="120" cy="170" r="70" fill="#2d8a4e" {...line} />
+      {/* tent */}
+      <path d="M520 360l100-140 100 140z" fill="#ff9f43" {...line} />
+      <path d="M590 360l30-70 30 70z" fill="#9d0208" {...line} />
+      {/* campfire */}
+      <path d="M340 300l40-40 40 40z" fill="#ff9f43" {...line} />
+      <path d="M350 300l30-26 30 26z" fill="#ffd23f" />
+      <path d="M330 310h100" stroke="#8d6e63" strokeWidth="12" strokeLinecap="round" />
+      {/* log */}
+      <rect x="250" y="380" width="130" height="36" rx="18" fill="#a0673b" {...line} />
+      {/* backpack */}
+      <rect x="500" y="390" width="80" height="80" rx="16" fill="#e63946" {...line} />
+    </g>
+  ),
+  front: (
+    <g>
+      {/* leaves over Owl */}
+      <circle cx="90" cy="180" r="34" fill="#52b788" />
+      <circle cx="150" cy="130" r="30" fill="#52b788" />
+      {/* tent flap over Lion */}
+      <path d="M620 360l-30-70-20 70z" fill="#ff9f43" {...line} />
+      {/* ripples over the fish */}
+      <path d="M110 440q35-16 70 0t70 0" fill="none" stroke="#48cae4" strokeWidth="10" strokeLinecap="round" />
+      <path d="M130 455q25-12 50 0t50 0" fill="none" stroke="#48cae4" strokeWidth="8" strokeLinecap="round" />
+      {/* a stick across the meat over the fire */}
+      <path d="M350 290l100-50" stroke="#a0673b" strokeWidth="8" strokeLinecap="round" />
+      <path d="M380 290q20-30 20-60q-40 20-20 60z" fill="#ff9f43" {...line} opacity="0.9" />
+      {/* backpack pocket over the jam */}
+      <rect x="512" y="430" width="56" height="34" rx="8" fill="#9d0208" {...line} />
+      <path d="M520 430h40" stroke="#ffd23f" strokeWidth="6" strokeLinecap="round" />
+      {/* grass in front of the frog */}
+      <path d="M280 420v-30M296 422v-24M324 420v-28M340 418v-22" stroke="#52b788" strokeWidth="6" strokeLinecap="round" />
+    </g>
+  ),
+};
+
+export const SCENES: Scene[] = [kitchen, farm, park, bedroom, beach, grocery, garden, snow, party, camp];
