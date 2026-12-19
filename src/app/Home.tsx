@@ -34,7 +34,7 @@ export function Home({ onOpen }: { onOpen: (s: Screen) => void }) {
       <svg className="cloud" style={{ left: '4%', top: '18%', width: '22vmin' }} viewBox="0 0 120 60"><path d={CLOUD} /></svg>
       <svg className="cloud" style={{ right: '6%', bottom: '8%', width: '28vmin' }} viewBox="0 0 120 60"><path d={CLOUD} /></svg>
       <h1 className="logo">
-        {'Codie'.split('').map((ch, i) => <span key={i}>{ch}</span>)}
+        {'CODIE'.split('').map((ch, i) => <span key={i}>{ch}</span>)}
       </h1>
       <div className="corner-buttons">
         <SettingsButton
