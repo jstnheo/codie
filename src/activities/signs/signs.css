@@ -1,0 +1,42 @@
+.signs-screen { background: #f368e0; }
+.signs-stage { flex: 1; min-height: 0; display: grid; align-content: center; justify-items: center; gap: 28px; padding: 0 20px 20px; }
+
+/* Five little stars in the bar: one lights up per right answer, confetti when all five are lit. */
+.signs-stars { display: flex; gap: 8px; padding: 0 8px; }
+.signs-stars span { width: 22px; height: 22px; background: rgba(255, 255, 255, 0.4); clip-path: polygon(50% 0, 62% 35%, 100% 38%, 70% 60%, 80% 100%, 50% 78%, 20% 100%, 30% 60%, 0 38%, 38% 35%); transition: background 0.3s; }
+.signs-stars span.lit { background: var(--sun); }
+
+/* The picture (or the big word) she's reading for. Tapping it repeats the question. */
+.signs-card { width: min(32vmin, 230px); height: min(32vmin, 230px); background: #fff; border-radius: 40px; padding: 6%; box-shadow: 0 10px 0 rgba(43, 35, 80, 0.15); display: grid; place-items: center; transition: transform 0.1s; }
+.signs-card:active { transform: translateY(4px); }
+.signs-card.word { width: auto; min-width: min(32vmin, 230px); padding: 0 40px; }
+.signs-art { width: 100%; height: 100%; }
+.signs-word { font: 700 clamp(44px, 10vmin, 84px)/1 var(--font); letter-spacing: 0.08em; color: var(--ink); }
+
+/* Three signs on posts. The word size follows the word length (--n) so ELEPHANT fits. */
+.signs-row { display: flex; gap: 22px; justify-content: center; align-items: flex-start; width: 100%; }
+.sign { display: flex; flex-direction: column; align-items: center; width: min(28vw, 300px); transition: transform 0.1s, opacity 0.3s; container-type: inline-size; }
+.sign:active { transform: translateY(4px); }
+.sign-face {
+  width: 100%; min-height: 110px; padding: 16px 12px; border-radius: 22px; background: #fff3d6; border: 6px solid #a0673b; display: grid; place-items: center;
+  font: 700 clamp(26px, calc(130cqw / var(--n)), 60px)/1 var(--font); letter-spacing: 0.06em; color: var(--ink);
+  box-shadow: 0 8px 0 rgba(43, 35, 80, 0.2); transition: background 0.2s, border-color 0.2s;
+}
+.sign-face .signs-art { width: 40cqw; height: 40cqw; }
+.sign-post { width: 20px; height: 48px; background: #a0673b; border-radius: 0 0 8px 8px; }
+.sign.yes .sign-face { background: var(--green); border-color: #15803d; color: #fff; animation: sign-pop 0.4s ease; }
+.sign.dim { opacity: 0.45; }
+.sign.hint { animation: sign-wiggle 0.7s ease 2; }
+@keyframes sign-pop { 50% { transform: scale(1.08); } }
+@keyframes sign-wiggle { 30% { transform: rotate(-4deg) scale(1.05); } 60% { transform: rotate(4deg) scale(1.05); } }
+
+@media (orientation: portrait) {
+  .signs-row { flex-direction: column; align-items: center; gap: 18px; }
+  .sign { width: min(70vw, 420px); flex-direction: row; justify-content: center; }
+  .sign-post { display: none; }
+  .sign-face { min-height: 96px; }
+  .sign-face .signs-art { width: 90px; height: 90px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sign.hint, .sign.yes .sign-face { animation: none; }
+}

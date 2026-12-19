@@ -68,6 +68,9 @@ export function Home({ onOpen }: { onOpen: (s: Screen) => void }) {
         <button className="tile tile-sounds" aria-label="Sound it out" {...tap(() => open('sounds'))}>
           <SoundsTileArt />
         </button>
+        <button className="tile tile-signs" aria-label="Read the sign" {...tap(() => open('signs'))}>
+          <SignsTileArt />
+        </button>
       </div>
       {settingsOpen && <SettingsPanel soundOn={soundOn} onSound={setSound} onClose={() => setSettingsOpen(false)} />}
     </section>
@@ -188,6 +191,20 @@ const SoundsTileArt = () => (
       <path d="M-36 0q36 36 72 0q-36-18-72 0z" fill="#e8457f" stroke="#2b2350" strokeWidth="4" strokeLinejoin="round" />
       <path d="M-24 2q24 10 48 0" fill="#fff" stroke="none" />
       <path d="M50 -22q22 22 0 44M64 -34q34 34 0 68" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" />
+    </g>
+  </svg>
+);
+
+const SignsTileArt = () => (
+  <svg viewBox="0 0 200 200">
+    {/* A signpost with a word, and the apple it names. */}
+    <rect x="90" y="110" width="20" height="70" fill="#a0673b" stroke="#2b2350" strokeWidth="4" />
+    <rect x="20" y="44" width="160" height="72" rx="14" fill="#fff3d6" stroke="#a0673b" strokeWidth="8" />
+    <text x="100" y="97" fontFamily="Fredoka,sans-serif" fontWeight="700" fontSize="42" fill="#2b2350" textAnchor="middle" letterSpacing="2">APPLE</text>
+    <g transform="translate(150 150)">
+      <circle r="26" fill="#ff4d4d" stroke="#2b2350" strokeWidth="4" />
+      <path d="M0 -24q4 -14 12 -18" fill="none" stroke="#2b2350" strokeWidth="4" strokeLinecap="round" />
+      <path d="M4 -30q14 -8 20 4q-14 6 -20 -4z" fill="#22c55e" stroke="#2b2350" strokeWidth="3" />
     </g>
   </svg>
 );

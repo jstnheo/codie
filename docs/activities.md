@@ -10,6 +10,7 @@
 
 - **Dot to dot.** Nine hidden pictures (kite, house, boat, tree, fish, heart, cat, car, star), 4 to 10 dots each. She puts her pencil on dot 1 and draws to 2, 3... The line snaps to each dot she reaches, the next dot glows green and the voice says its number. Closing the shape back to dot 1 reveals the colored picture and the voice names it. Pictures are in `src/activities/dots/pictures.tsx`; finished ones are remembered so the arrows open on the next new one.
 - **Sound it out.** A picture, empty boxes for its letters, and shuffled letter tiles. The voice asks "which letter says juh?" and she taps the tile that makes that sound. Each tile says its sound when it lands; when the word is full the voice blends them ("juh, ah, mmm, jam!"). Only words that sound the way they're spelled (JAM, EGG, PIG, MILK, FROG, CORN, DONUT, LEMON, PANDA). Higher levels add letters that don't belong. Letter sounds are in `src/shared/phonics.ts`.
+- **Read the sign.** A picture and three signs with words on them; she taps the sign that says the picture's name. Wrong taps read the sign she tapped ("that says EGG"). At first the other words look very different; then they share the first letter; at level 3 the word is on top and she picks the picture. Every fifth right answer is a cheer (the stars in the bar). Words come from the foods and animals.
 
 ## Ideas
 - Letter sounds ("A says ah") and a picture for each letter (A for apple).
@@ -47,7 +48,7 @@ Brief from Justin: six ideas for a 3.5-year-old who recognizes every food and an
 - **What it practices:** the step she's at right now: connecting the sounds she knows into a word. It's the shopping list's spelling, but by ear instead of by matching shapes.
 - **Gets better over time:** level 1 has only the word's letters; level 2 adds one decoy; level 3 lets her blend a word with no picture and then pick which of two foods it was. Three-letter foods first (egg, jam), then four and five.
 
-### 3. Read the sign (word match)
+### 3. Read the sign (built, see above)
 - **What she does:** Kitty holds up a picture (an apple). Three signs stand in a row with words on them: APPLE, EGG, MILK. She taps the sign that says apple. Right: the sign lights up and the voice reads it. Wrong: the voice reads what she tapped ("that says EGG") and the right sign wiggles.
 - **What it practices:** noticing that words look different: first letter, length, shape. It's the beginning of reading whole words without sounding out.
 - **Gets better over time:** level 1 words start with different letters and have different lengths (APPLE vs EGG). Level 2 words share a first letter (PEAR, PIZZA). Level 3 picks the picture for a word instead. Words come from the foods and animals she knows.

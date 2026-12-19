@@ -2,6 +2,12 @@
 
 Short notes on choices we've made, newest first.
 
+## 2026-12-18: Read the sign
+- **Whole words by their look.** She can't sound out yet, but she can notice that KITTY and EGG look nothing alike. So: a picture, three signs, tap the one that says it. The voice always reads the sign she tapped, right or wrong, so every tap teaches a word.
+- **Three levels**: the other two signs start with different letters and have different lengths; then they share the first letter or the length (PEAR, PIZZA, PANDA); then it flips, with one big word on top and three pictures to choose from. Four clean rounds in a row move her up.
+- **Little rewards, big reward.** Each right sign turns green with a pop and lights a star in the bar; five stars is confetti. Rounds move on by themselves after a moment, so there's no Next button to find.
+- The 28 words are the foods plus the animals' words. ELEPHANT is the long one; the sign's letter size follows the word length so it fits.
+
 ## 2026-12-18: Sound it out
 - **Letters by their sounds, not their shapes.** The shopping list shows a faint letter in each slot and she matches shapes. Here the slots are empty and the voice asks for a sound ("which letter says mmm?"), because she knows the sound every letter makes and is starting to put them together. A wrong tile says what it does say ("that one says kuh"), then repeats the one to find, and the right tile wiggles.
 - **Only decodable words.** Each letter has to make its usual sound, so no CHEESE (ch), CAKE (silent e), BREAD or PEAR. The list is JAM, EGG, PIG, MILK, FROG, CORN, DONUT, LEMON, PANDA; PIG is the piglet's word. Levels: three-letter words with no extra tiles, then three and four letters with one letter that doesn't belong, then four and five letters with two. She moves up after three clean rounds in a row.
