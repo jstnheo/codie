@@ -43,7 +43,7 @@
 }
 
 /* Bottom: the question and number buttons, with the basket on the right (the friends sit bottom-left). */
-.market-bottom { flex: none; height: 150px; display: flex; gap: 18px; align-items: stretch; }
+.market-bottom { flex: none; min-height: 150px; display: flex; gap: 18px; align-items: stretch; }
 .basket {
   flex: none; width: 240px; position: relative; display: flex; align-items: flex-end; justify-content: center;
   opacity: 0.45; transition: opacity 0.3s, transform 0.3s;
@@ -55,10 +55,16 @@
 .basket .badge { top: auto; bottom: -10px; left: 0; right: auto; transform: none; }
 .basket .badge.num { animation: none; }
 .ask { flex: 1; display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; }
-.eq { display: flex; align-items: center; gap: 10px; font: 700 clamp(40px, 7vmin, 64px)/1 var(--font); color: #fff; text-shadow: 0 4px 0 rgba(43, 35, 80, 0.2); }
-.eq i { font-style: normal; opacity: 0.8; }
-.eq .q { color: #ffd23f; }
-.eq .got { color: #ffd23f; animation: pop-in 0.4s ease; transform-origin: center; }
+/* The sum is the question, so it sits big on its own white card (Justin), bigger than the number buttons. */
+.eq {
+  display: flex; align-items: center; gap: 0.18em; padding: 0.12em 0.4em; border-radius: 0.36em;
+  font: 700 clamp(60px, 13vmin, 112px)/1 var(--font); color: var(--ink); background: #fff;
+  box-shadow: 0 8px 0 rgba(43, 35, 80, 0.2); animation: eq-in 0.35s ease;
+}
+@keyframes eq-in { 0% { transform: scale(0.6); opacity: 0; } 70% { transform: scale(1.06); opacity: 1; } }
+.eq i { font-style: normal; color: #8a84a8; }
+.eq .q { color: #ff8c42; }
+.eq .got { color: var(--green); animation: eq-in 0.4s ease; }
 .nums { display: flex; gap: 18px; }
 .num-btn {
   width: 96px; height: 96px; border-radius: 50%; background: #fff; color: var(--ink);
@@ -70,7 +76,7 @@
 @media (orientation: portrait) {
   .tray { padding: 22px 10px 12px; }
   .items { gap: 6px; }
-  .market-bottom { height: 170px; flex-wrap: wrap; }
+  .market-bottom { min-height: 170px; flex-wrap: wrap; }
   .basket { width: 180px; }
   .basket-art { width: 170px; height: 120px; }
   .in-basket { left: 28px; right: 28px; bottom: 22px; }
@@ -78,5 +84,5 @@
   .num-btn { width: 84px; height: 84px; font-size: 42px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .badge.num, .eq .got, .in-basket .mini, .tray.hint, .num-btn.hint { animation: none; }
+  .badge.num, .eq, .eq .got, .in-basket .mini, .tray.hint, .num-btn.hint { animation: none; }
 }
