@@ -2,6 +2,9 @@
 
 Short notes on choices we've made, newest first.
 
+## 2026-12-18: The market sum stands out
+- **The "4 + 2 = ?" question is big, on its own white card** (Justin). It used to be white text the same size as the number buttons, so it got lost. Now it's about twice as big, in dark ink on a white card, with the ? in orange; when she answers, the ? turns into the green total. The card is bigger than the number buttons so it reads as the question and they read as the answers.
+
 ## 2026-12-18: Road trip map becomes a sticker book
 - **The winter castle page is opener.** Its three pine trees came out (Justin, 2026-12-18) so the snow is hers to fill. The ice skate sticker became a snow bunny, and the crown and hot chocolate became a polar bear and an igloo, which fit the snowy castle better.
 - **Justin asked for a sticker book.** The treasure map is now just the page (no tracing, no car), and the "I spy" pictures are stickers in the tray on the right. She drags one onto the page; multiples are allowed. A sticker on the page can be dragged somewhere else (it comes to the front) or dragged off the page, back to the tray, to take it off. Tapping a sticker in the tray drops one somewhere on the page, since she's a tapper; tapping one on the page says its name and wiggles it.
