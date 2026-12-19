@@ -9,10 +9,10 @@ import { celebrate } from '../../shared/Celebration';
 import { load, save } from '../../shared/storage';
 import { press } from '../../shared/tap';
 
-// Market math: one trip to the market per round, in three steps.
-//   1. Count: tap each item on a tray while the voice counts, then pick the numeral.
-//   2. Compare: tap the tray with more.
-//   3. Add: tap everything into the basket while the voice keeps counting, then pick the total.
+// Market math: one trip to the market per round, in two steps.
+//   1. Count: tap each item on a tray while the voice counts, then pick the numeral. Twice, one tray each.
+//   2. Add: tap everything into the basket while the voice keeps counting, then pick the total.
+// (There was a "which tray has more?" step between them; Justin found it confusing and took it out on 2026-12-18.)
 // Groups start small and grow as she gets rounds right. Totals never pass ten.
 
 /** How the voice says a group of each food. Only foods listed here are used. */
@@ -38,7 +38,7 @@ const LEVELS = [
 const ROUNDS_UP = 3;
 const PAUSE = 1000; // ms between the voice finishing a count and asking the next question
 
-type Phase = 'count-a' | 'pick-a' | 'count-b' | 'pick-b' | 'compare' | 'basket' | 'pick-sum' | 'done';
+type Phase = 'count-a' | 'pick-a' | 'count-b' | 'pick-b' | 'basket' | 'pick-sum' | 'done';
 type Side = 'a' | 'b';
 type Group = { food: Food; n: number };
 type Round = { a: Group; b: Group; choices: Record<'a' | 'b' | 'sum', number[]> };
@@ -62,7 +62,7 @@ function makeRound(level: number): Round {
   if (j >= i) j++;
   let na = 1 + rand(max);
   let nb = 1 + rand(max);
-  // Different sizes, so "which is more" always has an answer, and a total she can say.
+  // Different sizes, so the two trays never look alike, and a total she can say.
   while (na === nb || na + nb > sum) {
     na = 1 + rand(max);
     nb = 1 + rand(max);
@@ -165,8 +165,8 @@ export function MarketActivity({ onHome }: { onHome: () => void }) {
     } else if (phase === 'pick-b') {
       Sound.pop();
       say(`${NUMBER_WORDS[want - 1]} ${plural(round.b)}!`);
-      setPhase('compare');
-      later(() => say(`Which is more? ${NUMBER_WORDS[round.a.n - 1]} ${plural(round.a)}, or ${NUMBER_WORDS[round.b.n - 1]} ${plural(round.b)}? Tap the tray with more.`), 1600);
+      setPhase('basket');
+      later(() => say('Now put everything in the basket! Tap each one.'), 1600);
     } else {
       Sound.yay();
       celebrate(160);
@@ -181,24 +181,6 @@ export function MarketActivity({ onHome }: { onHome: () => void }) {
     }
   };
 
-  const tapTray = (side: Side) => {
-    if (phase !== 'compare') return;
-    const more: Side = round.a.n > round.b.n ? 'a' : 'b';
-    const big = round[more];
-    const small = round[more === 'a' ? 'b' : 'a'];
-    if (side !== more) {
-      Sound.boop();
-      say(`${NUMBER_WORDS[small.n - 1]} is less. ${NUMBER_WORDS[big.n - 1]} ${plural(big)} is more!`);
-      setHint({ what: `tray-${more}`, key: Date.now() });
-      return;
-    }
-    Sound.pop();
-    setHint(null);
-    say(`Yes! ${NUMBER_WORDS[big.n - 1]} is more than ${NUMBER_WORDS[small.n - 1]}.`);
-    setPhase('basket');
-    later(() => say('Now put everything in the basket! Tap each one.'), 2200);
-  };
-
   const picking = phase === 'pick-a' || phase === 'pick-b' || phase === 'pick-sum';
   const nums = phase === 'pick-a' ? round.choices.a : phase === 'pick-b' ? round.choices.b : phase === 'pick-sum' ? round.choices.sum : null;
   const showNumeral = (side: Side) =>
@@ -206,14 +188,10 @@ export function MarketActivity({ onHome }: { onHome: () => void }) {
 
   const tray = (side: Side) => {
     const g = round[side];
-    const active = phase === `count-${side}` || phase === 'compare' || phase === 'basket';
+    const active = phase === `count-${side}` || phase === 'basket';
     const counting = phase === `count-${side}` || phase === `pick-${side}`;
     return (
-      <div
-        key={hint?.what === `tray-${side}` ? `h${hint.key}` : side}
-        className={`tray ${active ? 'active' : ''} ${phase === 'compare' ? 'pick' : ''} ${hint?.what === `tray-${side}` ? 'hint' : ''}`}
-        {...press(() => tapTray(side))}
-      >
+      <div key={side} className={`tray ${active ? 'active' : ''}`}>
         <div className={`badge ${showNumeral(side) ? 'num' : ''}`}>{showNumeral(side) ? g.n : '?'}</div>
         <div className={`items n${g.n}`}>
           {Array.from({ length: g.n }, (_, i) => {

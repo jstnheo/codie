@@ -9,11 +9,6 @@
   transition: box-shadow 0.25s, transform 0.15s;
 }
 .tray.active { box-shadow: 0 0 0 6px var(--green), 0 10px 0 rgba(43, 35, 80, 0.15); }
-/* In the compare step the whole tray is the button, so the items underneath let touches through. */
-.tray.pick { cursor: pointer; }
-.tray.pick:active { transform: translateY(4px); }
-.tray.pick .item { pointer-events: none; }
-.tray.hint { animation: hint 0.7s ease 2; }
 
 /* The number badge in the tray's corner: "?" until she has counted and picked. */
 .badge {
@@ -84,5 +79,5 @@
   .num-btn { width: 84px; height: 84px; font-size: 42px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .badge.num, .eq, .eq .got, .in-basket .mini, .tray.hint, .num-btn.hint { animation: none; }
+  .badge.num, .eq, .eq .got, .in-basket .mini, .num-btn.hint { animation: none; }
 }
