@@ -271,13 +271,15 @@ export function MarketActivity({ onHome }: { onHome: () => void }) {
     <section className="screen market-screen">
       <div className="bar">
         <RoundButton label="Home" onPress={onHome}><HomeIcon /></RoundButton>
-        <div className="grow" />
-        <RoundButton label="Next" pulse={phase === 'done'} onPress={newRound}><NextIcon /></RoundButton>
       </div>
       <div className="market-stage">
-        <div className="trays">
-          {tray('a')}
-          {tray('b')}
+        {/* Next sits beside the trays, halfway down, like the arrows in hidden pictures. */}
+        <div className="market-row">
+          <div className="trays">
+            {tray('a')}
+            {tray('b')}
+          </div>
+          <RoundButton label="Next" big pulse={phase === 'done'} onPress={newRound}><NextIcon /></RoundButton>
         </div>
         <div className="market-bottom">
           <div className="ask">
