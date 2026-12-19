@@ -65,6 +65,9 @@ export function Home({ onOpen }: { onOpen: (s: Screen) => void }) {
         <button className="tile tile-dots" aria-label="Dot to dot" {...tap(() => open('dots'))}>
           <DotsTileArt />
         </button>
+        <button className="tile tile-maze" aria-label="Feed the animal" {...tap(() => open('maze'))}>
+          <MazeTileArt />
+        </button>
       </div>
       {settingsOpen && <SettingsPanel soundOn={soundOn} onSound={setSound} onClose={() => setSettingsOpen(false)} />}
     </section>
@@ -169,6 +172,26 @@ const DotsTileArt = () => (
       <rect x="-9" y="-50" width="18" height="60" rx="3" fill="#ffd23f" stroke="#2b2350" strokeWidth="4" />
       <path d="M-9 10l9 18 9-18Z" fill="#f6dfa4" stroke="#2b2350" strokeWidth="4" strokeLinejoin="round" />
       <path d="M-3 22l3 6 3-6Z" fill="#2b2350" />
+    </g>
+  </svg>
+);
+
+const MazeTileArt = () => (
+  <svg viewBox="0 0 200 200">
+    {/* A little hedge maze with a pink line from the bunny to the pear. */}
+    <rect x="20" y="40" width="160" height="120" rx="12" fill="#fff3d6" />
+    <path d="M20 40h160v120H20zM60 40v80M100 80v80M140 40v80" fill="none" stroke="#2d8a4e" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M40 60v80h40V100h40v40h40" fill="none" stroke="#ff8fab" strokeWidth="14" strokeLinecap="round" strokeLinejoin="round" />
+    <g transform="translate(40 60)">
+      <circle r="20" fill="#efe8ff" stroke="#fff" strokeWidth="3" />
+      <ellipse cx="-7" cy="-20" rx="5" ry="12" fill="#fff" stroke="#2b2350" strokeWidth="3" />
+      <ellipse cx="7" cy="-20" rx="5" ry="12" fill="#fff" stroke="#2b2350" strokeWidth="3" />
+      <circle cx="-6" cy="-2" r="3" fill="#2b2350" /><circle cx="6" cy="-2" r="3" fill="#2b2350" />
+      <path d="M-4 6q4 4 8 0" fill="none" stroke="#2b2350" strokeWidth="3" strokeLinecap="round" />
+    </g>
+    <g transform="translate(160 140)">
+      <path d="M0 -22c-8 0-10 10-14 16c-6 8 0 22 14 22s20-14 14-22c-4-6-6-16-14-16z" fill="#b5e48c" stroke="#2b2350" strokeWidth="3" />
+      <path d="M0 -22v-8" stroke="#2b2350" strokeWidth="3" strokeLinecap="round" />
     </g>
   </svg>
 );
