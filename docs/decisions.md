@@ -2,6 +2,9 @@
 
 Short notes on choices we've made, newest first.
 
+## 2026-12-18: Seven more words
+- **Word mode now has eleven words**: the four from before plus FLUFFY, SNOWY, JUSTICE, HALMI, HALBI, BLIPPI and MEEKAH (Justin's list: pets, family and favorite shows). JUSTICE is the longest at seven letters. In landscape the papers shrink to fit on one row; in portrait, words longer than five letters wrap onto two rows (JUST / ICE) so each letter stays big enough for her finger. HALMI and HALBI are the Korean words for grandma and grandpa, so their `say` strings are spelled out for the device voice ("Hal-mee", "Hal-bee"), as is Meekah ("Meeka").
+
 ## 2026-12-18: Home tiles in even rows
 - **Rows are capped at five tiles in landscape and three in portrait**, and the cap drops so the rows come out even: nine tiles are 5 + 4 and 3 + 3 + 3, never 7 + 2 on a wide screen. Home works it out from the tile count, so adding a tile keeps the rows balanced. The tiles are now a list in `Home.tsx` (one entry per activity) instead of nine copied buttons.
 

@@ -17,7 +17,7 @@ const ABC = LETTER_SETS.abc;
 
 /**
  * abc steps through the alphabet one letter at a time.
- * row: pick a letter, trace it three times. name: trace a word (CODIE, MOM, DAD, SUNNY) in one row, left to right.
+ * row: pick a letter, trace it three times. name: trace a word (CODIE, MOM, DAD, SUNNY, FLUFFY...) in one row, left to right.
  * row and name both lay their letters out side by side and unlock them one at a time.
  */
 type Mode = 'abc' | 'name' | 'row';
@@ -137,7 +137,7 @@ export function TracingActivity({ onHome }: { onHome: () => void }) {
 
   // The letters side by side; only the green-ringed one takes touches.
   const slots = rowLetters && (
-    <div className="row-slots">
+    <div className={`row-slots ${rowLetters.length > 5 ? 'long' : ''}`} style={{ '--k': Math.ceil(rowLetters.length / 2) } as CSSProperties}>
       {rowLetters.map((L, i) => (
         <TraceSlot
           key={i}
