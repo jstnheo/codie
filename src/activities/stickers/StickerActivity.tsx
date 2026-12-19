@@ -48,6 +48,15 @@ function loadBook(): Book {
     const old = load<Placed[] | null>('stickerBook', null);
     if (Array.isArray(old)) book.road = old;
   }
+  // The road page got 40 wider on each side (2026-12-18), so stickers placed before then move
+  // over with the map and stay where she put them.
+  if (!load('stickerRoadWide', false)) {
+    if (book.road) {
+      book.road = book.road.map((p) => ({ ...p, x: p.x + 40 }));
+      save('stickerPages', book);
+    }
+    save('stickerRoadWide', true);
+  }
   return book;
 }
 
