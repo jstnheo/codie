@@ -174,7 +174,7 @@ Justin noticed hang-ups and freezing. These are the lasting choices from the cle
 - The knobs are at the top of `TracingBoard.ts` (`TOL`, `RESUME`, `CORNER`, and since 2026-12-18 `END` and `SHORT`) if it ever feels too hard.
 
 ## 2026-12-15: Kitty and Owl, two quiet friends
-- **A white kitty in a pink dress and a fluffy blue owl sit in the bottom-left corner of every screen.** They blink every few seconds, wave when Codie comes to the home screen, and smile and hop whenever an activity celebrates. Justin asked for them to stay very subtle. Their names are placeholders until Codie picks real ones.
+- **A white kitty in a pink dress and a fluffy blue owl sit in the bottom-left corner of the home screen.** They blink every few seconds and wave when Codie comes home. Justin asked for them to stay very subtle. They used to shrink into the corner of every activity too, and hop when one celebrated; on 2026-12-18 Justin took them off the activity screens so nothing sits over the play area. Their names are placeholders until Codie picks real ones.
 - **Both are original drawings** made for this app in `src/shared/friends/friends.svg`, not copied from any show. (We tried a rig called Emma first; Justin preferred these two.)
 - **They never take touches** (`pointer-events: none`), so taps and pencil strokes go straight through. They're bigger on the home screen and smaller in activities.
 - **Activities don't need to know about them.** They listen for `celebrate()` through `onCelebrate()`. When a layout puts a button in their corner, that activity's CSS can nudge them (3-in-a-row in portrait does this).
