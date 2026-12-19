@@ -1,5 +1,12 @@
 import { INK, isRegion, type Picture } from './pictures';
 
+// The pictures are drawn in a 400 x 400 box; the frame around them is wider (PAD more on each
+// side), so there's room for details left and right.
+const PAD = 80;
+const W = 400 + PAD * 2;
+const H = 400;
+const FRAME = `${-PAD} 0 ${W} ${H}`;
+
 type Props = {
   picture: Picture;
   /** play: white regions with numbers. thumb: pale preview. done: full color. */
@@ -14,9 +21,9 @@ type Props = {
 export function PictureSvg({ picture: p, mode, filled, wiggle, hideLabels, onTapRegion }: Props) {
   const clipId = `clip-${p.id}-${mode}`;
   const shapes = (
-    <svg viewBox="0 0 400 400">
+    <svg viewBox={FRAME}>
       <defs>
-        <clipPath id={clipId}><rect width="400" height="400" rx="34" /></clipPath>
+        <clipPath id={clipId}><rect x={-PAD} width={W} height={H} rx="34" /></clipPath>
       </defs>
       <g clipPath={`url(#${clipId})`}>
         {p.items.map((it, i) => {
@@ -47,9 +54,9 @@ export function PictureSvg({ picture: p, mode, filled, wiggle, hideLabels, onTap
           );
         })}
         {/* Thumbnails fade the whole finished picture at once, so shapes tucked behind others stay hidden. */}
-        {mode === 'thumb' && <rect width="400" height="400" fill="#fff" opacity="0.6" />}
+        {mode === 'thumb' && <rect x={-PAD} width={W} height={H} fill="#fff" opacity="0.6" />}
       </g>
-      <rect x="2" y="2" width="396" height="396" rx="33" fill="none" stroke={INK} strokeWidth="4" />
+      <rect x={2 - PAD} y="2" width={W - 4} height={H - 4} rx="33" fill="none" stroke={INK} strokeWidth="4" />
     </svg>
   );
   if (mode !== 'play') return shapes;
@@ -59,7 +66,7 @@ export function PictureSvg({ picture: p, mode, filled, wiggle, hideLabels, onTap
   return (
     <>
       {shapes}
-      <svg viewBox="0 0 400 400" aria-hidden="true" style={{ pointerEvents: 'none' }}>
+      <svg viewBox={FRAME} aria-hidden="true" style={{ pointerEvents: 'none' }}>
         {p.items.map((it, i) =>
           isRegion(it) ? (
             <g key={i} transform={`translate(${it.l[0]} ${it.l[1]})`}>
