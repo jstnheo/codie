@@ -12,7 +12,7 @@ import { press, tap } from '../../shared/tap';
 // Sticker book: a picture page (the road-trip map, the farm) with a tray of stickers beside it.
 // Codie drags a sticker from the tray onto the page, as many of each as she likes. A sticker
 // on the page can be dragged somewhere else, or back to the tray to take it off. Tapping a
-// sticker in the tray puts one on the page for her. The buttons at the top turn to another
+// sticker in the tray only says its name; she has to drag it onto the page. The buttons at the top turn to another
 // page. The sticker she last put down, moved or tapped gets three size buttons under it.
 // Every page is saved, so her pictures are still there next time.
 
@@ -125,7 +125,7 @@ export function StickerActivity({ onHome }: { onHome: () => void }) {
     say(s.say);
   };
 
-  /** A tap on the tray: the sticker lands somewhere on the page. */
+  /** For a keyboard or VoiceOver click, which can't drag: the sticker lands somewhere on the page. */
   const addSomewhere = (s: Sticker) => {
     const { w, h } = now.current.page;
     add(s, w * (0.15 + Math.random() * 0.7), h * (0.15 + Math.random() * 0.7));
@@ -169,7 +169,9 @@ export function StickerActivity({ onHome }: { onHome: () => void }) {
         // A tap.
         if (Math.hypot(e.clientX - g.x0, e.clientY - g.y0) > SLOP) return;
         if (g.from === 'tray') {
-          addSomewhere(s);
+          // Tapping the tray doesn't add a sticker (Justin): it says what it is, and she drags it on.
+          Sound.tap();
+          say(s.say);
         } else {
           Sound.tap();
           say(s.say);
