@@ -8,6 +8,7 @@ import { ROAD_STICKERS, type Sticker } from './stickers';
 import { FARM_STICKERS } from './farm';
 import { CastleArt, CASTLE_STICKERS } from './castle';
 import { BeachArt, BEACH_STICKERS } from './beach';
+import { DinoArt, DINO_STICKERS } from './dinos';
 
 export type Page = {
   /** What's saved. Don't rename one that's in use. */
@@ -28,4 +29,5 @@ export const PAGES: Page[] = [
   { id: 'farm', say: 'The farm!', w: 800, h: 500, size: 124, art: <FarmArt />, stickers: FARM_STICKERS },
   { id: 'castle', say: 'The winter castle!', w: 800, h: 500, size: 124, art: <CastleArt />, stickers: CASTLE_STICKERS },
   { id: 'beach', say: 'The beach!', w: 800, h: 500, size: 124, art: <BeachArt />, stickers: BEACH_STICKERS },
+  { id: 'dinos', say: 'The dinosaurs!', w: 800, h: 500, size: 124, art: <DinoArt />, stickers: DINO_STICKERS },
 ];
