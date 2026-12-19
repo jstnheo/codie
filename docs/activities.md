@@ -10,6 +10,7 @@
 
 - **Dot to dot.** Nine hidden pictures (kite, house, boat, tree, fish, heart, cat, car, star), 4 to 10 dots each. She puts her pencil on dot 1 and draws to 2, 3... The line snaps to each dot she reaches, the next dot glows green and the voice says its number. Closing the shape back to dot 1 reveals the colored picture and the voice names it. Pictures are in `src/activities/dots/pictures.tsx`; finished ones are remembered so the arrows open on the next new one.
 - **Feed the animal.** A hungry animal on one side, its food on the other, a hedge maze between. She draws the path with her finger or pencil; walls stop the line with a soft bump. When the line reaches the food, the animal runs along her line and eats it. Level 1 shows only the road (no choices), level 2 adds short dead ends, level 3 is a whole maze. Mazes are made fresh each time (`src/activities/maze/maze.ts`).
+- **Hidden pictures.** Three busy scenes (kitchen, farm, park), each with six foods and animals tucked into them: a lemon in the fruit bowl, Piggy behind the fence, Kitty on top of the slide. The things to find are pictured along the bottom. She draws a loop around each one with her finger or pencil (a scribble on it counts too); found things get a pink ring and a check. If nothing happens for a while, the voice names one and it wiggles. Scenes are in `src/activities/hidden/scenes.tsx`.
 
 ## Ideas
 - Letter sounds ("A says ah") and a picture for each letter (A for apple).
@@ -52,7 +53,7 @@ Brief from Justin: six ideas for a 3.5-year-old who recognizes every food and an
 - **What it practices:** noticing that words look different: first letter, length, shape. It's the beginning of reading whole words without sounding out.
 - **Gets better over time:** level 1 words start with different letters and have different lengths (APPLE vs EGG). Level 2 words share a first letter (PEAR, PIZZA). Level 3 picks the picture for a word instead. Words come from the foods and animals she knows.
 
-### 4. Hidden pictures
+### 4. Hidden pictures (built, see above)
 - **What she does:** a busy scene (a kitchen, a farm, a park) with six small things hidden in it: a lemon in the fruit bowl, a duck behind the fence, Owl in the tree. The list of what to find is pictures along the bottom. She circles each one with the pencil; a loose loop around it counts. Found things fill in color and get a check.
 - **What it practices:** looking carefully, and drawing a closed loop around a target with the pencil, which is a step toward letters with curves. Also patience: it's a calm game.
 - **Gets better over time:** things get smaller and better hidden; later scenes hide more things or have look-alikes (find the red apple, not the green one). Scenes are the biggest drawing job of the six.
@@ -67,5 +68,8 @@ Brief from Justin: six ideas for a 3.5-year-old who recognizes every food and an
 - **What it practices:** matching a letter to the first sound of a word she knows, which is how she'll start sounding out written words. Uses exactly the skill she has (letter sounds) to reach for the one she doesn't (words).
 - **Gets better over time:** level 1 offers foods whose first sounds are very different (MILK, EGG, CAKE). Level 2 offers similar sounds (M and N, B and P). Level 3 shows the written word on each food too, so she starts to see the letter inside the word.
 
-### Which to build next
-Hidden pictures (4) is the one left of the three Justin picked. The three word games (2, 3, 6) were built and then dropped on 2026-12-18; don't propose them again without asking.
+### Where the six stand (2026-12-18, evening)
+Dot to dot, Feed the animal and Hidden pictures have a first playable version, each in its own pull request. The three word games (Sound it out, Read the sign, Letter picnic) were built too, but Justin passed on them, so they were dropped before merging; don't propose them again without asking. Next steps for the three that stayed:
+- Hidden pictures: more scenes (her bedroom, the beach, the grocery store) and smaller, better-hidden things once the first three are easy.
+- Dot to dot: a free-coloring step after the reveal, and pictures of her animals.
+- Feed the animal: bigger mazes (7 by 6) once level 3 is easy, and a little "eating" animation.

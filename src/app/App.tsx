@@ -8,12 +8,13 @@ import { ShoppingActivity } from '../activities/shopping/ShoppingActivity';
 import { MarketActivity } from '../activities/market/MarketActivity';
 import { DotsActivity } from '../activities/dots/DotsActivity';
 import { MazeActivity } from '../activities/maze/MazeActivity';
+import { HiddenActivity } from '../activities/hidden/HiddenActivity';
 import { Celebration } from '../shared/Celebration';
 import { Friends } from '../shared/friends/Friends';
 import { Sound } from '../shared/sound';
 import { hush } from '../shared/speech';
 
-export type Screen = 'home' | 'tracing' | 'coloring' | 'memory' | 'roadtrip' | 'shopping' | 'market' | 'dots' | 'maze';
+export type Screen = 'home' | 'tracing' | 'coloring' | 'memory' | 'roadtrip' | 'shopping' | 'market' | 'dots' | 'maze' | 'hidden';
 
 export function App() {
   const [screen, setScreen] = useState<Screen>('home');
@@ -37,6 +38,7 @@ export function App() {
       {screen === 'market' && <MarketActivity onHome={goHome} />}
       {screen === 'dots' && <DotsActivity onHome={goHome} />}
       {screen === 'maze' && <MazeActivity onHome={goHome} />}
+      {screen === 'hidden' && <HiddenActivity onHome={goHome} />}
       <Friends place={screen === 'home' ? 'home' : 'corner'} />
       <Celebration />
       {/* Which build is running, so a grown-up can tell if the iPad has the latest. */}

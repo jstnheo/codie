@@ -85,6 +85,8 @@ svg { display: block; }
 .tile-dots svg { width: 74%; height: 74%; }
 .tile-maze { background: #5f27cd; }
 .tile-maze svg { width: 84%; height: 84%; }
+.tile-hidden { background: #e17055; }
+.tile-hidden svg { width: 80%; height: 80%; }
 .cloud { position: absolute; fill: #fff; opacity: 0.9; pointer-events: none; }
 @media (orientation: portrait) {
   /* Tall screens: three tiles to a row. */
