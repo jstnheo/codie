@@ -6,7 +6,6 @@ import { RoundButton } from '../../shared/RoundButton';
 import { HomeIcon, RestartIcon } from '../../shared/icons';
 import { Sound } from '../../shared/sound';
 import { say } from '../../shared/speech';
-import { celebrate } from '../../shared/Celebration';
 import { load, save } from '../../shared/storage';
 
 // Sticker book: the road-trip map is the page, and the tray on the right holds the stickers.
@@ -20,7 +19,6 @@ type Placed = { key: number; id: string; x: number; y: number; rot: number };
 
 const SIZE = 64; // a sticker's width on the page, in scene units
 const MAX = 60; // the oldest sticker comes off once the page has this many
-const CHEER_EVERY = 10; // a celebration every this many stickers on the page
 const START = 12; // how far (px) a press has to slide before it becomes a drag
 const SLOP = 30; // a press that lifts within this many px of where it started is a tap
 const PALM_MS = 1500; // ignore finger touches this long after the Pencil was used
@@ -78,14 +76,8 @@ export function StickerActivity({ onHome }: { onHome: () => void }) {
       { key, id: s.id, x: keep(x, SIZE / 2, SCENE_W - SIZE / 2), y: keep(y, SIZE / 2, SCENE_H - SIZE / 2), rot },
     ];
     update(next);
-    if (next.length % CHEER_EVERY === 0) {
-      Sound.yay();
-      celebrate();
-      say('What a beautiful picture!');
-    } else {
-      Sound.pop();
-      say(s.say);
-    }
+    Sound.pop();
+    say(s.say);
   };
 
   /** A tap on the tray: the sticker lands somewhere on the page. */
