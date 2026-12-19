@@ -69,4 +69,4 @@ Brief from Justin: six ideas for a 3.5-year-old who recognizes every food and an
 ### Where the six stand (2026-12-18, evening)
 Feed the animal and Hidden pictures have a first playable version, each in its own pull request. Dot to dot shipped too but Justin didn't like it and it was removed the same day. The three word games (Sound it out, Read the sign, Letter picnic) were built too, but Justin passed on them, so they were dropped before merging; don't propose any of the four again without asking. Next steps for the two that stayed:
 - Hidden pictures: more scenes (her bedroom, the beach, the grocery store) and smaller, better-hidden things once the first three are easy.
-- Feed the animal: bigger mazes (7 by 6) once level 3 is easy, and a little "eating" animation.
+- Feed the animal: a little "eating" animation. (Grids already grew to 4 by 4, 5 by 5 and 7 by 6.)

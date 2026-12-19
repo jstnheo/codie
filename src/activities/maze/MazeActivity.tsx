@@ -23,13 +23,14 @@ const PAIRS: [string, string][] = [
 ];
 /** Grid size and how much of the maze shows at each level. She moves up after MAZES_UP mazes with few bumps. */
 const LEVELS = [
-  { cols: 4, rows: 3, keep: 'road' as const },
-  { cols: 5, rows: 4, keep: 'short' as const },
-  { cols: 6, rows: 5, keep: 'all' as const },
+  { cols: 4, rows: 4, keep: 'road' as const },
+  { cols: 5, rows: 5, keep: 'short' as const },
+  { cols: 7, rows: 6, keep: 'all' as const },
 ];
 const MAZES_UP = 3;
 const CLEAN_BUMPS = 3; // at most this many bumps still counts as a clean run
-const RUN_MS = 1600; // how long the animal takes to run the path
+const RUN_MS_PER_CELL = 260; // the animal's running pace, so long roads take longer
+const RUN_MS_MIN = 2400;
 const SETTLE_MS = 750;
 
 type Pt = [number, number];
@@ -54,8 +55,9 @@ export function MazeActivity({ onHome }: { onHome: () => void }) {
   const [progress, setProgress] = useState<Progress>(() => load('maze', { level: 0, streak: 0 }));
   const [pair, setPair] = useState<Pair>(() => newPair());
   const [maze, setMaze] = useState<Maze>(() => newMaze(progress.level));
-  const [path, setPath] = useState<Pt[]>(() => [center(maze.start)]);
-  const [cell, setCell] = useState<Cell>(maze.start);
+  // The cells her line has passed through, in order. The line is drawn through their middles, so it
+  // stays tidy however wobbly her finger is; going back the way she came erases.
+  const [trail, setTrail] = useState<Cell[]>(() => [maze.start]);
   const [won, setWon] = useState(false);
   const [eaten, setEaten] = useState(false);
   const [hint, setHint] = useState(0);
@@ -65,13 +67,21 @@ export function MazeActivity({ onHome }: { onHome: () => void }) {
   const bumps = useRef(0);
   const lastBump = useRef(0);
   const timers = useRef<number[]>([]);
+  const raf = useRef(0);
   const W = maze.cols * S;
   const H = maze.rows * S;
+  const cell = trail[trail.length - 1];
 
   const later = (fn: () => void, ms: number) => timers.current.push(window.setTimeout(fn, ms));
   useEffect(() => {
+    // The run animation moves the animal by hand, so put it back at the start by hand too: React
+    // skips the transform when the start hasn't changed.
+    runner.current?.setAttribute('transform', `translate(${center(maze.start).join(' ')})`);
     later(() => say(`${pair.animal.name} is hungry! Draw the way to the ${pair.food.say}.`), 500);
-    return () => timers.current.forEach(clearTimeout);
+    return () => {
+      timers.current.forEach(clearTimeout);
+      cancelAnimationFrame(raf.current);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [maze]);
 
@@ -101,7 +111,7 @@ export function MazeActivity({ onHome }: { onHome: () => void }) {
     if (c !== cell) {
       // She has to pick up where the line is. Point at it.
       Sound.tap();
-      say(path.length > 1 ? 'Start where the line stopped!' : `Start at ${pair.animal.name}!`);
+      say(trail.length > 1 ? 'Start where the line stopped!' : `Start at ${pair.animal.name}!`);
       setHint(Date.now());
       return;
     }
@@ -119,19 +129,15 @@ export function MazeActivity({ onHome }: { onHome: () => void }) {
     const p = toPic(e);
     if (!p) return;
     const c = cellOf(p);
+    if (c === cell) return;
     if (!c || !c.open || !canStep(cell, c)) {
       bump();
       return;
     }
-    // Keep the line tidy: inside a cell the point can wander; crossing into a new cell goes through the middle.
-    const last = path[path.length - 1];
-    if (Math.hypot(p[0] - last[0], p[1] - last[1]) < 6) return;
-    const pts = c === cell ? [...path, p] : [...path, center(cell), center(c), p];
-    setPath(pts);
-    if (c !== cell) {
-      setCell(c);
-      if (c === maze.goal) finish(pts);
-    }
+    const back = trail.indexOf(c);
+    const next = back >= 0 ? trail.slice(0, back + 1) : [...trail, c];
+    setTrail(next);
+    if (c === maze.goal) finish(next);
   };
 
   const up = (e: PointerEvent) => {
@@ -139,19 +145,20 @@ export function MazeActivity({ onHome }: { onHome: () => void }) {
     active.current = null;
   };
 
-  const finish = (pts: Pt[]) => {
+  const finish = (cells: Cell[]) => {
     setWon(true);
     active.current = null;
     Sound.pop();
     say(`You did it! Here comes ${pair.animal.name}.`);
     // The animal runs along her line.
-    const full = [...pts, center(maze.goal)];
+    const full = cells.map(center);
     const lens = [0];
     for (let i = 1; i < full.length; i++) lens.push(lens[i - 1] + Math.hypot(full[i][0] - full[i - 1][0], full[i][1] - full[i - 1][1]));
     const total = lens[lens.length - 1];
+    const runMs = Math.max(RUN_MS_MIN, (full.length - 1) * RUN_MS_PER_CELL);
     const t0 = performance.now() + 500;
     const step = (now: number) => {
-      const k = Math.min(1, Math.max(0, (now - t0) / RUN_MS));
+      const k = Math.min(1, Math.max(0, (now - t0) / runMs));
       const d = k * total;
       let i = 1;
       while (i < lens.length - 1 && lens[i] < d) i++;
@@ -159,7 +166,7 @@ export function MazeActivity({ onHome }: { onHome: () => void }) {
       const b = full[i];
       const f = lens[i] === lens[i - 1] ? 0 : (d - lens[i - 1]) / (lens[i] - lens[i - 1]);
       runner.current?.setAttribute('transform', `translate(${a[0] + (b[0] - a[0]) * f} ${a[1] + (b[1] - a[1]) * f})`);
-      if (k < 1) requestAnimationFrame(step);
+      if (k < 1) raf.current = requestAnimationFrame(step);
       else {
         later(() => {
           setEaten(true);
@@ -175,16 +182,16 @@ export function MazeActivity({ onHome }: { onHome: () => void }) {
         }, SETTLE_MS);
       }
     };
-    requestAnimationFrame(step);
+    raf.current = requestAnimationFrame(step);
   };
 
   const reset = (level: number, samePair: boolean) => {
     timers.current.forEach(clearTimeout);
+    cancelAnimationFrame(raf.current);
     const m = newMaze(level);
     if (!samePair) setPair(newPair(pair.animal.id));
     setMaze(m);
-    setPath([center(m.start)]);
-    setCell(m.start);
+    setTrail([m.start]);
     setWon(false);
     setEaten(false);
     bumps.current = 0;
@@ -204,7 +211,7 @@ export function MazeActivity({ onHome }: { onHome: () => void }) {
   }
   const start = center(maze.start);
   const goal = center(maze.goal);
-  const tip = path[path.length - 1];
+  const tip = center(cell);
 
   return (
     <section className="screen maze-screen">
@@ -228,7 +235,7 @@ export function MazeActivity({ onHome }: { onHome: () => void }) {
               <rect key={`${c.x},${c.y}`} className="maze-floor" x={c.x * S} y={c.y * S} width={S} height={S} />
             ))}
             {/* Her line so far. */}
-            <polyline className="maze-line" points={path.map((p) => p.join(',')).join(' ')} />
+            <polyline className="maze-line" points={trail.map((c) => center(c).join(',')).join(' ')} />
             <path className="maze-walls" d={walls.join('')} />
             {/* The food at the end. */}
             {!eaten && (
