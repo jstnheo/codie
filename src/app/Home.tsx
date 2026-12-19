@@ -68,6 +68,9 @@ export function Home({ onOpen }: { onOpen: (s: Screen) => void }) {
         <button className="tile tile-maze" aria-label="Feed the animal" {...tap(() => open('maze'))}>
           <MazeTileArt />
         </button>
+        <button className="tile tile-hidden" aria-label="Hidden pictures" {...tap(() => open('hidden'))}>
+          <HiddenTileArt />
+        </button>
       </div>
       {settingsOpen && <SettingsPanel soundOn={soundOn} onSound={setSound} onClose={() => setSettingsOpen(false)} />}
     </section>
@@ -192,6 +195,22 @@ const MazeTileArt = () => (
     <g transform="translate(160 140)">
       <path d="M0 -22c-8 0-10 10-14 16c-6 8 0 22 14 22s20-14 14-22c-4-6-6-16-14-16z" fill="#b5e48c" stroke="#2b2350" strokeWidth="3" />
       <path d="M0 -22v-8" stroke="#2b2350" strokeWidth="3" strokeLinecap="round" />
+    </g>
+  </svg>
+);
+
+const HiddenTileArt = () => (
+  <svg viewBox="0 0 200 200">
+    {/* A magnifying glass over a bush with a hidden apple. */}
+    <rect x="20" y="30" width="160" height="140" rx="18" fill="#bde0fe" stroke="#2b2350" strokeWidth="4" />
+    <rect x="20" y="110" width="160" height="60" rx="18" fill="#a7d36b" />
+    <ellipse cx="70" cy="128" rx="44" ry="26" fill="#52b788" stroke="#2b2350" strokeWidth="4" />
+    <circle cx="80" cy="112" r="14" fill="#ff4d4d" stroke="#2b2350" strokeWidth="3" />
+    <path d="M40 128q30-24 60 0q-30 18-60 0z" fill="#74c69d" stroke="#2b2350" strokeWidth="3" />
+    <g transform="translate(120 80)">
+      <circle r="40" fill="rgba(255,255,255,0.35)" stroke="#2b2350" strokeWidth="8" />
+      <path d="M28 28l40 40" stroke="#2b2350" strokeWidth="14" strokeLinecap="round" />
+      <path d="M-18 -18q-10 12 -8 26" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" />
     </g>
   </svg>
 );

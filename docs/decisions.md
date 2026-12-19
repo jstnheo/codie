@@ -2,6 +2,12 @@
 
 Short notes on choices we've made, newest first.
 
+## 2026-12-18: Hidden pictures
+- **Circling is the mechanic**, because a loop is the hardest pencil shape she's practising (letters with curves) and because tapping a busy scene would be too easy to get right by accident. A loop counts if the thing's center is inside it; a scribble or a firm tap right on the thing counts too. A loop around half the scene doesn't count.
+- **Things are tucked, not buried.** Each scene draws its background, then the six things, then a few props on top (a bowl rim, a fence rail, a bush), so each thing is partly covered but recognisable. At three and a half, finding them should take a look, not a hunt. Harder scenes can come later.
+- **Quiet help.** If nothing is found for about fourteen seconds, the voice names one thing left to find and it wiggles. Tapping a picture in the list says its name. Found things are remembered per scene; the restart button hides everything in the scene on screen again.
+- The scenes reuse the shared foods and animals at small size, so new scenes are mostly backgrounds and six positions.
+
 ## 2026-12-18: Feed the animal (mazes)
 - **Walls just stop the line.** Her finger can go anywhere, but the pink line only follows it through open doors; hitting a hedge is a soft bump and nothing else. Lifting off is fine; she picks up at the end of the line (touching elsewhere points at it and says "start where the line stopped").
 - **The maze grows with her.** Every maze is made fresh. Level 1 is a 4 by 3 grid with only the road from animal to food showing, so it's one wiggly path with no choices, just steering. Level 2 (5 by 4) keeps the road plus one-step dead ends. Level 3 (6 by 5) is the whole maze. Three mazes in a row with at most three bumps each move her up. Portrait turns the grid tall.
