@@ -101,18 +101,25 @@ const MemoryTileArt = () => (
   </svg>
 );
 
-const TripTileArt = () => (
+// A page of the sticker book with three stickers on it, and one more peeling off the corner.
+const StickerTileArt = () => (
   <svg viewBox="0 0 200 200">
     <rect x="22" y="30" width="156" height="140" rx="18" fill="#f7e6c4" stroke="#b98a4a" strokeWidth="6" />
-    <path d="M52 140C80 150 90 110 110 100C130 90 120 60 150 56" fill="none" stroke="#7a5a3a" strokeWidth="6" strokeDasharray="10 11" strokeLinecap="round" />
-    <path d="M52 140C80 150 90 110 110 100" fill="none" stroke="#ff8c42" strokeWidth="13" strokeLinecap="round" />
-    <path d="M38 132l14-14 14 14v16H38Z" fill="#ff8fc0" stroke="#2b2350" strokeWidth="4" strokeLinejoin="round" />
-    <path d="M136 42l28 28M164 42l-28 28" stroke="#ff4d4d" strokeWidth="9" strokeLinecap="round" />
-    <g transform="translate(110 100)">
-      <path d="M-16 8v-9h6l6-9h12l6 9h5v9Z" fill="#ff4d4d" stroke="#2b2350" strokeWidth="3" strokeLinejoin="round" />
-      <circle cx="-8" cy="9" r="4.5" fill="#2b2350" />
-      <circle cx="9" cy="9" r="4.5" fill="#2b2350" />
+    <path d="M40 150C70 160 96 128 118 120" fill="none" stroke="#ff8c42" strokeWidth="11" strokeLinecap="round" />
+    <g stroke="#fff" strokeWidth="8" strokeLinejoin="round" paintOrder="stroke">
+      <path d="M62 52l9 18 20 3-14 14 3 20-18-9-18 9 3-20-14-14 20-3z" fill="#ffd23f" />
+      <g transform="translate(128 76) rotate(-8)">
+        <path d="M-26 10v-12h9l9-12h18l9 12h7v12Z" fill="#ff4d4d" />
+        <circle cx="-13" cy="12" r="6" fill="#2b2350" />
+        <circle cx="13" cy="12" r="6" fill="#2b2350" />
+      </g>
+      <path d="M70 132a16 16 0 1 0 22 16a12 12 0 0 1-22-16Z" fill="#ffe27a" />
     </g>
+    <g stroke="#2b2350" strokeWidth="3" strokeLinejoin="round" fill="none">
+      <path d="M62 52l9 18 20 3-14 14 3 20-18-9-18 9 3-20-14-14 20-3z" />
+      <path d="M70 132a16 16 0 1 0 22 16a12 12 0 0 1-22-16Z" />
+    </g>
+    <path d="M178 136v16a18 18 0 0 1-18 18h-16Z" fill="#fff" stroke="#2b2350" strokeWidth="4" strokeLinejoin="round" />
   </svg>
 );
 
@@ -184,7 +191,7 @@ const TILES: Tile[] = [
   { screen: 'tracing', cls: 'tracing', label: 'Trace letters', art: <TracingTileArt />, text: 'ABC' },
   { screen: 'coloring', cls: 'coloring', label: 'Color by number', art: <ColoringTileArt />, text: '123' },
   { screen: 'memory', cls: 'memory', label: 'Memory cards', art: <MemoryTileArt /> },
-  { screen: 'roadtrip', cls: 'trip', label: 'Road trip map', art: <TripTileArt /> },
+  { screen: 'stickers', cls: 'trip', label: 'Sticker book', art: <StickerTileArt /> },
   { screen: 'shopping', cls: 'shop', label: 'Shopping list', art: <ShopTileArt /> },
   { screen: 'market', cls: 'market', label: 'Market math', art: <MarketTileArt />, text: '1+2' },
   { screen: 'maze', cls: 'maze', label: 'Feed the animal', art: <MazeTileArt /> },

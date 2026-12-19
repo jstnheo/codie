@@ -3,7 +3,7 @@ import { Home } from './Home';
 import { TracingActivity } from '../activities/tracing/TracingActivity';
 import { ColoringActivity } from '../activities/coloring/ColoringActivity';
 import { MemoryActivity } from '../activities/memory/MemoryActivity';
-import { RoadTripActivity } from '../activities/roadtrip/RoadTripActivity';
+import { StickerActivity } from '../activities/stickers/StickerActivity';
 import { ShoppingActivity } from '../activities/shopping/ShoppingActivity';
 import { MarketActivity } from '../activities/market/MarketActivity';
 import { MazeActivity } from '../activities/maze/MazeActivity';
@@ -13,7 +13,7 @@ import { Friends } from '../shared/friends/Friends';
 import { Sound } from '../shared/sound';
 import { hush } from '../shared/speech';
 
-export type Screen = 'home' | 'tracing' | 'coloring' | 'memory' | 'roadtrip' | 'shopping' | 'market' | 'maze' | 'hidden';
+export type Screen = 'home' | 'tracing' | 'coloring' | 'memory' | 'stickers' | 'shopping' | 'market' | 'maze' | 'hidden';
 
 export function App() {
   const [screen, setScreen] = useState<Screen>('home');
@@ -32,7 +32,7 @@ export function App() {
       {screen === 'tracing' && <TracingActivity onHome={goHome} />}
       {screen === 'coloring' && <ColoringActivity onHome={goHome} />}
       {screen === 'memory' && <MemoryActivity onHome={goHome} />}
-      {screen === 'roadtrip' && <RoadTripActivity onHome={goHome} />}
+      {screen === 'stickers' && <StickerActivity onHome={goHome} />}
       {screen === 'shopping' && <ShoppingActivity onHome={goHome} />}
       {screen === 'market' && <MarketActivity onHome={goHome} />}
       {screen === 'maze' && <MazeActivity onHome={goHome} />}
