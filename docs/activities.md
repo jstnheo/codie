@@ -9,6 +9,7 @@
 - **Market math (1+2).** One trip to the market per round. Two trays of food: she taps each item while the voice counts, then picks the numeral; then taps the tray with more; then taps everything into the basket while the voice keeps counting, and picks the total (4 + 2 = ?). Groups start at 1 to 4 and grow to 9 after rounds in a row; totals never pass ten. Levels are in `src/activities/market/MarketActivity.tsx`.
 
 - **Dot to dot.** Nine hidden pictures (kite, house, boat, tree, fish, heart, cat, car, star), 4 to 10 dots each. She puts her pencil on dot 1 and draws to 2, 3... The line snaps to each dot she reaches, the next dot glows green and the voice says its number. Closing the shape back to dot 1 reveals the colored picture and the voice names it. Pictures are in `src/activities/dots/pictures.tsx`; finished ones are remembered so the arrows open on the next new one.
+- **Sound it out.** A picture, empty boxes for its letters, and shuffled letter tiles. The voice asks "which letter says juh?" and she taps the tile that makes that sound. Each tile says its sound when it lands; when the word is full the voice blends them ("juh, ah, mmm, jam!"). Only words that sound the way they're spelled (JAM, EGG, PIG, MILK, FROG, CORN, DONUT, LEMON, PANDA). Higher levels add letters that don't belong. Letter sounds are in `src/shared/phonics.ts`.
 
 ## Ideas
 - Letter sounds ("A says ah") and a picture for each letter (A for apple).
@@ -41,7 +42,7 @@ Brief from Justin: six ideas for a 3.5-year-old who recognizes every food and an
 - **Why first:** it's the most "pencil" of the six, it uses numbers she already knows, and every picture is a small win she can't fail.
 - **Gets better over time:** pictures grow from 4 dots to 10. Next: dots up to 15 or 20, a free-coloring step after the reveal (reuse the paint pots), curvy connections, and pictures of her animals and foods.
 
-### 2. Sound it out
+### 2. Sound it out (built, see above)
 - **What she does:** a food appears (JAM). Three letter tiles sit below, in order but face down, plus one or two tiles that don't belong. She taps a tile and it says its sound ("j", "a", "m", not the letter name). When she places the tiles in order the voice blends them slowly ("j... a... m... JAM!") and the food hops.
 - **What it practices:** the step she's at right now: connecting the sounds she knows into a word. It's the shopping list's spelling, but by ear instead of by matching shapes.
 - **Gets better over time:** level 1 has only the word's letters; level 2 adds one decoy; level 3 lets her blend a word with no picture and then pick which of two foods it was. Three-letter foods first (egg, jam), then four and five.

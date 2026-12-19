@@ -65,6 +65,9 @@ export function Home({ onOpen }: { onOpen: (s: Screen) => void }) {
         <button className="tile tile-dots" aria-label="Dot to dot" {...tap(() => open('dots'))}>
           <DotsTileArt />
         </button>
+        <button className="tile tile-sounds" aria-label="Sound it out" {...tap(() => open('sounds'))}>
+          <SoundsTileArt />
+        </button>
       </div>
       {settingsOpen && <SettingsPanel soundOn={soundOn} onSound={setSound} onClose={() => setSettingsOpen(false)} />}
     </section>
@@ -169,6 +172,22 @@ const DotsTileArt = () => (
       <rect x="-9" y="-50" width="18" height="60" rx="3" fill="#ffd23f" stroke="#2b2350" strokeWidth="4" />
       <path d="M-9 10l9 18 9-18Z" fill="#f6dfa4" stroke="#2b2350" strokeWidth="4" strokeLinejoin="round" />
       <path d="M-3 22l3 6 3-6Z" fill="#2b2350" />
+    </g>
+  </svg>
+);
+
+const SoundsTileArt = () => (
+  <svg viewBox="0 0 200 200">
+    {/* A mouth saying a sound, and the letter tiles it's made of. */}
+    <g fontFamily="Fredoka,sans-serif" fontWeight="700" fontSize="44" fill="#2b2350" textAnchor="middle">
+      <rect x="14" y="110" width="52" height="52" rx="12" fill="#ffd23f" stroke="#2b2350" strokeWidth="4" /><text x="40" y="152">J</text>
+      <rect x="74" y="110" width="52" height="52" rx="12" fill="#ffd23f" stroke="#2b2350" strokeWidth="4" /><text x="100" y="152">A</text>
+      <rect x="134" y="110" width="52" height="52" rx="12" fill="#fff" stroke="#2b2350" strokeWidth="4" strokeDasharray="8 8" />
+    </g>
+    <g transform="translate(100 56)">
+      <path d="M-36 0q36 36 72 0q-36-18-72 0z" fill="#e8457f" stroke="#2b2350" strokeWidth="4" strokeLinejoin="round" />
+      <path d="M-24 2q24 10 48 0" fill="#fff" stroke="none" />
+      <path d="M50 -22q22 22 0 44M64 -34q34 34 0 68" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" />
     </g>
   </svg>
 );

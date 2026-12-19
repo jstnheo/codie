@@ -2,6 +2,14 @@
 
 Short notes on choices we've made, newest first.
 
+## 2026-12-18: Sound it out
+- **Letters by their sounds, not their shapes.** The shopping list shows a faint letter in each slot and she matches shapes. Here the slots are empty and the voice asks for a sound ("which letter says mmm?"), because she knows the sound every letter makes and is starting to put them together. A wrong tile says what it does say ("that one says kuh"), then repeats the one to find, and the right tile wiggles.
+- **Only decodable words.** Each letter has to make its usual sound, so no CHEESE (ch), CAKE (silent e), BREAD or PEAR. The list is JAM, EGG, PIG, MILK, FROG, CORN, DONUT, LEMON, PANDA; PIG is the piglet's word. Levels: three-letter words with no extra tiles, then three and four letters with one letter that doesn't belong, then four and five letters with two. She moves up after three clean rounds in a row.
+- **The blend is the payoff.** After the last letter (and the usual pause) the voice says the sounds in a row and then the word, and the picture hops. Tapping the picture repeats it; tapping a filled slot repeats that letter's sound.
+- **Letter sounds are spelled for the device voice** in `src/shared/phonics.ts` ("buh", "mmm", "sss"). They're a best guess that Justin should check by ear on the iPad and tune there; it's one list.
+- **The animals moved to `src/shared/animals.tsx`** (from the memory game), with a `word` for each (KITTY, OWL, PIG...), because the word games use them too.
+- **Home screen tiles got smaller** so up to twelve fit: four or five to a row in landscape, three in portrait.
+
 ## 2026-12-18: Dot to dot
 - **The line snaps, she doesn't have to be precise.** She must start on the current dot (the glowing green one, or dot 1), and from there the line follows her pencil like a rubber band. Reaching anywhere within the next dot's hit circle joins it, says its number and lets her keep going or lift off. Lifting off between dots just drops the rubber band; the joined lines stay. Touching a wrong dot says which number to find and wiggles it. No buzz.
 - **Closing the shape is the finish.** Every picture is a closed outline, so the last stroke goes back to dot 1. Then the three-quarter-second pause (same as words), the cheer, and the voice says what it is ("It's a kite!"). The outline fills with color and a few details (windows, a tail, whiskers) draw in.

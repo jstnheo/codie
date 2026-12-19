@@ -63,10 +63,10 @@ svg { display: block; }
 }
 .corner-buttons .round { width: 60px; height: 60px; }
 .corner-buttons .round svg { width: 32px; height: 32px; }
-/* Seven tiles: four on top, three underneath, centered. */
-.tiles { flex: 1; display: flex; flex-wrap: wrap; gap: 4vmin; align-items: center; align-content: center; justify-content: center; padding: 2vmin 3vmin; position: relative; z-index: 1; }
+/* Up to twelve tiles: four to a row in landscape, three in portrait, centered. */
+.tiles { flex: 1; display: flex; flex-wrap: wrap; gap: 3vmin; align-items: center; align-content: center; justify-content: center; padding: 2vmin 3vmin; position: relative; z-index: 1; }
 .tile {
-  width: min(20vw, 30vh); aspect-ratio: 1; border-radius: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2%;
+  width: min(20vw, 21vh); aspect-ratio: 1; border-radius: 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2%;
   box-shadow: 0 12px 0 rgba(43, 35, 80, 0.2); transition: transform 0.1s;
 }
 .tile svg { width: 72%; height: 72%; }
@@ -83,10 +83,12 @@ svg { display: block; }
 .tile-market svg { width: 62%; height: 62%; }
 .tile-dots { background: #6c8cff; }
 .tile-dots svg { width: 74%; height: 74%; }
+.tile-sounds { background: #ff6b6b; }
+.tile-sounds svg { width: 78%; height: 78%; }
 .cloud { position: absolute; fill: #fff; opacity: 0.9; pointer-events: none; }
 @media (orientation: portrait) {
   /* Tall screens: three tiles to a row. */
-  .tile { width: min(28vw, 20vh); border-radius: 36px; }
+  .tile { width: min(28vw, 15vh); border-radius: 34px; }
 }
 
 /* Celebration */
