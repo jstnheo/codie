@@ -1,13 +1,14 @@
 import type { ReactNode } from 'react';
 
-// Card faces for the memory game. Every animal is an original drawing made for this app,
+// The animals: card faces for the memory game and friends in the word games. Every animal is an original drawing made for this app,
 // in a 200 x 200 box, in the same soft outlined style as Kitty and Owl.
 const INK = '#4a3d66';
 const EYE = '#2e2448';
 const L = { stroke: INK, strokeWidth: 5, strokeLinejoin: 'round', strokeLinecap: 'round' } as const;
 const T = { stroke: INK, strokeWidth: 4, strokeLinecap: 'round', fill: 'none' } as const;
 
-export type Animal = { id: string; name: string; bg: string; art: ReactNode };
+// `name` is what the voice calls them; `word` is what she reads or spells (short, capital letters).
+export type Animal = { id: string; name: string; word: string; bg: string; art: ReactNode };
 
 /** Two round shiny eyes. */
 const Eyes = ({ x1, x2, y, r = 9 }: { x1: number; x2: number; y: number; r?: number }) => (
@@ -221,16 +222,16 @@ const panda = (
 
 /** All the animals. A game picks as many as it needs, at random. */
 export const ANIMALS: Animal[] = [
-  { id: 'kitty', name: 'Kitty', bg: '#ffe3ef', art: kitty },
-  { id: 'owl', name: 'Owl', bg: '#e2f0ff', art: owl },
-  { id: 'turtle', name: 'Turtle', bg: '#e4f7df', art: turtle },
-  { id: 'tiger', name: 'Tiger', bg: '#fff0dc', art: tiger },
-  { id: 'puppy', name: 'Puppy', bg: '#f6ecdf', art: puppy },
-  { id: 'bunny', name: 'Bunny', bg: '#efe8ff', art: bunny },
-  { id: 'piglet', name: 'Piggy', bg: '#fff3d6', art: piglet },
-  { id: 'duck', name: 'Duck', bg: '#dff4ff', art: duckling },
-  { id: 'frog', name: 'Frog', bg: '#fff6c9', art: frog },
-  { id: 'elephant', name: 'Elephant', bg: '#fde7f0', art: elephant },
-  { id: 'lion', name: 'Lion', bg: '#e8f7ef', art: lion },
-  { id: 'panda', name: 'Panda', bg: '#e6f3e1', art: panda },
+  { id: 'kitty', name: 'Kitty', word: 'KITTY', bg: '#ffe3ef', art: kitty },
+  { id: 'owl', name: 'Owl', word: 'OWL', bg: '#e2f0ff', art: owl },
+  { id: 'turtle', name: 'Turtle', word: 'TURTLE', bg: '#e4f7df', art: turtle },
+  { id: 'tiger', name: 'Tiger', word: 'TIGER', bg: '#fff0dc', art: tiger },
+  { id: 'puppy', name: 'Puppy', word: 'PUPPY', bg: '#f6ecdf', art: puppy },
+  { id: 'bunny', name: 'Bunny', word: 'BUNNY', bg: '#efe8ff', art: bunny },
+  { id: 'piglet', name: 'Piggy', word: 'PIG', bg: '#fff3d6', art: piglet },
+  { id: 'duck', name: 'Duck', word: 'DUCK', bg: '#dff4ff', art: duckling },
+  { id: 'frog', name: 'Frog', word: 'FROG', bg: '#fff6c9', art: frog },
+  { id: 'elephant', name: 'Elephant', word: 'ELEPHANT', bg: '#fde7f0', art: elephant },
+  { id: 'lion', name: 'Lion', word: 'LION', bg: '#e8f7ef', art: lion },
+  { id: 'panda', name: 'Panda', word: 'PANDA', bg: '#e6f3e1', art: panda },
 ];

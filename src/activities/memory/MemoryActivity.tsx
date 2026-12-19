@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 import './memory.css';
-import { ANIMALS, type Animal } from './animals';
+import { ANIMALS, type Animal } from '../../shared/animals';
 import { RoundButton } from '../../shared/RoundButton';
 import { HomeIcon, RestartIcon } from '../../shared/icons';
 import { Sound } from '../../shared/sound';
