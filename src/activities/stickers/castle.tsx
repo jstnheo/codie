@@ -46,7 +46,8 @@ export function CastleArt() {
         <path key={`${x}-${y}`} d={star(x, y, 7)} fill="#fff" />
       ))}
       {/* mountains */}
-      <path d="M0 320l120-150 90 90 110-140 130 160 120-120 140 110 90-60v140H0z" fill="#8fa8d8" {...line} />
+      <path d="M0 320l120-150 90 90 110-140 130 160 120-120 140 110 90-60v140H0z" fill="#8fa8d8" />
+      <path d="M0 320l120-150 90 90 110-140 130 160 120-120 140 110 90-60" fill="none" {...line} />
       <path d="M95 200l25-30 25 30-12 8-13-10-13 10zM295 150l25-30 26 32-14 6-12-10-14 10zM535 190l25-30 24 28-12 8-12-10-14 10z" fill="#fff" />
       {/* the castle */}
       <rect x="470" y="210" width="260" height="130" fill="#e3f2ff" {...line} />
@@ -65,7 +66,8 @@ export function CastleArt() {
       {/* icicles under the wall */}
       <path d="M484 340l5 14 5-14M520 340l5 12 5-12M664 340l5 12 5-12M704 340l5 14 5-14" fill="#fff" stroke="#9ec5f0" strokeWidth="2" />
       {/* snow on the ground */}
-      <path d="M0 330q200-30 400-6t400 6v146a24 24 0 0 1-24 24H24a24 24 0 0 1-24-24z" fill="#fff" {...line} />
+      <path d="M0 330q200-30 400-6t400 6v146a24 24 0 0 1-24 24H24a24 24 0 0 1-24-24z" fill="#fff" />
+      <path d="M0 330q200-30 400-6t400 6" fill="none" {...line} />
       <path d="M0 410q200-24 400 0t400 0" fill="none" stroke="#dbe7fb" strokeWidth="6" />
       {/* a path from the door */}
       <path d="M572 336q-20 70-90 160h170q-40-90-26-160z" fill="#e3ecfb" />
