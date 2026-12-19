@@ -3,7 +3,7 @@ import './stickers.css';
 import { PAGES, type Page } from './scenes';
 import type { Sticker } from './stickers';
 import { RoundButton } from '../../shared/RoundButton';
-import { HomeIcon, RestartIcon } from '../../shared/icons';
+import { GridIcon, HomeIcon, RestartIcon } from '../../shared/icons';
 import { Sound } from '../../shared/sound';
 import { say } from '../../shared/speech';
 import { load, save } from '../../shared/storage';
@@ -12,8 +12,8 @@ import { press, tap } from '../../shared/tap';
 // Sticker book: a picture page (the road-trip map, the farm) with a tray of stickers beside it.
 // Codie drags a sticker from the tray onto the page, as many of each as she likes. A sticker
 // on the page can be dragged somewhere else, or back to the tray to take it off. Tapping a
-// sticker in the tray only says its name; she has to drag it onto the page. The buttons at the top turn to another
-// page. The sticker she last put down, moved or tapped gets three size buttons under it.
+// sticker in the tray only says its name; she has to drag it onto the page. She picks a page
+// from a grid first, and the grid button at the top goes back to it. The sticker she last put down, moved or tapped gets three size buttons under it.
 // Every page is saved, so her pictures are still there next time.
 
 /** One sticker on a page. x and y are its center in the page's own units. */
@@ -60,11 +60,56 @@ function loadBook(): Book {
   return book;
 }
 
+/**
+ * First a grid of the pages, each showing her picture so far, like the coloring pictures. Tapping
+ * one opens it; the grid button on the page comes back here (Justin, 2026-12-19).
+ */
 export function StickerActivity({ onHome }: { onHome: () => void }) {
-  const [pageId, setPageId] = useState(() => {
-    const saved = load('stickerPage', PAGES[0].id);
-    return PAGES.some((p) => p.id === saved) ? saved : PAGES[0].id;
-  });
+  const [open, setOpen] = useState<Page | null>(null);
+  if (open) return <StickerPage key={open.id} page={open} onHome={onHome} onPages={() => setOpen(null)} />;
+  return <StickerPages onHome={onHome} onPick={setOpen} />;
+}
+
+function StickerPages({ onHome, onPick }: { onHome: () => void; onPick: (p: Page) => void }) {
+  const [book] = useState<Book>(loadBook);
+  useEffect(() => {
+    const t = setTimeout(() => say('Pick a page!'), 400);
+    return () => clearTimeout(t);
+  }, []);
+  return (
+    <section className="screen stick-screen">
+      <div className="bar">
+        <RoundButton label="Home" onPress={onHome}><HomeIcon /></RoundButton>
+      </div>
+      <div className="stick-grid" data-scroll>
+        {PAGES.map((p) => (
+          <button
+            key={p.id}
+            className="stick-thumb"
+            aria-label={p.say}
+            {...tap(() => {
+              Sound.tap();
+              onPick(p);
+            })}
+          >
+            <svg viewBox={`0 0 ${p.w} ${p.h}`} preserveAspectRatio="xMidYMid slice">
+              {p.art}
+              {(book[p.id] ?? []).map((st) => {
+                const s = findSticker(p, st.id);
+                const k = p.size * (st.k ?? 1);
+                return s ? (
+                  <g key={st.key} transform={`translate(${st.x} ${st.y}) rotate(${st.rot}) translate(${-k / 2} ${-k / 2}) scale(${k / 100})`}>{s.art}</g>
+                ) : null;
+              })}
+            </svg>
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function StickerPage({ page, onHome, onPages }: { page: Page; onHome: () => void; onPages: () => void }) {
   const [book, setBook] = useState<Book>(loadBook);
   const [ghost, setGhost] = useState<Ghost | null>(null);
   const [wiggle, setWiggle] = useState<number | null>(null);
@@ -75,7 +120,6 @@ export function StickerActivity({ onHome }: { onHome: () => void }) {
   const gesture = useRef<Gesture | null>(null);
   const lastPen = useRef(-Infinity);
 
-  const page = PAGES.find((p) => p.id === pageId) ?? PAGES[0];
   const placed = book[page.id] ?? [];
   // The latest page and stickers, and the dragged sticker's tilt, for the window listeners below.
   const now = useRef({ page, placed, book, rot: 0 });
@@ -91,19 +135,9 @@ export function StickerActivity({ onHome }: { onHome: () => void }) {
   };
 
   useEffect(() => {
-    const t = setTimeout(() => say('Make a picture! Drag a sticker onto the page.'), 400);
+    const t = setTimeout(() => say(`${page.say} Drag a sticker onto the page.`), 400);
     return () => clearTimeout(t);
   }, []);
-
-  const turnTo = (p: Page) => {
-    if (p.id === pageId) return;
-    gesture.current = null;
-    setGhost(null);
-    setPageId(p.id);
-    setChosen(null);
-    save('stickerPage', p.id);
-    say(p.say);
-  };
 
   /** Screen point to page units, or null if the page isn't on screen yet. */
   const toPage = (cx: number, cy: number) => {
@@ -278,22 +312,8 @@ export function StickerActivity({ onHome }: { onHome: () => void }) {
     <section className="screen stick-screen">
       <div className="bar">
         <RoundButton label="Home" onPress={onHome}><HomeIcon /></RoundButton>
-        <div className="grow" />
-        <div className="stick-tabs">
-          {PAGES.map((p) => (
-            <button
-              key={p.id}
-              className={`stick-tab ${p.id === page.id ? 'on' : ''}`}
-              aria-label={p.say}
-              aria-pressed={p.id === page.id}
-              {...tap(() => turnTo(p))}
-            >
-              <svg viewBox={`0 0 ${p.w} ${p.h}`} preserveAspectRatio="xMidYMid slice">{p.art}</svg>
-            </button>
-          ))}
-        </div>
-        <div className="grow" />
         <RoundButton label="Take all the stickers off" onPress={restart}><RestartIcon /></RoundButton>
+        <RoundButton label="Pages" onPress={onPages}><GridIcon /></RoundButton>
       </div>
       <div className="stick-stage">
         <div className="stick-paper" style={{ '--aspect': `${page.w} / ${page.h}` } as CSSProperties}>

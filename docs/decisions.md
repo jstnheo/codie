@@ -2,6 +2,11 @@
 
 Short notes on choices we've made, newest first.
 
+## 2026-12-19: Tracing is always pink
+- **The row of crayon colors in the top right of ABC is gone** (Justin: not needed). Her strokes are always pink, which was already the default.
+- **One top bar for every game** (Justin, 2026-12-19). Home is first, Start over (the circle arrow) is right next to it on the left, and any picker sits on the right: the ABC / AAA / Codie switch in tracing, the card-count switch in memory and the page pictures in the sticker book. Games with only Home and Start over have nothing on the right.
+- **The sticker book and hidden pictures start with a picture picker**, like the coloring game (Justin, 2026-12-19). Opening either one shows a grid of its pages or scenes; tapping one opens it, and a grid button next to Start over goes back. Sticker pages show her stickers on the little picture; finished hidden scenes get a star. The sticker book's page pictures are gone from its top bar, since the picker replaces them, and it no longer remembers which page was open (`stickerPage` is left unused). Hidden pictures keeps its back and next arrows.
+
 ## 2026-12-19: Hidden pictures cheers when a scene is done
 - **Finding the last thing shows the star and confetti**, like every other game (Justin noticed there was no reward, so it was hard to tell a scene was finished). The cheer was always meant to play, but each find reset the scene's timers, which cancelled it before it could show. The same reset was replaying the "Look at the farm!" intro after every find. Now the intro and the cheer belong to the scene and are only cancelled when she turns to another scene; only the quiet-time hint starts over after each find.
 

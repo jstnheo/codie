@@ -9,7 +9,8 @@ import { NUMBER_WORDS, say } from '../../shared/speech';
 import { celebrate } from '../../shared/Celebration';
 import { tap } from '../../shared/tap';
 
-const CRAYONS = ['#ff4d8d', '#7b5cff', '#1fb6ff', '#22c55e', '#ff8a00'];
+// Her strokes are always pink. There used to be a row of crayons to pick from, but it wasn't needed (Justin).
+const COLOR = '#ff4d8d';
 // After the last letter of a word, the finished word sits for a moment before the cheer.
 // Celebrating the instant she lifts her finger felt jarring.
 const SETTLE_MS = 750;
@@ -26,7 +27,6 @@ export function TracingActivity({ onHome }: { onHome: () => void }) {
   const [mode, setMode] = useState<Mode>('abc');
   const [idx, setIdx] = useState(0);
   const [attempt, setAttempt] = useState(0); // bumps on "start over" to reload the same letter
-  const [color, setColor] = useState(CRAYONS[0]);
   const [won, setWon] = useState(false);
   // 3-in-a-row: the letter a grown-up picked (null shows the picker).
   const [rowLetter, setRowLetter] = useState<string | null>(null);
@@ -142,7 +142,7 @@ export function TracingActivity({ onHome }: { onHome: () => void }) {
         <TraceSlot
           key={i}
           letter={L}
-          color={color}
+          color={COLOR}
           attempt={attempt}
           locked={i !== filled}
           tight={mode === 'name'}
@@ -157,6 +157,12 @@ export function TracingActivity({ onHome }: { onHome: () => void }) {
     <section className="screen tracing-screen">
       <div className="bar">
         <RoundButton label="Home" onPress={onHome}><HomeIcon /></RoundButton>
+        {/* Start over sits next to Home, and the mode switch is on the right (Justin). */}
+        {!picking && <RoundButton label="Start over" onPress={restart}><RestartIcon /></RoundButton>}
+        <div className="grow" />
+        {mode === 'row' && !picking && (
+          <RoundButton label="Pick a letter" onPress={() => setRowLetter(null)}><GridIcon /></RoundButton>
+        )}
         <div className="seg">
           <button className={mode === 'abc' ? 'on' : ''} {...tap(() => switchMode('abc'))}>ABC</button>
           <button className={mode === 'row' ? 'on' : ''} aria-label="Three in a row" {...tap(() => switchMode('row'))}>
@@ -164,31 +170,12 @@ export function TracingActivity({ onHome }: { onHome: () => void }) {
           </button>
           <button className={mode === 'name' ? 'on' : ''} {...tap(() => switchMode('name'))}>Codie</button>
         </div>
-        <div className="grow" />
-        <div className="crayons">
-          {CRAYONS.map((c) => (
-            <button
-              key={c}
-              className={`crayon ${c === color ? 'on' : ''}`}
-              style={{ '--c': c } as CSSProperties}
-              aria-label="Crayon"
-              {...tap(() => {
-                Sound.tap();
-                setColor(c);
-              })}
-            />
-          ))}
-        </div>
-        {mode === 'row' && !picking && (
-          <RoundButton label="Pick a letter" onPress={() => setRowLetter(null)}><GridIcon /></RoundButton>
-        )}
-        {!picking && <RoundButton label="Start over" onPress={restart}><RestartIcon /></RoundButton>}
       </div>
 
       {mode === 'abc' && (
         <div className="stage">
           <RoundButton label="Back" big onPress={() => go(idx - 1)}><PrevIcon /></RoundButton>
-          <TraceSlot letter={letter} color={color} attempt={attempt} onDone={onSingleDone} />
+          <TraceSlot letter={letter} color={COLOR} attempt={attempt} onDone={onSingleDone} />
           <RoundButton label="Next" big pulse={won} onPress={() => go(idx + 1)}><NextIcon /></RoundButton>
         </div>
       )}

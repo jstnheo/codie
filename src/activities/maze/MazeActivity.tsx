@@ -217,7 +217,6 @@ export function MazeActivity({ onHome }: { onHome: () => void }) {
     <section className="screen maze-screen">
       <div className="bar">
         <RoundButton label="Home" onPress={onHome}><HomeIcon /></RoundButton>
-        <div className="grow" />
         <RoundButton label="Start this maze again" onPress={() => reset(progress.level, true)}><RestartIcon /></RoundButton>
       </div>
       <div className="stage maze-stage">

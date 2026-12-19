@@ -46,16 +46,21 @@
   }
 }
 
-/* The page buttons in the top bar: a little picture of each page. The open one has a green ring. */
-.stick-tabs { display: flex; gap: 16px; }
-.stick-tab {
-  width: 116px; height: 76px; border-radius: 18px; overflow: hidden; padding: 0;
-  border: 5px solid #fff; background: #fff; box-shadow: 0 6px 0 rgba(43, 35, 80, 0.18);
-  opacity: 0.8; transition: transform 0.15s, opacity 0.15s;
+/* The page picker: a grid of the pages, each with her stickers on it, like the coloring pictures. */
+.stick-grid {
+  flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, min(28vw, 50vh)); gap: 3vmin;
+  justify-content: center; align-content: start; align-content: safe center; padding: 14px 20px 24px;
+  overflow-y: auto; touch-action: pan-y; -webkit-overflow-scrolling: touch;
 }
-.stick-tab > svg { width: 100%; height: 100%; display: block; pointer-events: none; }
-.stick-tab:active { transform: translateY(3px) scale(0.97); }
-.stick-tab.on { opacity: 1; transform: scale(1.06); box-shadow: 0 0 0 5px #22c55e, 0 6px 0 rgba(43, 35, 80, 0.18); }
+.stick-thumb {
+  aspect-ratio: 8 / 5; border-radius: 32px; background: #fff; padding: 10px;
+  box-shadow: 0 8px 0 rgba(43, 35, 80, 0.18); transition: transform 0.1s;
+}
+.stick-thumb:active { transform: translateY(5px) scale(0.97); }
+.stick-thumb > svg { width: 100%; height: 100%; display: block; border-radius: 22px; overflow: hidden; pointer-events: none; }
+@media (orientation: portrait) {
+  .stick-grid { grid-template-columns: repeat(2, min(42vw, 35vh)); }
+}
 
 /* Three size buttons under the sticker she last touched: the same sticker small, medium and large. */
 .stick-sizes {

@@ -4,16 +4,17 @@ import { SCENES, type Thing } from './scenes';
 import { FOODS } from '../../shared/foods';
 import { ANIMALS } from '../../shared/animals';
 import { RoundButton } from '../../shared/RoundButton';
-import { HomeIcon, NextIcon, PrevIcon, RestartIcon } from '../../shared/icons';
+import { GridIcon, HomeIcon, NextIcon, PrevIcon, RestartIcon, StarIcon } from '../../shared/icons';
 import { Sound } from '../../shared/sound';
 import { say } from '../../shared/speech';
 import { celebrate } from '../../shared/Celebration';
 import { load, save } from '../../shared/storage';
-import { press } from '../../shared/tap';
+import { press, tap } from '../../shared/tap';
 
 // Hidden pictures: a busy scene with six foods and animals tucked into it. The things to find are
 // pictured along the bottom. She draws a loop around each one with her finger or pencil (a scribble
 // on it counts too). Found things get a pink ring and a check. All six is a cheer.
+// She picks a scene from a grid first, like the coloring pictures; finished scenes have a star.
 
 const FOOD_R = 30; // how big a hidden food is drawn (half size)
 const ANIMAL_R = 34;
@@ -41,8 +42,49 @@ function inside(p: Pt, poly: Pt[]): boolean {
 }
 
 export function HiddenActivity({ onHome }: { onHome: () => void }) {
+  const [open, setOpen] = useState<number | null>(null);
+  if (open !== null) return <HiddenScene start={open} onHome={onHome} onScenes={() => setOpen(null)} />;
+  return <HiddenScenes onHome={onHome} onPick={setOpen} />;
+}
+
+/** The grid of scenes to pick from. Finished ones get a star. */
+function HiddenScenes({ onHome, onPick }: { onHome: () => void; onPick: (i: number) => void }) {
+  const [found] = useState<Found>(() => load('hiddenFound', {}));
+  useEffect(() => {
+    const t = setTimeout(() => say('Pick a picture!'), 400);
+    return () => clearTimeout(t);
+  }, []);
+  return (
+    <section className="screen hidden-screen">
+      <div className="bar">
+        <RoundButton label="Home" onPress={onHome}><HomeIcon /></RoundButton>
+      </div>
+      <div className="hid-grid" data-scroll>
+        {SCENES.map((s, i) => {
+          const done = (found[s.id]?.length ?? 0) >= s.things.length;
+          return (
+            <button
+              key={s.id}
+              className="hid-thumb"
+              aria-label={s.say}
+              {...tap(() => {
+                Sound.tap();
+                onPick(i);
+              })}
+            >
+              <svg viewBox="0 0 800 500">{s.back}{s.front}</svg>
+              {done && <span className="badge"><StarIcon /></span>}
+            </button>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+function HiddenScene({ start, onHome, onScenes }: { start: number; onHome: () => void; onScenes: () => void }) {
   const [found, setFound] = useState<Found>(() => load('hiddenFound', {}));
-  const [idx, setIdx] = useState(() => Math.max(0, SCENES.findIndex((s) => (found[s.id]?.length ?? 0) < s.things.length)));
+  const [idx, setIdx] = useState(start);
   const [stroke, setStroke] = useState<Pt[]>([]);
   const [hint, setHint] = useState<{ id: string; key: number } | null>(null);
   const [pop, setPop] = useState<string | null>(null);
@@ -189,8 +231,8 @@ export function HiddenActivity({ onHome }: { onHome: () => void }) {
     <section className="screen hidden-screen">
       <div className="bar">
         <RoundButton label="Home" onPress={onHome}><HomeIcon /></RoundButton>
-        <div className="grow" />
         <RoundButton label="Hide everything again" onPress={restart}><RestartIcon /></RoundButton>
+        <RoundButton label="Pictures" onPress={onScenes}><GridIcon /></RoundButton>
       </div>
       <div className="stage hidden-stage">
         <RoundButton label="Back" big onPress={() => go(-1)}><PrevIcon /></RoundButton>
