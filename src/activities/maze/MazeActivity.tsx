@@ -54,8 +54,9 @@ export function MazeActivity({ onHome }: { onHome: () => void }) {
   const [progress, setProgress] = useState<Progress>(() => load('maze', { level: 0, streak: 0 }));
   const [pair, setPair] = useState<Pair>(() => newPair());
   const [maze, setMaze] = useState<Maze>(() => newMaze(progress.level));
-  const [path, setPath] = useState<Pt[]>(() => [center(maze.start)]);
-  const [cell, setCell] = useState<Cell>(maze.start);
+  // The cells her line has passed through, in order. The line is drawn through their middles, so it
+  // stays tidy however wobbly her finger is; going back the way she came erases.
+  const [trail, setTrail] = useState<Cell[]>(() => [maze.start]);
   const [won, setWon] = useState(false);
   const [eaten, setEaten] = useState(false);
   const [hint, setHint] = useState(0);
@@ -67,6 +68,7 @@ export function MazeActivity({ onHome }: { onHome: () => void }) {
   const timers = useRef<number[]>([]);
   const W = maze.cols * S;
   const H = maze.rows * S;
+  const cell = trail[trail.length - 1];
 
   const later = (fn: () => void, ms: number) => timers.current.push(window.setTimeout(fn, ms));
   useEffect(() => {
@@ -101,7 +103,7 @@ export function MazeActivity({ onHome }: { onHome: () => void }) {
     if (c !== cell) {
       // She has to pick up where the line is. Point at it.
       Sound.tap();
-      say(path.length > 1 ? 'Start where the line stopped!' : `Start at ${pair.animal.name}!`);
+      say(trail.length > 1 ? 'Start where the line stopped!' : `Start at ${pair.animal.name}!`);
       setHint(Date.now());
       return;
     }
@@ -119,19 +121,15 @@ export function MazeActivity({ onHome }: { onHome: () => void }) {
     const p = toPic(e);
     if (!p) return;
     const c = cellOf(p);
+    if (c === cell) return;
     if (!c || !c.open || !canStep(cell, c)) {
       bump();
       return;
     }
-    // Keep the line tidy: inside a cell the point can wander; crossing into a new cell goes through the middle.
-    const last = path[path.length - 1];
-    if (Math.hypot(p[0] - last[0], p[1] - last[1]) < 6) return;
-    const pts = c === cell ? [...path, p] : [...path, center(cell), center(c), p];
-    setPath(pts);
-    if (c !== cell) {
-      setCell(c);
-      if (c === maze.goal) finish(pts);
-    }
+    const back = trail.indexOf(c);
+    const next = back >= 0 ? trail.slice(0, back + 1) : [...trail, c];
+    setTrail(next);
+    if (c === maze.goal) finish(next);
   };
 
   const up = (e: PointerEvent) => {
@@ -139,13 +137,13 @@ export function MazeActivity({ onHome }: { onHome: () => void }) {
     active.current = null;
   };
 
-  const finish = (pts: Pt[]) => {
+  const finish = (cells: Cell[]) => {
     setWon(true);
     active.current = null;
     Sound.pop();
     say(`You did it! Here comes ${pair.animal.name}.`);
     // The animal runs along her line.
-    const full = [...pts, center(maze.goal)];
+    const full = cells.map(center);
     const lens = [0];
     for (let i = 1; i < full.length; i++) lens.push(lens[i - 1] + Math.hypot(full[i][0] - full[i - 1][0], full[i][1] - full[i - 1][1]));
     const total = lens[lens.length - 1];
@@ -183,8 +181,7 @@ export function MazeActivity({ onHome }: { onHome: () => void }) {
     const m = newMaze(level);
     if (!samePair) setPair(newPair(pair.animal.id));
     setMaze(m);
-    setPath([center(m.start)]);
-    setCell(m.start);
+    setTrail([m.start]);
     setWon(false);
     setEaten(false);
     bumps.current = 0;
@@ -204,7 +201,7 @@ export function MazeActivity({ onHome }: { onHome: () => void }) {
   }
   const start = center(maze.start);
   const goal = center(maze.goal);
-  const tip = path[path.length - 1];
+  const tip = center(cell);
 
   return (
     <section className="screen maze-screen">
@@ -228,7 +225,7 @@ export function MazeActivity({ onHome }: { onHome: () => void }) {
               <rect key={`${c.x},${c.y}`} className="maze-floor" x={c.x * S} y={c.y * S} width={S} height={S} />
             ))}
             {/* Her line so far. */}
-            <polyline className="maze-line" points={path.map((p) => p.join(',')).join(' ')} />
+            <polyline className="maze-line" points={trail.map((c) => center(c).join(',')).join(' ')} />
             <path className="maze-walls" d={walls.join('')} />
             {/* The food at the end. */}
             {!eaten && (
