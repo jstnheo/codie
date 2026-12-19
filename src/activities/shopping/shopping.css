@@ -65,7 +65,7 @@
 .shop-name { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .shop-name svg { width: 48px; height: 48px; flex: none; }
 .shop-row b { font: 700 26px/1 var(--font); letter-spacing: 0.06em; }
-.shop-row.gone .shop-name { opacity: 0.4; text-decoration: line-through; text-decoration-thickness: 4px; text-decoration-color: var(--green); }
+.shop-row.done .shop-name { opacity: 0.4; text-decoration: line-through; text-decoration-thickness: 4px; text-decoration-color: var(--green); }
 .shop-row.new { animation: drop 0.5s ease; }
 @keyframes drop { 0% { transform: translateY(-30px) scale(1.3); opacity: 0; } 60% { transform: translateY(4px) scale(1); opacity: 1; } }
 
