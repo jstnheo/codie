@@ -176,3 +176,7 @@ Justin noticed hang-ups and freezing. These are the lasting choices from the cle
 
 ## 2026-12-15: N and M start at the top
 - **Every letter now starts at the top.** N and M used to be one stroke starting bottom left and going up. Now stroke 1 is the left side, top to bottom, and stroke 2 starts back at the top left and goes in one go: for N down the diagonal and up the right side, for M down to the middle, up to the top right, and down the right side. This matches how Justin wants them taught.
+
+## 2026-12-18: Busier hidden-picture scenes
+- **Every hidden-picture scene got about a quarter more detail** (clocks, clouds, birds, flowers, toys, flags, a kite, a sailboat, a snowman's hat and so on), because Justin found them too plain.
+- **New details only go in the back layer**, behind the hidden things, so nothing new covers them and they stay just as findable. None of them look like the foods or animals she's hunting for.
