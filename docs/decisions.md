@@ -216,3 +216,6 @@ Justin noticed hang-ups and freezing. These are the lasting choices from the cle
 ## 2026-12-18: Busier hidden-picture scenes
 - **Every hidden-picture scene got about a quarter more detail** (clocks, clouds, birds, flowers, toys, flags, a kite, a sailboat, a snowman's hat and so on), because Justin found them too plain.
 - **New details only go in the back layer**, behind the hidden things, so nothing new covers them and they stay just as findable. None of them look like the foods or animals she's hunting for.
+
+## 2026-12-19: A space page in the sticker book
+- **The sticker book has a sixth page, outer space**: a starry sky with planets over the moon's gray ground. Its 12 stickers are a rocket, astronaut, alien, flying saucer, planet, moon, star, comet, satellite, moon buggy, Earth and a flag. The sky is kept open so the flying things have room.
