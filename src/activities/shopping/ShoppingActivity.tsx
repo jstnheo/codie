@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import './shopping.css';
 import { FOODS, type Food } from '../../shared/foods';
 import { RoundButton } from '../../shared/RoundButton';
@@ -7,15 +7,14 @@ import { Sound } from '../../shared/sound';
 import { say } from '../../shared/speech';
 import { celebrate } from '../../shared/Celebration';
 import { load, save } from '../../shared/storage';
-import { press } from '../../shared/tap';
+import { press, tap } from '../../shared/tap';
 import { TraceSlot } from '../../shared/tracing/TraceSlot';
 
-// Shopping list: she picks a food from the shelf (a tap, or a drag onto the list), spells it
+// Shopping list: she taps a food on the shelf, spells it
 // by matching letter tiles to the faint letters in the slots, and it lands on her list.
 // To cross something off, she taps its checkbox and then traces the word, letter by letter,
 // on the same papers as the ABC word mode.
 
-const DRAG = 24; // a press that moves less than this is a tap, not a drag
 const CRAYON = '#ff4d8d'; // the color she traces with when crossing off
 const GONE_MS = 1400; // how long a crossed-off row shows its check before it leaves the list
 const SETTLE_MS = 750; // after the last letter, the finished word sits for a moment before the cheer
@@ -52,11 +51,6 @@ export function ShoppingActivity({ onHome }: { onHome: () => void }) {
   const settle = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(settle.current), []);
   const [newest, setNewest] = useState<string | null>(null);
-  // Dragging a food from the shelf.
-  const [drag, setDrag] = useState<{ id: string; x: number; y: number; over: boolean } | null>(null);
-  const dragStart = useRef<{ id: string; x: number; y: number; pointer: number } | null>(null);
-  const boardRef = useRef<HTMLDivElement>(null);
-  const listRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const t = setTimeout(() => say("Let's make a shopping list! Pick something from the shelf."), 400);
@@ -161,46 +155,6 @@ export function ShoppingActivity({ onHome }: { onHome: () => void }) {
     say("A new list! Pick something from the shelf.");
   };
 
-  // Drag from the shelf. A short press is a tap and starts spelling right away.
-  const inside = (el: HTMLElement | null, x: number, y: number) => {
-    if (!el) return false;
-    const r = el.getBoundingClientRect();
-    return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
-  };
-  const overTarget = (x: number, y: number) => inside(boardRef.current, x, y) || inside(listRef.current, x, y);
-
-  const down = (food: Food) => (e: PointerEvent<HTMLButtonElement>) => {
-    if (e.button !== 0 || dragStart.current) return;
-    e.preventDefault();
-    dragStart.current = { id: food.id, x: e.clientX, y: e.clientY, pointer: e.pointerId };
-    try {
-      e.currentTarget.setPointerCapture(e.pointerId);
-    } catch {
-      /* ignore */
-    }
-  };
-  const move = (e: PointerEvent<HTMLButtonElement>) => {
-    const d = dragStart.current;
-    if (!d || e.pointerId !== d.pointer) return;
-    e.preventDefault();
-    if (!drag && Math.hypot(e.clientX - d.x, e.clientY - d.y) < DRAG) return;
-    setDrag({ id: d.id, x: e.clientX, y: e.clientY, over: overTarget(e.clientX, e.clientY) });
-  };
-  const up = (food: Food) => (e: PointerEvent<HTMLButtonElement>) => {
-    const d = dragStart.current;
-    if (!d || e.pointerId !== d.pointer) return;
-    dragStart.current = null;
-    const moved = Math.hypot(e.clientX - d.x, e.clientY - d.y);
-    setDrag(null);
-    if (moved < DRAG || overTarget(e.clientX, e.clientY)) start(food);
-    // Dropped somewhere else: the picture just goes back to the shelf.
-  };
-  const cancel = () => {
-    dragStart.current = null;
-    setDrag(null);
-  };
-
-  const dragging = drag ? FOODS.find((f) => f.id === drag.id) : null;
   const word = removing?.food.word.split('') ?? null;
 
   return (
@@ -211,24 +165,21 @@ export function ShoppingActivity({ onHome }: { onHome: () => void }) {
         <RoundButton label="Start a new list" onPress={restart}><RestartIcon /></RoundButton>
       </div>
       <div className={`shop-stage ${removing ? 'removing' : ''}`}>
+        {/* The shelf scrolls with one finger; a tap (lift without sliding) picks the food. */}
         <div className="shelf" data-scroll>
           {FOODS.map((f) => (
             <button
               key={f.id}
-              className={`food ${list.includes(f.id) ? 'got' : ''} ${drag?.id === f.id ? 'lifted' : ''}`}
+              className={`food ${list.includes(f.id) ? 'got' : ''}`}
               aria-label={f.say}
-              onPointerDown={down(f)}
-              onPointerMove={move}
-              onPointerUp={up(f)}
-              onPointerCancel={cancel}
-              onClick={(e) => e.detail === 0 && start(f)}
+              {...tap(() => start(f))}
             >
               <svg viewBox="0 0 100 100">{f.art}</svg>
             </button>
           ))}
         </div>
 
-        <div className={`shop-board ${drag?.over ? 'over' : ''} ${removing ? 'tracing' : ''}`} ref={boardRef} style={{ '--n': spelling?.food.word.length ?? 4 } as CSSProperties}>
+        <div className={`shop-board ${removing ? 'tracing' : ''}`} style={{ '--n': spelling?.food.word.length ?? 4 } as CSSProperties}>
           {removing && word ? (
             <>
               <div className="small"><svg viewBox="0 0 100 100">{removing.food.art}</svg></div>
@@ -283,7 +234,7 @@ export function ShoppingActivity({ onHome }: { onHome: () => void }) {
           )}
         </div>
 
-        <div className={`shop-list ${drag?.over ? 'over' : ''}`} ref={listRef} data-scroll>
+        <div className="shop-list" data-scroll>
           <h2>Shopping list</h2>
           {list.length === 0 && (
             <svg className="basket" viewBox="0 0 100 100" aria-hidden="true">
@@ -314,12 +265,6 @@ export function ShoppingActivity({ onHome }: { onHome: () => void }) {
           })}
         </div>
       </div>
-
-      {dragging && drag && (
-        <div className="ghost" style={{ left: drag.x, top: drag.y }}>
-          <svg viewBox="0 0 100 100">{dragging.art}</svg>
-        </div>
-      )}
     </section>
   );
 }
