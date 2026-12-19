@@ -25,7 +25,10 @@ Short notes on choices we've made, newest first.
 ## 2026-12-18: Three word games dropped
 - **Sound it out, Read the sign and Letter picnic were built and then set aside** at Justin's request, before merging. They were the three letter-and-word games of the six concepts (see `docs/activities.md`). The three that stayed are the pencil-and-play ones: Dot to dot, Feed the animal and Hidden pictures.
 
-## 2026-12-18: Dot to dot
+## 2026-12-18: Dot to dot removed
+- **Dot to dot was taken out** after Justin tried it on the iPad and didn't like it. The activity folder, home tile and screen are gone; the `dotsDone` entry in storage is simply left unused. Don't bring it back without asking.
+
+## 2026-12-18: Dot to dot (removed later the same day, see above)
 - **The line snaps, she doesn't have to be precise.** She must start on the current dot (the glowing green one, or dot 1), and from there the line follows her pencil like a rubber band. Reaching anywhere within the next dot's hit circle joins it, says its number and lets her keep going or lift off. Lifting off between dots just drops the rubber band; the joined lines stay. Touching a wrong dot says which number to find and wiggles it. No buzz.
 - **Closing the shape is the finish.** Every picture is a closed outline, so the last stroke goes back to dot 1. Then the three-quarter-second pause (same as words), the cheer, and the voice says what it is ("It's a kite!"). The outline fills with color and a few details (windows, a tail, whiskers) draw in.
 - **A whisper of the shape is shown** as a faint dotted outline behind the dots, so she can guess what's hiding and knows roughly where to head. Dots are numbered 1 to 10 at most, because that's how far she counts; pictures start at 4 dots.

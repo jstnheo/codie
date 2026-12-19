@@ -144,24 +144,6 @@ const MarketTileArt = () => (
   </svg>
 );
 
-const DotsTileArt = () => (
-  <svg viewBox="0 0 200 200">
-    <polygon points="100,30 170,170 30,170" fill="none" stroke="#2b2350" strokeWidth="4" strokeDasharray="2 12" strokeLinecap="round" opacity="0.35" />
-    <path d="M100 30L170 170" stroke="#7b5cff" strokeWidth="10" strokeLinecap="round" />
-    <path d="M170 170L120 170" stroke="#7b5cff" strokeWidth="10" strokeLinecap="round" />
-    <g fontFamily="Fredoka,sans-serif" fontWeight="700" fontSize="20" fill="#fff" textAnchor="middle">
-      <circle cx="100" cy="30" r="20" fill="#7b5cff" stroke="#fff" strokeWidth="4" /><text x="100" y="37">1</text>
-      <circle cx="170" cy="170" r="20" fill="#7b5cff" stroke="#fff" strokeWidth="4" /><text x="170" y="177">2</text>
-      <circle cx="30" cy="170" r="20" fill="#22c55e" stroke="#fff" strokeWidth="4" /><text x="30" y="177">3</text>
-    </g>
-    <g transform="translate(118 150) rotate(35)">
-      <rect x="-9" y="-50" width="18" height="60" rx="3" fill="#ffd23f" stroke="#2b2350" strokeWidth="4" />
-      <path d="M-9 10l9 18 9-18Z" fill="#f6dfa4" stroke="#2b2350" strokeWidth="4" strokeLinejoin="round" />
-      <path d="M-3 22l3 6 3-6Z" fill="#2b2350" />
-    </g>
-  </svg>
-);
-
 const MazeTileArt = () => (
   <svg viewBox="0 0 200 200">
     {/* A little hedge maze with a pink line from the bunny to the pear. */}
@@ -205,7 +187,6 @@ const TILES: Tile[] = [
   { screen: 'roadtrip', cls: 'trip', label: 'Road trip map', art: <TripTileArt /> },
   { screen: 'shopping', cls: 'shop', label: 'Shopping list', art: <ShopTileArt /> },
   { screen: 'market', cls: 'market', label: 'Market math', art: <MarketTileArt />, text: '1+2' },
-  { screen: 'dots', cls: 'dots', label: 'Dot to dot', art: <DotsTileArt /> },
   { screen: 'maze', cls: 'maze', label: 'Feed the animal', art: <MazeTileArt /> },
   { screen: 'hidden', cls: 'hidden', label: 'Hidden pictures', art: <HiddenTileArt /> },
 ];
