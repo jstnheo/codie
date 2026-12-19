@@ -157,8 +157,12 @@ export function TracingActivity({ onHome }: { onHome: () => void }) {
     <section className="screen tracing-screen">
       <div className="bar">
         <RoundButton label="Home" onPress={onHome}><HomeIcon /></RoundButton>
-        {/* Start over sits next to Home (Justin), not on the far right. */}
+        {/* Start over sits next to Home, and the mode switch is on the right (Justin). */}
         {!picking && <RoundButton label="Start over" onPress={restart}><RestartIcon /></RoundButton>}
+        <div className="grow" />
+        {mode === 'row' && !picking && (
+          <RoundButton label="Pick a letter" onPress={() => setRowLetter(null)}><GridIcon /></RoundButton>
+        )}
         <div className="seg">
           <button className={mode === 'abc' ? 'on' : ''} {...tap(() => switchMode('abc'))}>ABC</button>
           <button className={mode === 'row' ? 'on' : ''} aria-label="Three in a row" {...tap(() => switchMode('row'))}>
@@ -166,10 +170,6 @@ export function TracingActivity({ onHome }: { onHome: () => void }) {
           </button>
           <button className={mode === 'name' ? 'on' : ''} {...tap(() => switchMode('name'))}>Codie</button>
         </div>
-        <div className="grow" />
-        {mode === 'row' && !picking && (
-          <RoundButton label="Pick a letter" onPress={() => setRowLetter(null)}><GridIcon /></RoundButton>
-        )}
       </div>
 
       {mode === 'abc' && (

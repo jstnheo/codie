@@ -180,7 +180,6 @@ export function ShoppingActivity({ onHome }: { onHome: () => void }) {
     <section className="screen shop-screen">
       <div className="bar">
         <RoundButton label="Home" onPress={onHome}><HomeIcon /></RoundButton>
-        <div className="grow" />
         <RoundButton label="Start a new list" onPress={restart}><RestartIcon /></RoundButton>
       </div>
       <div className={`shop-stage ${removing ? 'removing' : ''}`}>

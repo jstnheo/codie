@@ -112,6 +112,8 @@ export function MemoryActivity({ onHome }: { onHome: () => void }) {
     <section className="screen memory-screen">
       <div className="bar">
         <RoundButton label="Home" onPress={onHome}><HomeIcon /></RoundButton>
+        <RoundButton label="New cards" pulse={won} onPress={() => newGame()}><RestartIcon /></RoundButton>
+        <div className="grow" />
         <div className="seg">
           {LEVELS.map((n, lv) => (
             <button key={n} className={lv === level ? 'on' : ''} aria-label={`${n} cards`} {...tap(() => pickLevel(lv))}>
@@ -119,8 +121,6 @@ export function MemoryActivity({ onHome }: { onHome: () => void }) {
             </button>
           ))}
         </div>
-        <div className="grow" />
-        <RoundButton label="New cards" pulse={won} onPress={() => newGame()}><RestartIcon /></RoundButton>
       </div>
       <div className="table" ref={table}>
         <div className="cards" style={layout}>

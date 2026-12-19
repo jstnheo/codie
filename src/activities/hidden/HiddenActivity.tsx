@@ -180,7 +180,6 @@ export function HiddenActivity({ onHome }: { onHome: () => void }) {
     <section className="screen hidden-screen">
       <div className="bar">
         <RoundButton label="Home" onPress={onHome}><HomeIcon /></RoundButton>
-        <div className="grow" />
         <RoundButton label="Hide everything again" onPress={restart}><RestartIcon /></RoundButton>
       </div>
       <div className="stage hidden-stage">

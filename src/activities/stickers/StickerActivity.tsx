@@ -278,6 +278,7 @@ export function StickerActivity({ onHome }: { onHome: () => void }) {
     <section className="screen stick-screen">
       <div className="bar">
         <RoundButton label="Home" onPress={onHome}><HomeIcon /></RoundButton>
+        <RoundButton label="Take all the stickers off" onPress={restart}><RestartIcon /></RoundButton>
         <div className="grow" />
         <div className="stick-tabs">
           {PAGES.map((p) => (
@@ -292,8 +293,6 @@ export function StickerActivity({ onHome }: { onHome: () => void }) {
             </button>
           ))}
         </div>
-        <div className="grow" />
-        <RoundButton label="Take all the stickers off" onPress={restart}><RestartIcon /></RoundButton>
       </div>
       <div className="stick-stage">
         <div className="stick-paper" style={{ '--aspect': `${page.w} / ${page.h}` } as CSSProperties}>
