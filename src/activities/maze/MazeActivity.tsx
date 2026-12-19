@@ -23,9 +23,9 @@ const PAIRS: [string, string][] = [
 ];
 /** Grid size and how much of the maze shows at each level. She moves up after MAZES_UP mazes with few bumps. */
 const LEVELS = [
-  { cols: 4, rows: 3, keep: 'road' as const },
-  { cols: 5, rows: 4, keep: 'short' as const },
-  { cols: 6, rows: 5, keep: 'all' as const },
+  { cols: 4, rows: 4, keep: 'road' as const },
+  { cols: 5, rows: 5, keep: 'short' as const },
+  { cols: 7, rows: 6, keep: 'all' as const },
 ];
 const MAZES_UP = 3;
 const CLEAN_BUMPS = 3; // at most this many bumps still counts as a clean run

@@ -19,9 +19,9 @@ Short notes on choices we've made, newest first.
 
 ## 2026-12-18: Feed the animal (mazes)
 - **Walls just stop the line.** Her finger can go anywhere, but the pink line only follows it through open doors; hitting a hedge is a soft bump and nothing else. Lifting off is fine; she picks up at the end of the line (touching elsewhere points at it and says "start where the line stopped").
-- **The maze grows with her.** Every maze is made fresh. Level 1 is a 4 by 3 grid with only the road from animal to food showing, so it's one wiggly path with no choices, just steering. Level 2 (5 by 4) keeps the road plus one-step dead ends. Level 3 (6 by 5) is the whole maze. Three mazes in a row with at most three bumps each move her up. Portrait turns the grid tall.
+- **The maze grows with her.** Every maze is made fresh. Level 1 is a 4 by 4 grid with only the road from animal to food showing, so it's one wiggly path with no choices, just steering. Level 2 (5 by 5) keeps the road plus one-step dead ends. Level 3 (7 by 6) is the whole maze. (Grids were 4 by 3, 5 by 4 and 6 by 5 at first; Justin found them all too easy and asked for about 30% more, 2026-12-18.) Three mazes in a row with at most three bumps each move her up. Portrait turns the grid tall.
 - **The animal runs her line.** When the line reaches the food, the animal slides along exactly the path she drew, then (after the usual pause) eats, hops and the voice says "Bunny ate the pear, yum". Twelve animal-and-food pairs.
-- Cells are big (a fifth of the screen at level 1) so a wobbly line still fits.
+- Cells are big (a quarter of the screen at level 1) so a wobbly line still fits.
 - **The animals moved to `src/shared/animals.tsx`** (from the memory game), with a `word` for each (KITTY, OWL, PIG...), because activities don't import from each other and the newer games use them.
 - **Home screen tiles got smaller** so up to twelve fit: four or five to a row in landscape, three in portrait.
 
