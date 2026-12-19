@@ -2,6 +2,13 @@
 
 Short notes on choices we've made, newest first.
 
+## 2026-12-18: Road trip map becomes a sticker book
+- **Justin asked for a sticker book.** The treasure map is now just the page (no tracing, no car), and the "I spy" pictures are stickers in the tray on the right. She drags one onto the page; multiples are allowed. A sticker on the page can be dragged somewhere else (it comes to the front) or dragged off the page, back to the tray, to take it off. Tapping a sticker in the tray drops one somewhere on the page, since she's a tapper; tapping one on the page says its name and wiggles it.
+- **Drag is back, but only in one direction.** The shopping list dropped dragging because it fought with scrolling the shelf. Here the tray scrolls along its length (up and down in landscape, sideways in portrait, where it sits under the page), and sliding a sticker toward the page picks it up. Sliding along the tray still scrolls it.
+- **Every tenth sticker on the page gets a celebration** ("What a beautiful picture!"); the others get a pop and the voice saying what it is. A sticker book has no finish line, so this is the cheer. The page holds up to 60 stickers; past that the oldest comes off.
+- **Stickers look like stickers**: a white edge, a soft shadow and a little tilt. The restart button takes them all off.
+- **Saved as `stickerBook`.** The old `roadTrip` entry (road progress and spotted list) is simply left unused. The folder is now `src/activities/stickers/`.
+
 ## 2026-12-18: Seven more words
 - **Word mode now has eleven words**: the four from before plus FLUFFY, SNOWY, JUSTICE, HALMI, HALBI, BLIPPI and MEEKAH (Justin's list: pets, family and favorite shows). JUSTICE is the longest at seven letters. In landscape the papers shrink to fit on one row; in portrait, words longer than five letters wrap onto two rows (JUST / ICE) so each letter stays big enough for her finger. HALMI and HALBI are the Korean words for grandma and grandpa, so their `say` strings are spelled out for the device voice ("Hal-mee", "Hal-bee"), as is Meekah ("Meeka").
 

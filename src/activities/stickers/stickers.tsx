@@ -1,14 +1,15 @@
-// The "I spy" list: things Codie might see out of the car window. Tap one when she spots it.
-// To change the list, add or remove entries here. `say` is what the voice says; the picture
+// The stickers in the tray. Codie drags them onto the scene, as many of each as she likes.
+// To change the set, add or remove entries here. `say` is what the voice says; the picture
 // is a small drawing in a 100 x 100 box. Keep names short and things big and easy to recognize.
+// A sticker's `id` is what's saved, so don't rename one that's already in use.
 
 import type { ReactNode } from 'react';
 
-export type SpyItem = { id: string; say: string; art: ReactNode };
+export type Sticker = { id: string; say: string; art: ReactNode };
 
 const INK = '#2b2350';
 
-export const SPY_ITEMS: SpyItem[] = [
+export const STICKERS: Sticker[] = [
   {
     id: 'burger',
     say: 'a burger stop',
