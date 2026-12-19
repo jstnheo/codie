@@ -2,6 +2,10 @@
 
 Short notes on choices we've made, newest first.
 
+
+## 2026-12-19: Tracing is always pink
+- **The row of crayon colors in the top right of ABC is gone** (Justin: not needed). Her strokes are always pink, which was already the default.
+
 ## 2026-12-18: The market sum stands out
 - **The "4 + 2 = ?" question is big, on its own white card** (Justin). It used to be white text the same size as the number buttons, so it got lost. Now it's about twice as big, in dark ink on a white card, with the ? in orange; when she answers, the ? turns into the green total. The card is bigger than the number buttons so it reads as the question and they read as the answers.
 
