@@ -68,16 +68,25 @@ export function HiddenActivity({ onHome }: { onHome: () => void }) {
     }, IDLE_MS);
   };
 
+  // The intro, and any timer waiting to run (like the cheer after the last find), belong to the
+  // scene: they're only cancelled when she turns to another scene or leaves. They used to be
+  // cancelled on every find too, which threw away the cheer and replayed the intro.
   useEffect(() => {
     later(() => {
       if (done) say(`You found everything in ${scene.say}!`);
       else say(`Look at ${scene.say}! Find the things at the bottom and draw a circle around them.`);
     }, 500);
-    armIdle();
     return () => {
       timers.current.forEach(clearTimeout);
-      window.clearTimeout(idle.current);
+      timers.current = [];
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [idx]);
+
+  // The quiet-time hint starts over after every find.
+  useEffect(() => {
+    armIdle();
+    return () => window.clearTimeout(idle.current);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [idx, got.length]);
 
