@@ -31,6 +31,12 @@
 .item svg { width: 100%; height: 100%; }
 .item.counted { background: #e8fff0; }
 .item.gone { opacity: 0; transform: scale(0.3) translateY(60px); pointer-events: none; }
+/* In the basket step the items whose turn it is bounce, each a beat apart, until she taps them. */
+.item.wiggle { animation: bounce 0.9s ease-in-out infinite; }
+@keyframes bounce { 0%, 100% { transform: translateY(0) rotate(0); } 30% { transform: translateY(-14px) rotate(-5deg); } 60% { transform: translateY(0) rotate(4deg); } }
+/* A copy of a tapped item that flies from the tray to the basket (made in flyToBasket). */
+.flyer { position: fixed; z-index: 20; pointer-events: none; padding: 1.5%; }
+.flyer svg { width: 100%; height: 100%; }
 /* The number she counted on each item, so she can see one tap is one number. */
 .item .count {
   position: absolute; right: -6px; top: -6px; width: 34px; height: 34px; border-radius: 50%; background: var(--green); color: #fff;
@@ -79,5 +85,5 @@
   .num-btn { width: 84px; height: 84px; font-size: 42px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .badge.num, .eq, .eq .got, .in-basket .mini, .num-btn.hint { animation: none; }
+  .badge.num, .eq, .eq .got, .in-basket .mini, .num-btn.hint, .item.wiggle { animation: none; }
 }
