@@ -29,7 +29,8 @@ const LEVELS = [
 ];
 const MAZES_UP = 3;
 const CLEAN_BUMPS = 3; // at most this many bumps still counts as a clean run
-const RUN_MS = 1600; // how long the animal takes to run the path
+const RUN_MS_PER_CELL = 260; // the animal's running pace, so long roads take longer
+const RUN_MS_MIN = 2400;
 const SETTLE_MS = 750;
 
 type Pt = [number, number];
@@ -154,9 +155,10 @@ export function MazeActivity({ onHome }: { onHome: () => void }) {
     const lens = [0];
     for (let i = 1; i < full.length; i++) lens.push(lens[i - 1] + Math.hypot(full[i][0] - full[i - 1][0], full[i][1] - full[i - 1][1]));
     const total = lens[lens.length - 1];
+    const runMs = Math.max(RUN_MS_MIN, (full.length - 1) * RUN_MS_PER_CELL);
     const t0 = performance.now() + 500;
     const step = (now: number) => {
-      const k = Math.min(1, Math.max(0, (now - t0) / RUN_MS));
+      const k = Math.min(1, Math.max(0, (now - t0) / runMs));
       const d = k * total;
       let i = 1;
       while (i < lens.length - 1 && lens[i] < d) i++;
