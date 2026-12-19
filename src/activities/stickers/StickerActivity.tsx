@@ -7,22 +7,30 @@ import { HomeIcon, RestartIcon } from '../../shared/icons';
 import { Sound } from '../../shared/sound';
 import { say } from '../../shared/speech';
 import { load, save } from '../../shared/storage';
-import { tap } from '../../shared/tap';
+import { press, tap } from '../../shared/tap';
 
 // Sticker book: a picture page (the road-trip map, the farm) with a tray of stickers beside it.
 // Codie drags a sticker from the tray onto the page, as many of each as she likes. A sticker
 // on the page can be dragged somewhere else, or back to the tray to take it off. Tapping a
 // sticker in the tray puts one on the page for her. The buttons at the top turn to another
-// page. Every page is saved, so her pictures are still there next time.
+// page. The sticker she last put down, moved or tapped gets three size buttons under it.
+// Every page is saved, so her pictures are still there next time.
 
 /** One sticker on a page. x and y are its center in the page's own units. */
-type Placed = { key: number; id: string; x: number; y: number; rot: number };
+type Placed = { key: number; id: string; x: number; y: number; rot: number; k?: number };
 type Book = Record<string, Placed[]>;
 
 const MAX = 60; // the oldest sticker comes off once a page has this many
 const START = 12; // how far (px) a press has to slide before it becomes a drag
 const SLOP = 30; // a press that lifts within this many px of where it started is a tap
 const PALM_MS = 1500; // ignore finger touches this long after the Pencil was used
+/** The size buttons: small is 25% smaller than medium, large is 15% bigger. Medium is where every sticker starts. */
+// `icon` is how big the picture is on its button (in %), stretched apart so she can see which is which.
+const SIZES = [
+  { k: 0.75, label: 'Small', icon: 42 },
+  { k: 1, label: 'Medium', icon: 64 },
+  { k: 1.15, label: 'Large', icon: 88 },
+];
 
 /** A press that may turn into a drag. `from` is 'tray' or the key of a sticker on the page. */
 type Gesture = { pointerId: number; id: string; from: 'tray' | number; x0: number; y0: number; dragging: boolean };
@@ -51,6 +59,9 @@ export function StickerActivity({ onHome }: { onHome: () => void }) {
   const [book, setBook] = useState<Book>(loadBook);
   const [ghost, setGhost] = useState<Ghost | null>(null);
   const [wiggle, setWiggle] = useState<number | null>(null);
+  /** The sticker with the size buttons under it. */
+  const [chosen, setChosen] = useState<number | null>(null);
+  const [, redraw] = useState(0);
   const svgRef = useRef<SVGSVGElement>(null);
   const gesture = useRef<Gesture | null>(null);
   const lastPen = useRef(-Infinity);
@@ -80,6 +91,7 @@ export function StickerActivity({ onHome }: { onHome: () => void }) {
     gesture.current = null;
     setGhost(null);
     setPageId(p.id);
+    setChosen(null);
     save('stickerPage', p.id);
     say(p.say);
   };
@@ -97,7 +109,9 @@ export function StickerActivity({ onHome }: { onHome: () => void }) {
   const add = (s: Sticker, x: number, y: number, rot = randomTilt()) => {
     const { page: pg, placed: pl } = now.current;
     const r = pg.size / 2;
-    update([...pl, { key: Date.now() + Math.random(), id: s.id, x: keep(x, r, pg.w - r), y: keep(y, r, pg.h - r), rot }]);
+    const key = Date.now() + Math.random();
+    update([...pl, { key, id: s.id, x: keep(x, r, pg.w - r), y: keep(y, r, pg.h - r), rot }]);
+    setChosen(key);
     Sound.pop();
     say(s.say);
   };
@@ -151,6 +165,7 @@ export function StickerActivity({ onHome }: { onHome: () => void }) {
           Sound.tap();
           say(s.say);
           setWiggle(g.from);
+          setChosen(g.from);
         }
         return;
       }
@@ -170,10 +185,12 @@ export function StickerActivity({ onHome }: { onHome: () => void }) {
         const moved = pl.find((q) => q.key === g.from);
         const r = pg.size / 2;
         if (moved) update([...rest, { ...moved, x: keep(p.x, r, pg.w - r), y: keep(p.y, r, pg.h - r) }]);
+        setChosen(g.from);
         Sound.tap();
       } else {
         // Dragged off the page: the sticker comes off.
         update(rest);
+        setChosen(null);
         Sound.boop();
       }
     };
@@ -190,11 +207,15 @@ export function StickerActivity({ onHome }: { onHome: () => void }) {
       if (gesture.current?.dragging) e.preventDefault();
     };
 
+    // The size buttons sit on top of the page, so they move when the screen turns.
+    const resized = () => redraw((n) => n + 1);
+    window.addEventListener('resize', resized);
     window.addEventListener('pointermove', move);
     window.addEventListener('pointerup', up);
     window.addEventListener('pointercancel', cancel);
     document.addEventListener('touchmove', stopScroll, { passive: false, capture: true });
     return () => {
+      window.removeEventListener('resize', resized);
       window.removeEventListener('pointermove', move);
       window.removeEventListener('pointerup', up);
       window.removeEventListener('pointercancel', cancel);
@@ -216,11 +237,30 @@ export function StickerActivity({ onHome }: { onHome: () => void }) {
 
   const restart = () => {
     update([]);
+    setChosen(null);
     say('A fresh page!');
   };
 
   const ghostSticker = ghost && findSticker(page, ghost.id);
-  const ghostPx = page.size * scale() * 1.1;
+  const ghostK = ghost && ghost.from !== 'tray' ? (placed.find((p) => p.key === ghost.from)?.k ?? 1) : 1;
+  const ghostPx = page.size * ghostK * scale() * 1.1;
+
+  const resize = (key: number, k: number) => {
+    update(now.current.placed.map((p) => (p.key === key ? { ...p, k } : p)));
+    Sound.pop();
+  };
+  // Where the size buttons go: just under the chosen sticker, or above it near the bottom of the page.
+  const chosenSticker = !ghost && chosen !== null ? placed.find((p) => p.key === chosen) : undefined;
+  let picker: { left: number; top: number; above: boolean } | null = null;
+  const m = svgRef.current?.getScreenCTM();
+  if (chosenSticker && m) {
+    const half = (page.size * (chosenSticker.k ?? 1)) / 2;
+    const below = new DOMPoint(chosenSticker.x, chosenSticker.y + half).matrixTransform(m);
+    const over = new DOMPoint(chosenSticker.x, chosenSticker.y - half).matrixTransform(m);
+    const above = below.y + 100 > window.innerHeight;
+    const left = keep(below.x, 130, window.innerWidth - 130);
+    picker = { left, top: above ? over.y - 8 : below.y + 8, above };
+  }
   const S = page.size;
 
   return (
@@ -246,7 +286,16 @@ export function StickerActivity({ onHome }: { onHome: () => void }) {
       </div>
       <div className="stick-stage">
         <div className="stick-paper" style={{ '--aspect': `${page.w} / ${page.h}` } as CSSProperties}>
-          <svg ref={svgRef} className="stick-page" viewBox={`0 0 ${page.w} ${page.h}`}>
+          <svg
+            ref={svgRef}
+            className="stick-page"
+            viewBox={`0 0 ${page.w} ${page.h}`}
+            // Touching the page away from any sticker puts the size buttons away. (A sticker's own
+            // press has already started by the time it gets here.)
+            onPointerDown={() => {
+              if (!gesture.current) setChosen(null);
+            }}
+          >
             <StickerEdge id="stick-edge" />
             {page.art}
             {placed.map((p) => {
@@ -265,7 +314,10 @@ export function StickerActivity({ onHome }: { onHome: () => void }) {
                       if (begin(e, p.id, p.key)) e.preventDefault();
                     }}
                   >
-                    <g transform={`translate(${-S / 2} ${-S / 2}) scale(${S / 100})`} filter="url(#stick-edge)">
+                    <g
+                      transform={`translate(${(-S * (p.k ?? 1)) / 2} ${(-S * (p.k ?? 1)) / 2}) scale(${(S * (p.k ?? 1)) / 100})`}
+                      filter="url(#stick-edge)"
+                    >
                       {/* An invisible square so the whole sticker takes touches, not just its lines. */}
                       <rect width="100" height="100" fill="transparent" />
                       {s.art}
@@ -296,6 +348,22 @@ export function StickerActivity({ onHome }: { onHome: () => void }) {
           ))}
         </div>
       </div>
+      {picker && chosenSticker && (
+        <div
+          className={`stick-sizes ${picker.above ? 'above' : ''}`}
+          style={{ left: picker.left, top: picker.top }}
+        >
+          {SIZES.map(({ k, label, icon }) => {
+            const art = findSticker(page, chosenSticker.id)?.art;
+            const on = (chosenSticker.k ?? 1) === k;
+            return (
+              <button key={label} className={`stick-size ${on ? 'on' : ''}`} aria-label={label} aria-pressed={on} {...press(() => resize(chosenSticker.key, k))}>
+                <svg viewBox="0 0 100 100" style={{ width: `${icon}%`, height: `${icon}%` }}>{art}</svg>
+              </button>
+            );
+          })}
+        </div>
+      )}
       {ghost && ghostSticker && (
         <svg
           className="stick-ghost"
