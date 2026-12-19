@@ -38,10 +38,6 @@
   .word-stage .row-slots.long { flex-wrap: wrap; align-content: stretch; }
   .word-stage .row-slots.long .paper { flex: 0 0 calc((100% - (var(--k) - 1) * 8px) / var(--k)); height: calc(50% - 4px); }
 }
-@media (orientation: portrait) {
-  /* In 3-in-a-row the back arrow sits in the bottom-left corner, so the friends step to its right. */
-  body:has(.row-stage) .fr { left: calc(108px + env(safe-area-inset-left)); }
-}
 
 /* Codie's name: five papers in one row, traced left to right like reading. Tighter gaps than
    3-in-a-row, so each letter stays big enough for a fingertip in portrait. */

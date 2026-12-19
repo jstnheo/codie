@@ -1,20 +1,15 @@
-/* Kitty and Owl sit in the bottom-left corner, above the screen but below the celebration.
+/* Kitty and Owl sit in the bottom-left corner of the home screen, above it but below the celebration.
    pointer-events: none means every tap and pencil stroke goes straight through them. */
 .fr {
   position: fixed; z-index: 5; pointer-events: none; overflow: visible; aspect-ratio: 300 / 262;
   left: calc(6px + env(safe-area-inset-left)); bottom: calc(6px + env(safe-area-inset-bottom));
-  /* They shrink into the corner with a transform. Animating their width made the iPad lay out
-     and redraw the whole drawing on every frame, right as a new screen was opening. */
-  width: 22vmin; transform-origin: 0 100%; transition: transform 0.4s ease;
+  width: 22vmin;
 }
-.fr-corner { transform: scale(0.636); } /* 14vmin, as before */
 
-/* Faces: calm (open eyes, small smile) is the default. */
+/* Faces: calm (open eyes, small smile) is the default; waving opens the mouth. */
 .fr .fr-happy, .fr .fr-big-mouth { display: none; }
-.fr[data-mood='wave'] .fr-calm-mouth, .fr[data-mood='happy'] .fr-calm-mouth { display: none; }
-.fr[data-mood='wave'] .fr-big-mouth, .fr[data-mood='happy'] .fr-big-mouth { display: inline; }
-.fr[data-mood='happy'] .fr-open { display: none; }
-.fr[data-mood='happy'] .fr-happy { display: inline; }
+.fr[data-mood='wave'] .fr-calm-mouth { display: none; }
+.fr[data-mood='wave'] .fr-big-mouth { display: inline; }
 
 /* Blink: squash the open eyes shut for a moment. Owl blinks a beat after Kitty. */
 .fr .fr-kitty-eyes { transform-origin: 110px 95px; transition: transform 0.07s; }
@@ -35,12 +30,6 @@
   80% { transform: rotate(-110deg); }
 }
 @keyframes fr-flap { 50% { transform: rotate(-35deg); } }
-
-/* Happy: two small hops, Owl just behind Kitty. */
-.fr .fr-kitty, .fr .fr-owl { transform-box: view-box; }
-.fr[data-mood='happy'] .fr-kitty { animation: fr-hop 0.45s ease-out 2; }
-.fr[data-mood='happy'] .fr-owl { animation: fr-hop 0.45s ease-out 0.15s 2; }
-@keyframes fr-hop { 40% { transform: translateY(-14px); } }
 
 @media (prefers-reduced-motion: reduce) {
   .fr, .fr * { animation: none !important; transition: none !important; }

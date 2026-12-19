@@ -37,7 +37,7 @@ export function App() {
       {screen === 'market' && <MarketActivity onHome={goHome} />}
       {screen === 'maze' && <MazeActivity onHome={goHome} />}
       {screen === 'hidden' && <HiddenActivity onHome={goHome} />}
-      <Friends place={screen === 'home' ? 'home' : 'corner'} />
+      {screen === 'home' && <Friends />}
       <Celebration />
       {/* Which build is running, so a grown-up can tell if the iPad has the latest. */}
       <div className="version" aria-hidden="true">{import.meta.env.VITE_VERSION || 'dev'}</div>
