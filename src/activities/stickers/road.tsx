@@ -1,8 +1,5 @@
-// The sticker book's scene: the treasure map from the road trip, drawn in a 400 x 300 box.
-// It's only the background now. Codie's stickers go on top of it (see StickerActivity).
-
-export const SCENE_W = 400;
-export const SCENE_H = 300;
+// The road-trip page: the treasure map from the road trip, drawn in a 400 x 300 box.
+// It's only the background. Codie's stickers go on top of it (see StickerActivity).
 
 /** The road from home to the hotel, in two pieces (it used to stop at a hotel in the middle). */
 const ROAD = [
@@ -17,7 +14,7 @@ const STOPS = [
 
 const INK = '#2b2350';
 
-export function SceneArt() {
+export function RoadArt() {
   return (
     <g>
       {/* Paper */}

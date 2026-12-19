@@ -37,7 +37,7 @@
 @media (orientation: portrait) {
   /* Tall screens: the page on top, the tray underneath in two rows that scroll sideways. Sliding a sticker up picks it up. */
   .stick-stage { flex-direction: column; }
-  .stick-paper { flex: none; aspect-ratio: 4 / 3; width: 100%; }
+  .stick-paper { flex: none; aspect-ratio: var(--aspect, 4 / 3); width: 100%; }
   .stick-tray {
     --cell: min(calc((100vw - 40px - 36px) / 4), 17vh);
     width: 100%; flex: 1; min-height: 0; padding: 4px 0 8px;
@@ -45,3 +45,14 @@
     align-content: start; overflow-x: auto; overflow-y: hidden; touch-action: pan-x;
   }
 }
+
+/* The page buttons in the top bar: a little picture of each page. The open one has a green ring. */
+.stick-tabs { display: flex; gap: 16px; }
+.stick-tab {
+  width: 116px; height: 76px; border-radius: 18px; overflow: hidden; padding: 0;
+  border: 5px solid #fff; background: #fff; box-shadow: 0 6px 0 rgba(43, 35, 80, 0.18);
+  opacity: 0.8; transition: transform 0.15s, opacity 0.15s;
+}
+.stick-tab > svg { width: 100%; height: 100%; display: block; pointer-events: none; }
+.stick-tab:active { transform: translateY(3px) scale(0.97); }
+.stick-tab.on { opacity: 1; transform: scale(1.06); box-shadow: 0 0 0 5px #22c55e, 0 6px 0 rgba(43, 35, 80, 0.18); }

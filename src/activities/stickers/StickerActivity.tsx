@@ -1,29 +1,28 @@
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import './stickers.css';
-import { SCENE_H, SCENE_W, SceneArt } from './Scene';
-import { STICKERS, type Sticker } from './stickers';
+import { PAGES, type Page } from './scenes';
+import type { Sticker } from './stickers';
 import { RoundButton } from '../../shared/RoundButton';
 import { HomeIcon, RestartIcon } from '../../shared/icons';
 import { Sound } from '../../shared/sound';
 import { say } from '../../shared/speech';
 import { load, save } from '../../shared/storage';
+import { tap } from '../../shared/tap';
 
-// Sticker book: the road-trip map is the page, and the tray on the right holds the stickers.
+// Sticker book: a picture page (the road-trip map, the farm) with a tray of stickers beside it.
 // Codie drags a sticker from the tray onto the page, as many of each as she likes. A sticker
 // on the page can be dragged somewhere else, or back to the tray to take it off. Tapping a
-// sticker in the tray puts one on the page for her. The page is saved, so it's still there
-// next time.
+// sticker in the tray puts one on the page for her. The buttons at the top turn to another
+// page. Every page is saved, so her pictures are still there next time.
 
-/** One sticker on the page. x and y are its center in scene units (400 x 300). */
+/** One sticker on a page. x and y are its center in the page's own units. */
 type Placed = { key: number; id: string; x: number; y: number; rot: number };
+type Book = Record<string, Placed[]>;
 
-const SIZE = 64; // a sticker's width on the page, in scene units
-const MAX = 60; // the oldest sticker comes off once the page has this many
+const MAX = 60; // the oldest sticker comes off once a page has this many
 const START = 12; // how far (px) a press has to slide before it becomes a drag
 const SLOP = 30; // a press that lifts within this many px of where it started is a tap
 const PALM_MS = 1500; // ignore finger touches this long after the Pencil was used
-
-const BY_ID = new Map(STICKERS.map((s) => [s.id, s]));
 
 /** A press that may turn into a drag. `from` is 'tray' or the key of a sticker on the page. */
 type Gesture = { pointerId: number; id: string; from: 'tray' | number; x0: number; y0: number; dragging: boolean };
@@ -31,57 +30,83 @@ type Gesture = { pointerId: number; id: string; from: 'tray' | number; x0: numbe
 type Ghost = { id: string; x: number; y: number; rot: number; from: 'tray' | number };
 
 const randomTilt = () => Math.round(Math.random() * 24 - 12);
+const keep = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
+const findSticker = (p: Page, id: string) => p.stickers.find((s) => s.id === id);
+
+function loadBook(): Book {
+  const book = load<Book>('stickerPages', {});
+  // The first version had one page, saved on its own.
+  if (!book.road) {
+    const old = load<Placed[] | null>('stickerBook', null);
+    if (Array.isArray(old)) book.road = old;
+  }
+  return book;
+}
 
 export function StickerActivity({ onHome }: { onHome: () => void }) {
-  const [page, setPage] = useState<Placed[]>(() => load<Placed[]>('stickerBook', []));
+  const [pageId, setPageId] = useState(() => {
+    const saved = load('stickerPage', PAGES[0].id);
+    return PAGES.some((p) => p.id === saved) ? saved : PAGES[0].id;
+  });
+  const [book, setBook] = useState<Book>(loadBook);
   const [ghost, setGhost] = useState<Ghost | null>(null);
   const [wiggle, setWiggle] = useState<number | null>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const gesture = useRef<Gesture | null>(null);
   const lastPen = useRef(-Infinity);
-  // The latest page, for the window listeners below.
-  const pageRef = useRef(page);
-  pageRef.current = page;
-  // The dragged sticker's tilt, for the same listeners.
-  const ghostRot = useRef(0);
-  ghostRot.current = ghost?.rot ?? 0;
+
+  const page = PAGES.find((p) => p.id === pageId) ?? PAGES[0];
+  const placed = book[page.id] ?? [];
+  // The latest page and stickers, and the dragged sticker's tilt, for the window listeners below.
+  const now = useRef({ page, placed, book, rot: 0 });
+  now.current = { page, placed, book, rot: ghost?.rot ?? 0 };
 
   const update = (next: Placed[]) => {
+    const { page: pg, book: bk } = now.current;
     const trimmed = next.length > MAX ? next.slice(next.length - MAX) : next;
-    setPage(trimmed);
-    save('stickerBook', trimmed);
+    const nextBook = { ...bk, [pg.id]: trimmed };
+    now.current = { ...now.current, book: nextBook, placed: trimmed };
+    setBook(nextBook);
+    save('stickerPages', nextBook);
   };
 
   useEffect(() => {
-    const t = setTimeout(() => say('Make a picture! Drag a sticker onto the map.'), 400);
+    const t = setTimeout(() => say('Make a picture! Drag a sticker onto the page.'), 400);
     return () => clearTimeout(t);
   }, []);
 
-  /** Screen point to scene units, or null if the scene isn't on screen yet. */
-  const toScene = (cx: number, cy: number) => {
+  const turnTo = (p: Page) => {
+    if (p.id === pageId) return;
+    gesture.current = null;
+    setGhost(null);
+    setPageId(p.id);
+    save('stickerPage', p.id);
+    say(p.say);
+  };
+
+  /** Screen point to page units, or null if the page isn't on screen yet. */
+  const toPage = (cx: number, cy: number) => {
     const m = svgRef.current?.getScreenCTM();
     if (!m) return null;
-    const p = new DOMPoint(cx, cy).matrixTransform(m.inverse());
-    return { x: p.x, y: p.y };
+    const pt = new DOMPoint(cx, cy).matrixTransform(m.inverse());
+    return { x: pt.x, y: pt.y };
   };
-  /** How many screen pixels one scene unit is, so the dragged sticker matches the page. */
-  const scale = () => svgRef.current?.getScreenCTM()?.a ?? 2;
-
-  const keep = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
+  /** How many screen pixels one page unit is, so the dragged sticker matches the page. */
+  const scale = () => svgRef.current?.getScreenCTM()?.a ?? 1;
 
   const add = (s: Sticker, x: number, y: number, rot = randomTilt()) => {
-    const key = Date.now() + Math.random();
-    const next = [
-      ...pageRef.current,
-      { key, id: s.id, x: keep(x, SIZE / 2, SCENE_W - SIZE / 2), y: keep(y, SIZE / 2, SCENE_H - SIZE / 2), rot },
-    ];
-    update(next);
+    const { page: pg, placed: pl } = now.current;
+    const r = pg.size / 2;
+    update([...pl, { key: Date.now() + Math.random(), id: s.id, x: keep(x, r, pg.w - r), y: keep(y, r, pg.h - r), rot }]);
     Sound.pop();
     say(s.say);
   };
 
   /** A tap on the tray: the sticker lands somewhere on the page. */
-  const addSomewhere = (s: Sticker) => add(s, 60 + Math.random() * (SCENE_W - 120), 50 + Math.random() * (SCENE_H - 100));
+  const addSomewhere = (s: Sticker) => {
+    const { w, h } = now.current.page;
+    add(s, w * (0.15 + Math.random() * 0.7), h * (0.15 + Math.random() * 0.7));
+  };
 
   // Following the finger happens on the window, so it keeps working over the page, the tray, anywhere.
   useEffect(() => {
@@ -102,7 +127,7 @@ export function StickerActivity({ onHome }: { onHome: () => void }) {
           return;
         }
         g.dragging = true;
-        const rot = g.from === 'tray' ? randomTilt() : (pageRef.current.find((p) => p.key === g.from)?.rot ?? 0);
+        const rot = g.from === 'tray' ? randomTilt() : (now.current.placed.find((p) => p.key === g.from)?.rot ?? 0);
         setGhost({ id: g.id, x: e.clientX, y: e.clientY, rot, from: g.from });
         return;
       }
@@ -113,7 +138,8 @@ export function StickerActivity({ onHome }: { onHome: () => void }) {
       const g = gesture.current;
       if (!g || e.pointerId !== g.pointerId) return;
       gesture.current = null;
-      const s = BY_ID.get(g.id);
+      const { page: pg, placed: pl, rot } = now.current;
+      const s = findSticker(pg, g.id);
       if (!s) return;
 
       if (!g.dragging) {
@@ -130,19 +156,20 @@ export function StickerActivity({ onHome }: { onHome: () => void }) {
       }
 
       setGhost(null);
-      const p = toScene(e.clientX, e.clientY);
+      const p = toPage(e.clientX, e.clientY);
       // A little leeway past the edge still counts as on the page; it's pulled back inside.
-      const onPage = !!p && p.x > -16 && p.x < SCENE_W + 16 && p.y > -16 && p.y < SCENE_H + 16;
-      const rot = ghostRot.current;
+      const m = pg.size / 4;
+      const onPage = !!p && p.x > -m && p.x < pg.w + m && p.y > -m && p.y < pg.h + m;
       if (g.from === 'tray') {
         if (onPage) add(s, p.x, p.y, rot);
         return;
       }
-      const rest = pageRef.current.filter((q) => q.key !== g.from);
+      const rest = pl.filter((q) => q.key !== g.from);
       if (onPage) {
         // Moved: it goes on top of the others.
-        const moved = pageRef.current.find((q) => q.key === g.from);
-        if (moved) update([...rest, { ...moved, x: keep(p.x, SIZE / 2, SCENE_W - SIZE / 2), y: keep(p.y, SIZE / 2, SCENE_H - SIZE / 2) }]);
+        const moved = pl.find((q) => q.key === g.from);
+        const r = pg.size / 2;
+        if (moved) update([...rest, { ...moved, x: keep(p.x, r, pg.w - r), y: keep(p.y, r, pg.h - r) }]);
         Sound.tap();
       } else {
         // Dragged off the page: the sticker comes off.
@@ -173,7 +200,7 @@ export function StickerActivity({ onHome }: { onHome: () => void }) {
       window.removeEventListener('pointercancel', cancel);
       document.removeEventListener('touchmove', stopScroll, { capture: true });
     };
-    // The handlers read the page through pageRef, so they're set up once.
+    // The handlers read the page through `now`, so they're set up once.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -192,30 +219,44 @@ export function StickerActivity({ onHome }: { onHome: () => void }) {
     say('A fresh page!');
   };
 
-  const ghostSticker = ghost && BY_ID.get(ghost.id);
-  const ghostPx = SIZE * scale() * 1.1;
+  const ghostSticker = ghost && findSticker(page, ghost.id);
+  const ghostPx = page.size * scale() * 1.1;
+  const S = page.size;
 
   return (
     <section className="screen stick-screen">
       <div className="bar">
         <RoundButton label="Home" onPress={onHome}><HomeIcon /></RoundButton>
         <div className="grow" />
+        <div className="stick-tabs">
+          {PAGES.map((p) => (
+            <button
+              key={p.id}
+              className={`stick-tab ${p.id === page.id ? 'on' : ''}`}
+              aria-label={p.say}
+              aria-pressed={p.id === page.id}
+              {...tap(() => turnTo(p))}
+            >
+              <svg viewBox={`0 0 ${p.w} ${p.h}`} preserveAspectRatio="xMidYMid slice">{p.art}</svg>
+            </button>
+          ))}
+        </div>
+        <div className="grow" />
         <RoundButton label="Take all the stickers off" onPress={restart}><RestartIcon /></RoundButton>
       </div>
       <div className="stick-stage">
-        <div className="stick-paper">
-          <svg ref={svgRef} className="stick-page" viewBox={`0 0 ${SCENE_W} ${SCENE_H}`}>
+        <div className="stick-paper" style={{ '--aspect': `${page.w} / ${page.h}` } as CSSProperties}>
+          <svg ref={svgRef} className="stick-page" viewBox={`0 0 ${page.w} ${page.h}`}>
             <StickerEdge id="stick-edge" />
-            <SceneArt />
-            {page.map((p) => {
-              const s = BY_ID.get(p.id);
+            {page.art}
+            {placed.map((p) => {
+              const s = findSticker(page, p.id);
               if (!s) return null;
-              const lifted = ghost?.from === p.key;
               return (
                 <g
                   key={p.key}
                   transform={`translate(${p.x} ${p.y}) rotate(${p.rot})`}
-                  style={lifted ? { opacity: 0 } : undefined}
+                  style={ghost?.from === p.key ? { opacity: 0 } : undefined}
                 >
                   <g
                     className={`stick-placed ${wiggle === p.key ? 'wiggle' : ''}`}
@@ -224,7 +265,7 @@ export function StickerActivity({ onHome }: { onHome: () => void }) {
                       if (begin(e, p.id, p.key)) e.preventDefault();
                     }}
                   >
-                    <g transform={`translate(${-SIZE / 2} ${-SIZE / 2}) scale(${SIZE / 100})`} filter="url(#stick-edge)">
+                    <g transform={`translate(${-S / 2} ${-S / 2}) scale(${S / 100})`} filter="url(#stick-edge)">
                       {/* An invisible square so the whole sticker takes touches, not just its lines. */}
                       <rect width="100" height="100" fill="transparent" />
                       {s.art}
@@ -235,8 +276,8 @@ export function StickerActivity({ onHome }: { onHome: () => void }) {
             })}
           </svg>
         </div>
-        <div className="stick-tray" data-scroll>
-          {STICKERS.map((s) => (
+        <div className="stick-tray" data-scroll key={page.id}>
+          {page.stickers.map((s) => (
             <button
               key={s.id}
               className="stick-item"
