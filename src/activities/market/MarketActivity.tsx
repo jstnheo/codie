@@ -12,6 +12,8 @@ import { press } from '../../shared/tap';
 // Market math: one trip to the market per round, in two steps.
 //   1. Count: tap each item on a tray while the voice counts, then pick the numeral. Twice, one tray each.
 //   2. Add: tap everything into the basket while the voice keeps counting, then pick the total.
+//      The left tray's items bounce until they're all in, then the right tray's do, and each tapped
+//      item flies into the basket.
 // (There was a "which tray has more?" step between them; Justin found it confusing and took it out on 2026-12-18.)
 // Groups start small and grow as she gets rounds right. Totals never pass ten.
 
@@ -37,6 +39,8 @@ const LEVELS = [
 ];
 const ROUNDS_UP = 3;
 const PAUSE = 1000; // ms between the voice finishing a count and asking the next question
+/** How long a tapped item takes to fly into the basket. */
+const FLY_MS = 550;
 
 type Phase = 'count-a' | 'pick-a' | 'count-b' | 'pick-b' | 'basket' | 'pick-sum' | 'done';
 type Side = 'a' | 'b';
@@ -81,6 +85,10 @@ export function MarketActivity({ onHome }: { onHome: () => void }) {
   // Items she has counted, in order (keys like "a3"), and items in the basket.
   const [counted, setCounted] = useState<string[]>([]);
   const [basket, setBasket] = useState<string[]>([]);
+  // Items on their way to the basket (tapped, still flying), so the next tap counts past them.
+  const [flying, setFlying] = useState<string[]>([]);
+  const itemEls = useRef<Record<string, HTMLButtonElement | null>>({});
+  const basketEl = useRef<HTMLDivElement>(null);
   // Which number button (or tray) to wiggle after a wrong tap.
   const [hint, setHint] = useState<{ what: string; key: number } | null>(null);
   const timer = useRef<number | undefined>(undefined);
@@ -104,6 +112,7 @@ export function MarketActivity({ onHome }: { onHome: () => void }) {
     setPhase('count-a');
     setCounted([]);
     setBasket([]);
+    setFlying([]);
     setHint(null);
   };
 
@@ -133,13 +142,17 @@ export function MarketActivity({ onHome }: { onHome: () => void }) {
       return;
     }
     if (phase === 'basket') {
-      if (basket.includes(key)) return;
-      const k = basket.length + 1;
-      setBasket([...basket, key]);
+      if (basket.includes(key) || flying.includes(key)) return;
+      const k = basket.length + flying.length + 1;
+      setFlying([...flying, key]);
       Sound.pop();
       say(NUMBER_WORDS[k - 1]);
+      flyToBasket(key, () => {
+        setFlying((f) => f.filter((x) => x !== key));
+        setBasket((b) => [...b, key]);
+      });
       if (k === total) {
-        later(() => say('How many all together? Find the number.'));
+        later(() => say('How many all together? Find the number.'), PAUSE + FLY_MS);
         setPhase('pick-sum');
       }
     }
@@ -186,10 +199,43 @@ export function MarketActivity({ onHome }: { onHome: () => void }) {
   const showNumeral = (side: Side) =>
     side === 'a' ? !['count-a', 'pick-a'].includes(phase) : !['count-a', 'pick-a', 'count-b', 'pick-b'].includes(phase);
 
+  const leftDone = Array.from({ length: round.a.n }, (_, i) => `a${i}`).every((k) => basket.includes(k) || flying.includes(k));
+
+  /** Send a copy of the tapped item flying into the basket, then call done. */
+  const flyToBasket = (key: string, done: () => void) => {
+    const from = itemEls.current[key];
+    const to = basketEl.current;
+    const art = from?.querySelector('svg');
+    if (!from || !to || !art || matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
+    const a = from.getBoundingClientRect();
+    const b = to.getBoundingClientRect();
+    const ghost = document.createElement('div');
+    ghost.className = 'flyer';
+    ghost.style.cssText = `left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px`;
+    ghost.appendChild(art.cloneNode(true));
+    document.body.appendChild(ghost);
+    const dx = b.left + b.width / 2 - (a.left + a.width / 2);
+    const dy = b.top + b.height * 0.55 - (a.top + a.height / 2);
+    const anim = ghost.animate(
+      [
+        { transform: 'translate(0, 0) scale(1)', offset: 0 },
+        { transform: `translate(${dx * 0.5}px, ${dy * 0.5 - 90}px) scale(0.8)`, offset: 0.5 },
+        { transform: `translate(${dx}px, ${dy}px) scale(0.3)`, offset: 1 },
+      ],
+      { duration: FLY_MS, easing: 'ease-in-out', fill: 'forwards' },
+    );
+    anim.onfinish = anim.oncancel = () => {
+      ghost.remove();
+      done();
+    };
+  };
+
   const tray = (side: Side) => {
     const g = round[side];
     const active = phase === `count-${side}` || phase === 'basket';
     const counting = phase === `count-${side}` || phase === `pick-${side}`;
+    // In the basket step the left tray's items bounce until they're all in, then the right tray's.
+    const turn = phase === 'basket' && side === (leftDone ? 'b' : 'a');
     return (
       <div key={side} className={`tray ${active ? 'active' : ''}`}>
         <div className={`badge ${showNumeral(side) ? 'num' : ''}`}>{showNumeral(side) ? g.n : '?'}</div>
@@ -197,11 +243,15 @@ export function MarketActivity({ onHome }: { onHome: () => void }) {
           {Array.from({ length: g.n }, (_, i) => {
             const key = `${side}${i}`;
             const at = counting ? counted.indexOf(key) : -1;
-            const gone = basket.includes(key);
+            const gone = basket.includes(key) || flying.includes(key);
             return (
               <button
                 key={i}
-                className={`item ${at >= 0 ? 'counted' : ''} ${gone ? 'gone' : ''}`}
+                ref={(el) => {
+                  itemEls.current[key] = el;
+                }}
+                className={`item ${at >= 0 ? 'counted' : ''} ${gone ? 'gone' : ''} ${turn && !gone ? 'wiggle' : ''}`}
+                style={turn ? { animationDelay: `${(i % 3) * 0.12}s` } : undefined}
                 aria-label={g.food.say}
                 {...press(() => tapItem(side, i))}
               >
@@ -252,7 +302,7 @@ export function MarketActivity({ onHome }: { onHome: () => void }) {
               </div>
             )}
           </div>
-          <div className={`basket ${phase === 'basket' || phase === 'pick-sum' || phase === 'done' ? 'on' : ''}`}>
+          <div ref={basketEl} className={`basket ${phase === 'basket' || phase === 'pick-sum' || phase === 'done' ? 'on' : ''}`}>
             <svg viewBox="0 0 100 70" className="basket-art" aria-hidden="true">
               <path d="M30 26l20-22 20 22" fill="none" stroke="#2b2350" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
               <path d="M8 26h84l-9 40H17Z" fill="#e0a05a" stroke="#2b2350" strokeWidth="5" strokeLinejoin="round" />
