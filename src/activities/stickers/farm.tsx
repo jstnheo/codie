@@ -54,7 +54,24 @@ function road(id: string): Sticker {
 
 export const FARM_STICKERS: Sticker[] = [
   road('cow'),
-  animal('piglet', 'a pig'),
+  {
+    id: 'piglet',
+    say: 'a pig',
+    art: (
+      <g stroke={INK} strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">
+        <path d="M21 50q-11-6-9 3q2 7 7 0" fill="none" />
+        <path d="M30 62v24M42 64v22M58 64v22M70 62v24" stroke={INK} strokeWidth="11" />
+        <path d="M30 62v22M42 64v20M58 64v20M70 62v22" stroke="#ffb3c7" strokeWidth="4" />
+        <ellipse cx="48" cy="54" rx="30" ry="20" fill="#ffb3c7" />
+        <path d="M70 34l3-13 9 10Z" fill="#ffb3c7" />
+        <circle cx="78" cy="46" r="15" fill="#ffb3c7" />
+        <ellipse cx="91" cy="50" rx="6" ry="7" fill="#ff8fab" />
+        <circle cx="89.5" cy="48" r="1.5" fill={INK} stroke="none" />
+        <circle cx="92.5" cy="52" r="1.5" fill={INK} stroke="none" />
+        <circle cx="78" cy="42" r="2.5" fill={INK} stroke="none" />
+      </g>
+    ),
+  },
   {
     id: 'sheep',
     say: 'a sheep',
@@ -105,7 +122,25 @@ export const FARM_STICKERS: Sticker[] = [
     ),
   },
   animal('duck', 'a duck'),
-  animal('puppy', 'a puppy'),
+  {
+    id: 'puppy',
+    say: 'a dog',
+    art: (
+      <g stroke={INK} strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">
+        <path d="M22 46q-12-12-5-24" fill="none" stroke="#8b5a2b" strokeWidth="6" />
+        <path d="M28 60v26M40 62v24M58 62v24M70 60v26" stroke={INK} strokeWidth="11" />
+        <path d="M28 60v24M40 62v22M58 62v22M70 60v24" stroke="#e0b07a" strokeWidth="4" />
+        <rect x="18" y="40" width="60" height="26" rx="13" fill="#e0b07a" />
+        <ellipse cx="40" cy="50" rx="9" ry="7" fill="#8b5a2b" stroke="none" />
+        <path d="M66 46l5 12" stroke="#ff4d4d" strokeWidth="6" />
+        <circle cx="76" cy="36" r="15" fill="#e0b07a" />
+        <ellipse cx="88" cy="43" rx="9" ry="7" fill="#e0b07a" />
+        <circle cx="96" cy="41" r="3.5" fill={INK} stroke="none" />
+        <path d="M68 24q-10 2-8 22q9-2 12-12Z" fill="#8b5a2b" />
+        <circle cx="79" cy="32" r="2.5" fill={INK} stroke="none" />
+      </g>
+    ),
+  },
   {
     id: 'farmer',
     say: 'the farmer',
