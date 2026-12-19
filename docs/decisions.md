@@ -43,7 +43,7 @@ Short notes on choices we've made, newest first.
 
 ## 2026-12-18: Shopping list
 - **Spelling is letter matching.** Codie can't read, so each slot shows a faint letter and she finds the tile with the same shape. The next slot glows green, and the voice says "Find the C." A wrong tile gets a gentle sound, the voice repeats the letter, and the right tile wiggles. There are no extra tiles yet, only the word's own letters, shuffled.
-- **Tap or drag.** Tapping a food on the shelf starts spelling right away. Dragging it onto the board or the list does the same; dropping it anywhere else just puts it back. Both work because a 3-year-old's drag is often really a tap.
+- **Tap, not drag** (changed 2026-12-18). The first version also let her drag a food onto the list. Dragging fought with scrolling the shelf, which has more foods than fit, and she only ever tapped anyway. Now a tap (a press that lifts without sliding) picks the food and a slide scrolls the shelf.
 - **Short words** mostly: 3 to 5 letters, plus CHEESE at 6 (Justin's pick). Letter tiles shrink a little for long words so they stay on one row. The foods are in `foods.tsx`, one drawing and one word each.
 - **The list is saved** (`shoppingList`) and the restart button starts a fresh list. Foods already on the list fade on the shelf; tapping one says it's already there.
 - Spoken letters use the device voice's letter names, which is what she hears when we spell out loud.
