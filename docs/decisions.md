@@ -2,7 +2,6 @@
 
 Short notes on choices we've made, newest first.
 
-
 ## 2026-12-19: Tracing is always pink
 - **The row of crayon colors in the top right of ABC is gone** (Justin: not needed). Her strokes are always pink, which was already the default.
 
