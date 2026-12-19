@@ -2,6 +2,9 @@
 
 Short notes on choices we've made, newest first.
 
+## 2026-12-18: Home tiles in even rows
+- **Rows are capped at five tiles in landscape and three in portrait**, and the cap drops so the rows come out even: nine tiles are 5 + 4 and 3 + 3 + 3, never 7 + 2 on a wide screen. Home works it out from the tile count, so adding a tile keeps the rows balanced. The tiles are now a list in `Home.tsx` (one entry per activity) instead of nine copied buttons.
+
 ## 2026-12-18: Memory easy mode is 12 cards
 - **Easy went from 8 cards to 12** (four by three, three by four in portrait). Justin watched her and eight was too easy: two rows of four is over in a few flips. Medium and hard stay at 16 and 24.
 

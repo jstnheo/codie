@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 import type { Screen } from './App';
 import { Sound } from '../shared/sound';
 import { SoundOffIcon, SoundOnIcon } from '../shared/icons';
@@ -6,7 +6,14 @@ import { tap } from '../shared/tap';
 import { hush } from '../shared/speech';
 import { SettingsButton, SettingsPanel } from './Settings';
 
-// To add a new activity: give it a tile here and a screen in App.tsx.
+// To add a new activity: give it a tile in TILES below and a screen in App.tsx.
+type Tile = { screen: Screen; cls: string; label: string; art: ReactNode; text?: string };
+
+/**
+ * How many tiles to a row so the rows come out even: 9 tiles are 5 + 4 in landscape (at most 5
+ * across) and 3 + 3 + 3 in portrait (at most 3 across), never 7 + 2.
+ */
+const columns = (n: number, most: number) => Math.ceil(n / Math.ceil(n / most));
 const CLOUD = 'M10 55a18 18 0 0 1 14-30a26 26 0 0 1 48-8a22 22 0 0 1 38 38z';
 
 export function Home({ onOpen }: { onOpen: (s: Screen) => void }) {
@@ -40,37 +47,13 @@ export function Home({ onOpen }: { onOpen: (s: Screen) => void }) {
           {soundOn ? <SoundOnIcon /> : <SoundOffIcon />}
         </button>
       </div>
-      <div className="tiles">
-        <button className="tile tile-tracing" aria-label="Trace letters" {...tap(() => open('tracing'))}>
-          <TracingTileArt />
-          <b>ABC</b>
-        </button>
-        <button className="tile tile-coloring" aria-label="Color by number" {...tap(() => open('coloring'))}>
-          <ColoringTileArt />
-          <b>123</b>
-        </button>
-        <button className="tile tile-memory" aria-label="Memory cards" {...tap(() => open('memory'))}>
-          <MemoryTileArt />
-        </button>
-        <button className="tile tile-trip" aria-label="Road trip map" {...tap(() => open('roadtrip'))}>
-          <TripTileArt />
-        </button>
-        <button className="tile tile-shop" aria-label="Shopping list" {...tap(() => open('shopping'))}>
-          <ShopTileArt />
-        </button>
-        <button className="tile tile-market" aria-label="Market math" {...tap(() => open('market'))}>
-          <MarketTileArt />
-          <b>1+2</b>
-        </button>
-        <button className="tile tile-dots" aria-label="Dot to dot" {...tap(() => open('dots'))}>
-          <DotsTileArt />
-        </button>
-        <button className="tile tile-maze" aria-label="Feed the animal" {...tap(() => open('maze'))}>
-          <MazeTileArt />
-        </button>
-        <button className="tile tile-hidden" aria-label="Hidden pictures" {...tap(() => open('hidden'))}>
-          <HiddenTileArt />
-        </button>
+      <div className="tiles" style={{ '--cols-l': columns(TILES.length, 5), '--cols-p': columns(TILES.length, 3) } as CSSProperties}>
+        {TILES.map((t) => (
+          <button key={t.screen} className={`tile tile-${t.cls}`} aria-label={t.label} {...tap(() => open(t.screen))}>
+            {t.art}
+            {t.text && <b>{t.text}</b>}
+          </button>
+        ))}
       </div>
       {settingsOpen && <SettingsPanel soundOn={soundOn} onSound={setSound} onClose={() => setSettingsOpen(false)} />}
     </section>
@@ -214,3 +197,15 @@ const HiddenTileArt = () => (
     </g>
   </svg>
 );
+
+const TILES: Tile[] = [
+  { screen: 'tracing', cls: 'tracing', label: 'Trace letters', art: <TracingTileArt />, text: 'ABC' },
+  { screen: 'coloring', cls: 'coloring', label: 'Color by number', art: <ColoringTileArt />, text: '123' },
+  { screen: 'memory', cls: 'memory', label: 'Memory cards', art: <MemoryTileArt /> },
+  { screen: 'roadtrip', cls: 'trip', label: 'Road trip map', art: <TripTileArt /> },
+  { screen: 'shopping', cls: 'shop', label: 'Shopping list', art: <ShopTileArt /> },
+  { screen: 'market', cls: 'market', label: 'Market math', art: <MarketTileArt />, text: '1+2' },
+  { screen: 'dots', cls: 'dots', label: 'Dot to dot', art: <DotsTileArt /> },
+  { screen: 'maze', cls: 'maze', label: 'Feed the animal', art: <MazeTileArt /> },
+  { screen: 'hidden', cls: 'hidden', label: 'Hidden pictures', art: <HiddenTileArt /> },
+];
